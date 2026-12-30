@@ -133,7 +133,7 @@ git diff --stat
 
 - 目前因為 workflow 尚未啟用，push 後不會自動跑 CI 或部署 Pages。
 - 有需要時可在本機執行 `npm run check` 驗證。
-- 如果只是本機測試，`npm run dev` 或 `npm run preview` 就夠了。
+- 如果只是本機測試，`npm run dev` 或 `npm run preview` 就夠了；也可以用 `npm run build` 後執行 `python -m http.server 8003 --directory dist`。
 
 ## 開啟 GitHub Pages（需先啟用 workflow）
 

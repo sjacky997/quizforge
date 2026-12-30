@@ -22,14 +22,42 @@
 
 ## 快速開始
 
-需要 Node.js `^20.19.0` 或 `>=22.12.0`。
+這個專案是 **Node.js + Vite**。啟動開發版本需要 Node.js `^20.19.0` 或 `>=22.12.0`。
+
+第一次啟動前不需要建立任何 API key、資料庫或環境變數。
+
+### 方式 A：Vite 開發伺服器（推薦）
 
 ```bash
 npm install
 npm run dev
 ```
 
-開啟終端顯示的本地網址。第一次啟動前不需要建立任何 API key、資料庫或環境變數。
+開啟終端顯示的本地網址；修改程式或題庫後會即時更新。
+
+### 方式 B：venv + Python 靜態伺服器（port 8003）
+
+Python 與 venv **不是這個專案的必需品**，`http.server` 只用 Python 標準庫，不需要 `pip install`。如果你習慣用 venv 啟動，可以先把網站建置好，再服務 `dist/`：
+
+```bash
+# 第一次：安裝 Node 依賴、建立 Python 虛擬環境
+npm install
+python3 -m venv .venv
+
+# 之後每次啟動
+source .venv/bin/activate
+npm run build
+python -m http.server 8003 --directory dist
+```
+
+開啟 <http://localhost:8003/>。Windows 的啟用指令是 `.venv\Scripts\activate`。
+
+注意：
+
+- 必須服務 `dist/`（建置後的靜態檔），不要直接在專案根目錄開 `python -m http.server`；根目錄的 `index.html` 指向未建置的 TypeScript，Python 無法處理。
+- Python 方式是「看建置結果」，不會即時更新；改完程式或題庫後要重新執行 `npm run build`。
+- 正確的 Python 標準庫指令是 `python -m http.server 8003 --directory dist`，不是 `python -c http.server port8003`。
+- venv 可以省略：如果只是想快速看建置結果，直接執行 `python3 -m http.server 8003 --directory dist` 也可以。
 
 ### 常用指令
 
@@ -41,6 +69,7 @@ npm run dev
 | `npm test` | 跑 Vitest（答題、計分、錯題本、題庫完整性） |
 | `npm run validate:content` | 獨立驗證題庫 pack 格式 |
 | `npm run check` | 依序驗證內容、跑測試、建置 |
+| `python -m http.server 8003 --directory dist` | 用 Python 標準庫服務建置後的靜態網站（venv 可選） |
 
 每次改完內容或程式，建議先跑 `npm run check`，再 commit 與 push。
 
