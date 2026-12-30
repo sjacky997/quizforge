@@ -1,0 +1,153 @@
+# QuizForge
+
+> 一個以題庫為本的多學科練習平台。先刷題，再靠錯題本集中補洞；加入新學科時，只需新增一個 JSON pack，不用重做這個平台。
+
+目前收錄 **03CIT4062 滲透測試筆試題庫**：838 題，包含單選、判斷、多選與指令填空，並提供端口與 CVSS v3.1 專項訓練。
+
+![QuizForge 首頁](docs/screenshots/landing.png)
+
+## 功能
+
+- **三個難度 + 混合模式**：基礎 314 題、中等 310 題、困難 214 題；可選題型、題數與是否洗牌。
+- **練習模式 / 考試模式**：練習即時顯示答案與解析；考試模式下，單選可先改答案，按「下一題」後前進，交卷後才看解析。
+- **四種題型**：單選、判斷（T/F）、多選（全對才給分）、填空（大小寫、引號與參數順序可忽略，個別題目可設為順序敏感）。
+- **錯題本**：答錯自動收集，答對自動移出；可複習整本錯題，或只練剛結束那次的錯題。
+- **專項訓練**：由題庫 pack 定義分類與速查表。目前有端口雙向專練與 CVSS v3.1 專練。
+- **鍵盤操作**：`1–9` / `A–I` 選答，`Enter` 下一題或確認填空。
+- **本地保存**：錯題本與最佳分數存在 `localStorage`，依學科分開，不需要帳號。
+- **多學科入口**：首頁自動列出 `src/content/packs/` 內所有學科 pack。
+- **響應式**：手機與桌面皆可用；桌面題庫畫面如以下預覽。
+
+![QuizForge 練習畫面](docs/screenshots/practice.png)
+
+## 快速開始
+
+需要 Node.js `^20.19.0` 或 `>=22.12.0`。
+
+```bash
+npm install
+npm run dev
+```
+
+開啟終端顯示的本地網址。第一次啟動前不需要建立任何 API key、資料庫或環境變數。
+
+### 常用指令
+
+| 指令 | 用途 |
+| --- | --- |
+| `npm run dev` | 啟動 Vite 開發伺服器 |
+| `npm run build` | 型別檢查並建置到 `dist/` |
+| `npm run preview` | 預覽建置結果 |
+| `npm test` | 跑 Vitest（答題、計分、錯題本、題庫完整性） |
+| `npm run validate:content` | 獨立驗證題庫 pack 格式 |
+| `npm run check` | 依序驗證內容、跑測試、建置 |
+
+每次改完內容或程式，建議先跑 `npm run check`，再 commit 與 push。
+
+## 題庫架構
+
+```
+src/content/packs/
+└── penetration-testing.json   # 一整冊學科題庫
+```
+
+每個 JSON 檔代表一個學科，內含：
+
+- 學科資訊（名稱、代碼、圖示、來源、更新日期、主題色）
+- `questions`：題目本體（四種題型、難度、解析）
+- `difficulties`：四個難度選項的顯示文字與說明
+- `focusGroups`：專項訓練分類，透過 `skill` / `tags` 篩選題目
+- `references`：專項速查表
+
+Vite 以 `import.meta.glob` 自動發現所有 pack；新增檔案就會出現在首頁。詳細欄位見 [docs/CONTENT_SCHEMA.md](docs/CONTENT_SCHEMA.md)，加入流程見 [docs/ADDING_A_SUBJECT.md](docs/ADDING_A_SUBJECT.md)。
+
+## 專案結構
+
+```
+.
+├── docs/optional-workflows/    # 尚未啟用的 CI／Pages workflow 模板
+├── docs/                       # 架構、內容格式、來源分析、Git 流程
+├── scripts/                    # 內容驗證等工具
+├── src/
+│   ├── App.tsx                 # Hash 路由與首頁/學科切換
+│   ├── components/             # 共用 UI（品牌、RichText、速查表）
+│   ├── content/                # 題庫 packs 與自動登錄
+│   ├── features/
+│   │   ├── home/               # 學科入口首頁
+│   │   └── subject/            # 開始 / 作答 / 結果
+│   ├── hooks/                  # 進度、路由、計時
+│   ├── lib/                    # 純邏輯：出題、計分、錯題本、驗證
+│   ├── tests/                  # Vitest 單元與內容測試
+│   ├── types/                  # 型別
+│   └── styles.css              # 全站樣式
+├── index.html
+├── package.json
+├── tsconfig.json
+└── vite.config.ts
+```
+
+### 三層設計
+
+1. **內容層**：JSON pack，只描述資料，不寫 UI 邏輯。
+2. **領域層**：`src/lib/` 的純函式，處理出題、答案比對、計分、錯題本更新、統計。
+3. **介面層**：React 元件只負責呈現與觸發動作；狀態集中在 `SubjectPage`，進度由 hook 管理。
+
+答題流程：`建立 session → 作答（鎖定/洗牌）→ 交卷 → 計分 → 更新錯題本與最佳分數`。更完整的資料流與設計取舍見 [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)。
+
+## 新增下一個學科
+
+最短流程：
+
+1. 複製 `penetration-testing.json` 的結構，建立 `src/content/packs/<你的-id>.json`。
+2. 改 `id`（必須與檔名一致）、標題、問題與 `focusGroups`／`references`。
+3. `npm run validate:content`。
+4. `npm test` 與 `npm run build`。
+5. 首頁會自動多一張學科卡，不需要改任何 React 程式。
+
+完整模板、各題型 JSON 範例與檢查清單見 [docs/ADDING_A_SUBJECT.md](docs/ADDING_A_SUBJECT.md)。
+
+## 部署到 GitHub Pages
+
+`base` 設為 `./`，且頁面使用 hash 路由（`#/penetration-testing`），因此放在任何 repo 子路徑都能運作，不需要改路徑。
+
+目前 repo **未啟用** GitHub Actions workflow。CI 與 Pages 的 YAML 模板放在 `docs/optional-workflows/`，不會自動執行；這是因為建立 repo 時使用的 PAT 沒有 `workflow` scope，先把模板移出 `.github/workflows/`。
+
+日後要啟用時：
+
+1. 把 `docs/optional-workflows/ci.yml` 與 `pages.yml` 複製到 `.github/workflows/`。
+2. 用有 `workflow` scope 的 PAT／SSH，或直接經 GitHub 網頁提交這兩個檔案。
+3. 在 repo 的 **Settings → Pages → Build and deployment**，把 Source 設為 **GitHub Actions**。
+4. 之後 push 到 `main` 便會自動驗證、建置並部署。
+
+短期內若只想手動發佈，可執行 `npm run build`，再把 `dist/` 上傳到任何靜態主機。GitHub Pages 網址通常是 `https://<你的帳號>.github.io/<repo-名稱>/`。
+
+## GitHub 流程
+
+本機已經是一個 Git repository，預設分支 `main`，可直接建立空 repo 後加上 remote 並 push。詳細步驟、SSH/HTTPS 選擇與日常 commit 慣例見 [docs/GITHUB_WORKFLOW.md](docs/GITHUB_WORKFLOW.md)。
+
+```bash
+npm run check
+git add .
+git commit -m "content: add CVSS vector question"
+git push
+```
+
+## 文件
+
+- [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) — 模組、資料流、狀態與擴展策略
+- [docs/CONTENT_SCHEMA.md](docs/CONTENT_SCHEMA.md) — subject pack 的完整格式
+- [docs/ADDING_A_SUBJECT.md](docs/ADDING_A_SUBJECT.md) — 加入新學科逐步指南
+- [docs/SOURCE_ANALYSIS.md](docs/SOURCE_ANALYSIS.md) — 原網站分析、功能對照與資料轉換
+- [docs/GITHUB_WORKFLOW.md](docs/GITHUB_WORKFLOW.md) — 命名建議、首次推送、日常更新、Pages 設定
+
+## 已知限制
+
+- 目前只有本地 `localStorage`，不同裝置／瀏覽器不會同步，也沒有帳號。
+- 題庫全部以 JSON 打包進前端；學科變多、每科題數變大時，應改成按學科 lazy load。
+- 沒有後台、題目編輯器或版本審核流程；內容更新目前以 Git 為準。
+- 圖形、圖片與數學式尚未有專用欄位；現有內容不需要。
+- 這個版本沒有提供 LICENSE；是否公開發佈、採用哪種授權，需由 repo 所有者決定。
+
+## 內容來源
+
+原始滲透測試題庫由 [03CIT4062 滲透測試筆試題庫](https://ucn4tcy7cpyp.doubao.link/app/app_17mpqeajgbp) 整理，頁面標示內容整理自課程課件與 Exam Master Notes。題目文字、選項與解析的權利屬於原內容作者；本 repo 的程式碼只是承載與練習介面。若要將題庫公開再分發，請先確認課程與原內容的使用範圍。

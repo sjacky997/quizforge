@@ -1,0 +1,13 @@
+# dependencies
+node_modules/
+
+# build output
+dist/
+coverage/
+
+# local tooling
+.DS_Store
+*.local
+*.log
+.vscode/
+.idea/
