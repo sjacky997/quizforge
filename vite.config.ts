@@ -6,10 +6,10 @@ export default defineConfig({
   base: './',
   plugins: [react()],
   build: {
-    // The whole 838-question pack is intentionally part of the initial bundle
-    // today. Raise this just above that size; more/larger subjects should move
-    // to per-subject lazy loading instead of raising the limit again.
-    chunkSizeWarningLimit: 600,
+    // The 838-question pack plus its English overlay is intentionally part of
+    // the initial bundle today. More/larger subjects and locales should move to
+    // per-subject lazy loading instead of raising this limit again.
+    chunkSizeWarningLimit: 850,
   },
   test: {
     environment: 'node',

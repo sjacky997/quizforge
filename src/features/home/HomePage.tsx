@@ -1,6 +1,9 @@
 import type { CSSProperties } from 'react';
 import { Brand } from '../../components/Brand';
-import { TYPE_LABELS, typeCounts } from '../../lib/questions';
+import { LanguageToggle } from '../../components/LanguageToggle';
+import { useI18n } from '../../i18n/LocaleProvider';
+import { QUESTION_TYPE_SHORT_KEYS } from '../../i18n/strings';
+import { typeCounts } from '../../lib/questions';
 import type { SubjectPack } from '../../types/content';
 
 interface HomePageProps {
@@ -8,6 +11,7 @@ interface HomePageProps {
 }
 
 function SubjectCard({ subject }: { subject: SubjectPack }) {
+  const { t } = useI18n();
   const counts = typeCounts(subject);
   const style = {
     '--subject-from': subject.theme.from,
@@ -28,10 +32,10 @@ function SubjectCard({ subject }: { subject: SubjectPack }) {
         <p>{subject.description}</p>
       </div>
 
-      <div className="subject-type-row" aria-label="題型分佈">
-        {(Object.keys(TYPE_LABELS) as Array<keyof typeof TYPE_LABELS>).map(type => (
+      <div className="subject-type-row" aria-label={t('home.subjectTypesAria')}>
+        {(Object.keys(counts) as Array<keyof typeof counts>).map(type => (
           <span key={type}>
-            {TYPE_LABELS[type]} {counts[type]}
+            {t(QUESTION_TYPE_SHORT_KEYS[type])} {counts[type]}
           </span>
         ))}
       </div>
@@ -45,9 +49,9 @@ function SubjectCard({ subject }: { subject: SubjectPack }) {
       </div>
 
       <div className="subject-card-foot">
-        <span>{subject.questions.length} 題</span>
+        <span>{t('common.questionCount', { count: subject.questions.length })}</span>
         <span className="enter-link">
-          開始練習 <span aria-hidden="true">→</span>
+          {t('common.startPractice')} <span aria-hidden="true">→</span>
         </span>
       </div>
     </a>
@@ -55,45 +59,50 @@ function SubjectCard({ subject }: { subject: SubjectPack }) {
 }
 
 export function HomePage({ subjects }: HomePageProps) {
+  const { t } = useI18n();
   const totalQuestions = subjects.reduce((sum, subject) => sum + subject.questions.length, 0);
+  const subjectWord =
+    subjects.length === 1 ? t('common.subjectOne') : t('common.subjectMany');
 
   return (
     <div className="home-shell">
       <header className="home-header">
         <Brand />
-        <div className="header-status">
-          <span className="status-dot" aria-hidden="true" />
-          {subjects.length} 個學科已上線
+        <div className="home-header-actions">
+          <LanguageToggle />
+          <div className="header-status">
+            <span className="status-dot" aria-hidden="true" />
+            {t('home.status', { count: subjects.length, subjectWord })}
+          </div>
         </div>
       </header>
 
       <main>
         <section className="hero" aria-labelledby="home-title">
           <div className="hero-copy">
-            <p className="eyebrow">SUBJECT-BY-SUBJECT PRACTICE</p>
+            <p className="eyebrow">{t('home.heroEyebrow')}</p>
             <h1 id="home-title">
-              把弱點，
+              {t('home.heroLine1')}
               <br />
-              練成<span>得分點</span>。
+              {t('home.heroLine2Prefix')}
+              <span>{t('home.heroEmphasis')}</span>
+              {t('home.heroLine2Suffix')}
             </h1>
-            <p className="hero-description">
-              每科一套題庫，每題一份解釋。先刷題，再靠錯題本集中補洞；
-              之後加入新學科時，不需要重做整個平台。
-            </p>
+            <p className="hero-description">{t('home.heroDescription')}</p>
           </div>
 
-          <div className="hero-metrics" aria-label="平台概況">
+          <div className="hero-metrics" aria-label={t('home.metricsAria')}>
             <div>
               <strong>{totalQuestions}</strong>
-              <span>題庫題目</span>
+              <span>{t('home.metricsQuestions')}</span>
             </div>
             <div>
               <strong>{subjects.length}</strong>
-              <span>練習學科</span>
+              <span>{t('home.metricsSubjects', { subjectWord })}</span>
             </div>
             <div>
-              <strong>本地</strong>
-              <span>進度保存</span>
+              <strong>{t('home.metricsLocalValue')}</strong>
+              <span>{t('home.metricsLocalLabel')}</span>
             </div>
           </div>
         </section>
@@ -101,10 +110,10 @@ export function HomePage({ subjects }: HomePageProps) {
         <section className="subjects-section" aria-labelledby="subjects-title">
           <div className="section-heading">
             <div>
-              <p className="eyebrow">AVAILABLE NOW</p>
-              <h2 id="subjects-title">選擇學科</h2>
+              <p className="eyebrow">{t('home.subjectsEyebrow')}</p>
+              <h2 id="subjects-title">{t('home.subjectsTitle')}</h2>
             </div>
-            <p className="section-note">所有練習記錄只儲存在這個瀏覽器。</p>
+            <p className="section-note">{t('home.sectionNote')}</p>
           </div>
 
           <div className="subject-grid">
@@ -112,40 +121,38 @@ export function HomePage({ subjects }: HomePageProps) {
               <SubjectCard key={subject.id} subject={subject} />
             ))}
 
-            <div className="subject-card upcoming-card" aria-label="更多學科準備中">
+            <div className="subject-card upcoming-card" aria-label={t('home.upcomingAria')}>
               <div className="upcoming-mark" aria-hidden="true">
                 +
               </div>
-              <h3>下一個學科</h3>
-              <p>
-                下一個題庫 pack 準備好之後，這裡就會自動多一張卡片。
-              </p>
+              <h3>{t('home.upcomingTitle')}</h3>
+              <p>{t('home.upcomingText')}</p>
             </div>
           </div>
         </section>
 
-        <section className="feature-strip" aria-label="平台特色">
+        <section className="feature-strip" aria-label={t('home.featuresAria')}>
           <div className="feature">
             <span className="feature-index">01</span>
-            <h3>逐題解析</h3>
-            <p>練習模式即時揭曉答案；考試模式交卷後才逐題回顧。</p>
+            <h3>{t('home.feature1Title')}</h3>
+            <p>{t('home.feature1Text')}</p>
           </div>
           <div className="feature">
             <span className="feature-index">02</span>
-            <h3>錯題本</h3>
-            <p>答錯自動收集，答對自動移出，也可以一鍵只練當次錯題。</p>
+            <h3>{t('home.feature2Title')}</h3>
+            <p>{t('home.feature2Text')}</p>
           </div>
           <div className="feature">
             <span className="feature-index">03</span>
-            <h3>專項訓練</h3>
-            <p>依學科定義端口、CVSS 等專練分類與速查表，不必改 UI 程式。</p>
+            <h3>{t('home.feature3Title')}</h3>
+            <p>{t('home.feature3Text')}</p>
           </div>
         </section>
       </main>
 
       <footer className="home-footer">
         <span>QuizForge</span>
-        <span>多學科練習平台 · 資料留在你的瀏覽器</span>
+        <span>{t('home.footerTagline')}</span>
       </footer>
     </div>
   );

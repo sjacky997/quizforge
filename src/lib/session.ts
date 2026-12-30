@@ -5,6 +5,7 @@ import type {
   SubjectPack,
 } from '../types/content';
 import type { WrongBook } from '../types/progress';
+import { difficultyTitle } from './difficulty';
 import {
   filterQuestions,
   isCorrect,
@@ -72,7 +73,10 @@ interface SessionSeed {
   statKey: string;
 }
 
-function createFromSeed(seed: SessionSeed): QuizSession | null {
+function createFromSeed(
+  seed: SessionSeed,
+  trueFalseLabels: [string, string],
+): QuizSession | null {
   if (seed.questions.length === 0) return null;
 
   return {
@@ -80,7 +84,9 @@ function createFromSeed(seed: SessionSeed): QuizSession | null {
     title: seed.title,
     tone: seed.tone,
     mode: seed.mode,
-    items: seed.questions.map(question => prepareQuestion(question, seed.shuffleOptions)),
+    items: seed.questions.map(question =>
+      prepareQuestion(question, seed.shuffleOptions, trueFalseLabels),
+    ),
     answers: new Array(seed.questions.length).fill(null),
     locked: new Array(seed.questions.length).fill(false),
     index: 0,
@@ -99,6 +105,7 @@ export function createSession(
   pack: SubjectPack,
   origin: SessionOrigin,
   wrongbook: WrongBook,
+  trueFalseLabels: [string, string] = ['正確', '錯誤'],
 ): QuizSession | null {
   if (origin.kind === 'standard') {
     const { setup } = origin;
@@ -106,15 +113,18 @@ export function createSession(
     const questions = setup.count > 0 ? pool.slice(0, setup.count) : pool;
     const meta = pack.difficulties[setup.difficulty];
 
-    return createFromSeed({
-      origin,
-      title: `${meta.label} ${meta.tag}`,
-      tone: toneForDifficulty(setup.difficulty),
-      mode: setup.mode,
-      questions,
-      shuffleOptions: setup.shuffle,
-      statKey: setup.difficulty,
-    });
+    return createFromSeed(
+      {
+        origin,
+        title: difficultyTitle(meta),
+        tone: toneForDifficulty(setup.difficulty),
+        mode: setup.mode,
+        questions,
+        shuffleOptions: setup.shuffle,
+        statKey: setup.difficulty,
+      },
+      trueFalseLabels,
+    );
   }
 
   if (origin.kind === 'focus') {
@@ -122,44 +132,53 @@ export function createSession(
     const category = group?.categories.find(candidate => candidate.id === origin.categoryId);
     if (!group || !category) return null;
 
-    return createFromSeed({
-      origin,
-      title: category.label,
-      tone: 'x',
-      mode: 'practice',
-      questions: shuffleQuestions(filterQuestions(pack, category.filter)),
-      shuffleOptions: true,
-      statKey: `focus:${group.id}`,
-    });
+    return createFromSeed(
+      {
+        origin,
+        title: category.label,
+        tone: 'x',
+        mode: 'practice',
+        questions: shuffleQuestions(filterQuestions(pack, category.filter)),
+        shuffleOptions: true,
+        statKey: `focus:${group.id}`,
+      },
+      trueFalseLabels,
+    );
   }
 
   if (origin.kind === 'wrongbook') {
     const ids = new Set(Object.keys(wrongbook));
     const questions = shuffleQuestions(pack.questions.filter(question => ids.has(question.id)));
 
-    return createFromSeed({
-      origin,
-      title: '錯題本',
-      tone: 'x',
-      mode: 'practice',
-      questions,
-      shuffleOptions: true,
-      statKey: 'wrongbook',
-    });
+    return createFromSeed(
+      {
+        origin,
+        title: '錯題本',
+        tone: 'x',
+        mode: 'practice',
+        questions,
+        shuffleOptions: true,
+        statKey: 'wrongbook',
+      },
+      trueFalseLabels,
+    );
   }
 
   const requested = new Set(origin.questionIds);
   const questions = shuffleQuestions(pack.questions.filter(question => requested.has(question.id)));
 
-  return createFromSeed({
-    origin: { kind: 'retry', questionIds: [...requested] },
-    title: '錯題重練',
-    tone: 'x',
-    mode: 'practice',
-    questions,
-    shuffleOptions: true,
-    statKey: 'retry',
-  });
+  return createFromSeed(
+    {
+      origin: { kind: 'retry', questionIds: [...requested] },
+      title: '錯題重練',
+      tone: 'x',
+      mode: 'practice',
+      questions,
+      shuffleOptions: true,
+      statKey: 'retry',
+    },
+    trueFalseLabels,
+  );
 }
 
 export interface SessionOutcome {

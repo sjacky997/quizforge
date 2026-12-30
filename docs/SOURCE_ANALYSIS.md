@@ -116,7 +116,7 @@ pt-q1a2b3c
 2. **資料 schema**：原本 `BANK` 是沒有型別的巨大陣列；新格式有型別、ID、難度名詞與可選 tags。
 3. **自動發現**：`import.meta.glob` 找到所有 pack；不需要在程式內加入 subject 設定。
 4. **自動驗證**：啟動時檢查索引、重複 id、reference 與 focus 設定；原本沒有。
-5. **單元測試**：填答比對、選項洗牌、計分、錯題本、題庫完整性共有 27 個測試。
+5. **單元測試**：填答比對、選項洗牌、計分、錯題本、題庫完整性與雙語 overlay 共有 34 個測試。
 6. **練習/考試狀態機**：原本以多個 DOM class 與 closure 控制；現在以不可變 session state 表達。
 7. **重練範圍**：原本在結果頁按「再練一次」可能回到目前選的難度，而不是原本的專練範圍；新版用 `origin` 重建同一範圍。
 8. **無障礙**：按鈕語意、`aria-pressed`、`aria-live`、progressbar、表格 caption、鍵盤 focus 樣式。
@@ -124,6 +124,18 @@ pt-q1a2b3c
 10. **CSS**：保留原深色視覺語言，但重整為 module scale、responsive 與 reduced-motion。
 11. **部署**：原本只能在豆包平台；新版可 build 成靜態檔，GitHub Pages workflow 模板已附（目前未啟用）。
 12. **錯誤訊息**：內容格式錯誤會在 build/啟動階段以 index 指出，而不是靜默少題。
+13. **中英雙語**：新增 English UI 與 838 題的英文 overlay；可在 session 進行中切換，進度與錯題本不受影響。
+
+## 英文版本
+
+原始頁面只有繁體中文。新版新增：
+
+- UI 字典：`src/i18n/strings.ts`（`zh-Hant` / `en`）。
+- 題庫 overlay：`src/content/translations/penetration-testing.en.json`，覆蓋全部 838 題的題幹、選項、解析，以及有 hint／snippet 的題目。
+- 專練名稱、難度描述、端口／CVSS 速查表與 footer 來源文字也有英文版。
+- 題目 `id`、答案索引、選項數、難度與 tags 不變；英文版不是第二份獨立題庫，而是疊在繁中 base pack 上。
+- 翻譯由 AI 輔助，使用標準資安術語；已通過完整性、選項數、索引與無 CJK 字元的自動測試。高風險考試前仍建議人工抽查。
+- 切換語言時，`localizeSession` 以 question id 與原選項次序重建顯示文字，因此正在作答的 session 不會被重置。
 
 ## 未保留的部分
 

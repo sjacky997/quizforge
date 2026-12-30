@@ -1,9 +1,10 @@
 import { useEffect } from 'react';
 import { RichText } from '../../components/RichText';
 import { useElapsedSeconds } from '../../hooks/useElapsedSeconds';
+import { useI18n } from '../../i18n/LocaleProvider';
+import { QUESTION_TYPE_LABEL_KEYS } from '../../i18n/strings';
 import { formatDuration } from '../../lib/format';
 import {
-  TYPE_LABELS,
   answerLabel,
   correctAnswerLabel,
   isCorrect,
@@ -26,8 +27,10 @@ function shortcutIndex(key: string): number {
 }
 
 export function QuizView({ session, onAnswer, onConfirm, onNext, onQuit }: QuizViewProps) {
+  const { t } = useI18n();
   const item = session.items[session.index];
   const question = item.question;
+  const typeLabel = t(QUESTION_TYPE_LABEL_KEYS[question.type]);
   const index = session.index;
   const answer = session.answers[index];
   const locked = session.locked[index];
@@ -123,20 +126,22 @@ export function QuizView({ session, onAnswer, onConfirm, onNext, onQuit }: QuizV
   const hint = locked
     ? ''
     : question.type === 'multi'
-      ? '可選多個選項，全部正確才給分；選好按「確認答案」'
+      ? t('quiz.hintMulti')
       : question.type === 'fill'
         ? question.ignoreTokenOrder === false
-          ? '輸入答案後按「確認答案」或 Enter（大小寫與引號不計，參數順序需一致）'
-          : '輸入答案後按「確認答案」或 Enter（大小寫、引號與參數順序不計）'
-        : '選一個答案（快捷鍵 1–9 / A–I）';
+          ? t('quiz.hintFillStrict')
+          : t('quiz.hintFillLoose')
+        : t('quiz.hintSingle');
 
   return (
-    <section className="quiz-screen" aria-label="作答中">
+    <section className="quiz-screen" aria-label={t('quiz.aria')}>
       <div className="hud">
         <div className="badges">
           <span className={`badge ${session.tone}`}>{session.title}</span>
-          <span className="badge type">{TYPE_LABELS[question.type]}</span>
-          <span className="badge">{session.mode === 'practice' ? '練習模式' : '考試模式'}</span>
+          <span className="badge type">{typeLabel}</span>
+          <span className="badge">
+            {session.mode === 'practice' ? t('quiz.modePractice') : t('quiz.modeExam')}
+          </span>
         </div>
         <div className="right">
           <span>
@@ -149,7 +154,7 @@ export function QuizView({ session, onAnswer, onConfirm, onNext, onQuit }: QuizV
       <div
         className="progress"
         role="progressbar"
-        aria-label="答題進度"
+        aria-label={t('quiz.progressAria')}
         aria-valuemin={0}
         aria-valuemax={session.items.length}
         aria-valuenow={index}
@@ -159,7 +164,7 @@ export function QuizView({ session, onAnswer, onConfirm, onNext, onQuit }: QuizV
 
       <div className="card qcard">
         <div className="qmeta">
-          第 {index + 1} 題 · {TYPE_LABELS[question.type]}
+          {t('quiz.questionMeta', { number: index + 1, type: typeLabel })}
         </div>
         <p className="qtext">
           <RichText text={question.prompt} />
@@ -176,11 +181,11 @@ export function QuizView({ session, onAnswer, onConfirm, onNext, onQuit }: QuizV
                     : 'bad'
                   : ''
               }`}
-              aria-label="填空答案"
+              aria-label={t('quiz.inputAria')}
               autoComplete="off"
               autoCapitalize="off"
               spellCheck={false}
-              placeholder={question.hint ?? '輸入答案…'}
+              placeholder={question.hint ?? t('quiz.placeholder')}
               value={typeof answer === 'string' ? answer : ''}
               disabled={locked}
               onChange={event => onAnswer(event.target.value, false)}
@@ -193,7 +198,7 @@ export function QuizView({ session, onAnswer, onConfirm, onNext, onQuit }: QuizV
             />
           </div>
         ) : (
-          <div className="opts" role="group" aria-label="選項">
+          <div className="opts" role="group" aria-label={t('quiz.optionsAria')}>
             {item.choices.map((choice, choiceIndex) => {
               const selected = isSelected(choiceIndex);
               const classes = ['opt'];
@@ -232,21 +237,24 @@ export function QuizView({ session, onAnswer, onConfirm, onNext, onQuit }: QuizV
             <div className="hd">
               {isCorrect(item, answer)
                 ? question.type === 'fill'
-                  ? '✓ 正確'
-                  : '✓ 答對'
+                  ? t('quiz.feedbackCorrectFill')
+                  : t('quiz.feedbackCorrect')
                 : question.type === 'fill'
-                  ? '✕ 答案不正確'
-                  : '✕ 答錯'}
+                  ? t('quiz.feedbackWrongFill')
+                  : t('quiz.feedbackWrong')}
             </div>
             {question.type === 'fill' ? (
               <div className="ans">
-                你的答案：<s>{answerLabel(item, answer)}</s>
+                {t('quiz.yourAnswer')}
+                <s>{answerLabel(item, answer)}</s>
                 <br />
-                參考答案：<b>{correctAnswerLabel(item)}</b>
+                {t('quiz.referenceAnswer')}
+                <b>{correctAnswerLabel(item)}</b>
               </div>
             ) : (
               <div className="ans">
-                正確答案：<b>{correctAnswerLabel(item)}</b>
+                {t('quiz.correctAnswer')}
+                <b>{correctAnswerLabel(item)}</b>
               </div>
             )}
             <p>
@@ -259,7 +267,7 @@ export function QuizView({ session, onAnswer, onConfirm, onNext, onQuit }: QuizV
           <span className="hint">{hint}</span>
           <div className="action-buttons">
             <button type="button" className="btn ghost" data-quiz-action="quit" onClick={onQuit}>
-              結束
+              {t('quiz.end')}
             </button>
             {!locked && (question.type === 'multi' || question.type === 'fill') ? (
               <button
@@ -269,7 +277,7 @@ export function QuizView({ session, onAnswer, onConfirm, onNext, onQuit }: QuizV
                 disabled={!canConfirm}
                 onClick={onConfirm}
               >
-                確認答案
+                {t('quiz.confirm')}
               </button>
             ) : null}
             <button
@@ -279,7 +287,7 @@ export function QuizView({ session, onAnswer, onConfirm, onNext, onQuit }: QuizV
               disabled={!canNext}
               onClick={onNext}
             >
-              {isLast ? '交卷' : '下一題'}
+              {isLast ? t('quiz.submit') : t('quiz.next')}
             </button>
           </div>
         </div>

@@ -112,6 +112,14 @@ code {
   margin-bottom: 34px;
 }
 
+.home-header-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
 .brand-lockup {
   display: inline-flex;
   align-items: center;
@@ -162,6 +170,41 @@ code {
   border-radius: 50%;
   background: var(--ok);
   box-shadow: 0 0 0 4px rgba(46, 204, 143, 0.12);
+}
+
+.language-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.02);
+}
+
+.language-toggle button {
+  min-width: 34px;
+  padding: 3px 8px;
+  border: 0;
+  border-radius: 999px;
+  cursor: pointer;
+  color: var(--muted);
+  background: transparent;
+  font-size: 11px;
+  font-weight: 650;
+  line-height: 1.5;
+  transition:
+    color 0.18s ease,
+    background-color 0.18s ease;
+}
+
+.language-toggle button:hover {
+  color: #fff;
+}
+
+.language-toggle button.active {
+  color: #fff;
+  background: rgba(91, 140, 255, 0.32);
 }
 
 .hero {
@@ -520,11 +563,19 @@ code {
   animation: rise 0.35s ease both;
 }
 
+.subject-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-bottom: 18px;
+}
+
 .crumbs {
   display: flex;
   align-items: center;
   gap: 9px;
-  margin-bottom: 18px;
   color: var(--muted);
   font-size: 12.5px;
 }
@@ -694,10 +745,10 @@ code {
 
 .type-summary {
   display: flex;
+  flex: 0 0 auto;
   flex-wrap: wrap;
   justify-content: flex-end;
   gap: 6px;
-  max-width: 430px;
   padding-top: 4px;
 }
 
@@ -1709,6 +1760,10 @@ footer {
 
   .field {
     flex: 1 1 130px;
+  }
+
+  .field.mode-field {
+    flex-basis: 100%;
   }
 
   select {

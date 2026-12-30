@@ -1,21 +1,24 @@
 import { useEffect, useMemo } from 'react';
 import { ReferenceDisclosure } from '../../components/ReferenceDisclosure';
+import { useI18n } from '../../i18n/LocaleProvider';
+import { QUESTION_TYPE_SHORT_KEYS } from '../../i18n/strings';
+import { showDifficultyTag } from '../../lib/difficulty';
 import { filterQuestions, standardPool, typeCounts } from '../../lib/questions';
 import type { StandardSetup } from '../../lib/session';
 import type {
   DifficultyChoice,
   FocusGroup,
-  SubjectPack,
   QuestionType,
+  SubjectPack,
 } from '../../types/content';
 import type { Stats } from '../../types/progress';
 
 const DIFFICULTY_ORDER: DifficultyChoice[] = ['easy', 'medium', 'hard', 'mixed'];
 const COUNT_OPTIONS = [
-  { value: 20, label: '20 題（快練）' },
-  { value: 40, label: '40 題' },
-  { value: 60, label: '60 題' },
-  { value: 0, label: '全部' },
+  { value: 20, labelKey: 'start.count20' as const },
+  { value: 40, labelKey: 'start.count40' as const },
+  { value: 60, labelKey: 'start.count60' as const },
+  { value: 0, labelKey: 'start.countAll' as const },
 ];
 
 interface StartViewProps {
@@ -39,6 +42,7 @@ function FocusGroupCard({
   group: FocusGroup;
   onStartFocus: (groupId: string, categoryId: string) => void;
 }) {
+  const { t } = useI18n();
   const categoryCounts = useMemo(
     () =>
       Object.fromEntries(
@@ -70,14 +74,21 @@ function FocusGroupCard({
         <div className="focus-title-row">
           <h3 id={`focus-${group.id}`}>{group.title}</h3>
           <span>
-            {referencePrefix}
-            {uniqueQuestionCount} 題 · {group.categories.length} 個分類
+            {t('focus.meta', {
+              referencePrefix,
+              questions: uniqueQuestionCount,
+              categories: group.categories.length,
+            })}
           </span>
         </div>
         {group.description && <p>{group.description}</p>}
       </div>
 
-      <div className="focus-actions" role="group" aria-label={`${group.title}分類`}>
+      <div
+        className="focus-actions"
+        role="group"
+        aria-label={t('focus.categoriesAria', { title: group.title })}
+      >
         {group.categories.map(category => (
           <button
             key={category.id}
@@ -111,6 +122,7 @@ export function StartView({
   onClearWrongbook,
   onStartFocus,
 }: StartViewProps) {
+  const { t } = useI18n();
   const poolSize = standardPool(pack, setup.difficulty, setup.type).length;
   const counts = typeCounts(pack);
 
@@ -120,7 +132,7 @@ export function StartView({
 
   const handleClear = () => {
     if (wrongCount === 0) return;
-    if (window.confirm('清空錯題本？此動作無法復原。')) onClearWrongbook();
+    if (window.confirm(t('wrongbook.clearConfirm'))) onClearWrongbook();
   };
 
   return (
@@ -128,27 +140,19 @@ export function StartView({
       <section className="card start" aria-labelledby="difficulty-title">
         <div className="start-heading">
           <div>
-            <h2 id="difficulty-title">選擇難易度</h2>
+            <h2 id="difficulty-title">{t('start.chooseDifficulty')}</h2>
             <p className="sub">{pack.tagline}</p>
           </div>
-          <div className="type-summary" aria-label="題型數量">
-            {Object.entries({
-              single: counts.single,
-              tf: counts.tf,
-              multi: counts.multi,
-              fill: counts.fill,
-            }).map(([type, count]) => (
+          <div className="type-summary" aria-label={t('start.typeSummaryAria')}>
+            {(Object.keys(counts) as QuestionType[]).map(type => (
               <span key={type}>
-                {type === 'single' && `單選 ${count}`}
-                {type === 'tf' && `判斷 ${count}`}
-                {type === 'multi' && `多選 ${count}`}
-                {type === 'fill' && `填空 ${count}`}
+                {t(QUESTION_TYPE_SHORT_KEYS[type])} {counts[type]}
               </span>
             ))}
           </div>
         </div>
 
-        <div className="diffs" role="group" aria-label="難易度">
+        <div className="diffs" role="group" aria-label={t('start.chooseDifficulty')}>
           {DIFFICULTY_ORDER.map(difficulty => {
             const meta = pack.difficulties[difficulty];
             const count =
@@ -165,11 +169,13 @@ export function StartView({
                 aria-pressed={difficulty === setup.difficulty}
                 onClick={() => onSetupChange({ difficulty })}
               >
-                {best ? <span className="best">最佳 {best} 分</span> : null}
-                <span className="tag">{meta.tag}</span>
+                {best ? <span className="best">{t('start.best', { score: best })}</span> : null}
+                {showDifficultyTag(meta) ? <span className="tag">{meta.tag}</span> : null}
                 <span className="diff-name">{meta.label}</span>
                 <span className="diff-description">{meta.description}</span>
-                <span className="diff-count">{count} 題</span>
+                <span className="diff-count">
+                  {t('common.questionCount', { count })}
+                </span>
                 <span className="bar" aria-hidden="true">
                   <i style={{ width: `${(count / pack.questions.length) * 100}%` }} />
                 </span>
@@ -181,7 +187,7 @@ export function StartView({
         <div className="setup-row">
           <div className="setup-fields">
             <label className="field">
-              <span className="field-label">題數</span>
+              <span className="field-label">{t('start.questionCountLabel')}</span>
               <select
                 value={setup.count}
                 onChange={event => onSetupChange({ count: Number(event.target.value) })}
@@ -192,36 +198,38 @@ export function StartView({
                     value={option.value}
                     disabled={option.value !== 0 && option.value > poolSize}
                   >
-                    {option.label}
+                    {t(option.labelKey)}
                   </option>
                 ))}
               </select>
             </label>
 
             <label className="field">
-              <span className="field-label">題型</span>
+              <span className="field-label">{t('start.typeLabel')}</span>
               <select
                 value={setup.type}
                 onChange={event =>
                   onSetupChange({ type: event.target.value as QuestionType | 'all' })
                 }
               >
-                <option value="all">全部題型</option>
-                <option value="single">單選</option>
-                <option value="tf">判斷（T/F）</option>
-                <option value="multi">多選（全對才給分）</option>
-                <option value="fill">填空</option>
+                <option value="all">{t('typeOption.all')}</option>
+                <option value="single">{t('typeOption.single')}</option>
+                <option value="tf">{t('typeOption.tf')}</option>
+                <option value="multi">{t('typeOption.multi')}</option>
+                <option value="fill">{t('typeOption.fill')}</option>
               </select>
             </label>
 
-            <label className="field">
-              <span className="field-label">模式</span>
+            <label className="field mode-field">
+              <span className="field-label">{t('start.modeLabel')}</span>
               <select
                 value={setup.mode}
-                onChange={event => onSetupChange({ mode: event.target.value as 'practice' | 'exam' })}
+                onChange={event =>
+                  onSetupChange({ mode: event.target.value as 'practice' | 'exam' })
+                }
               >
-                <option value="practice">練習模式（立即看解析）</option>
-                <option value="exam">考試模式（交卷後看解析）</option>
+                <option value="practice">{t('mode.practice')}</option>
+                <option value="exam">{t('mode.exam')}</option>
               </select>
             </label>
 
@@ -231,7 +239,7 @@ export function StartView({
                 checked={setup.shuffle}
                 onChange={event => onSetupChange({ shuffle: event.target.checked })}
               />
-              <span>選項洗牌</span>
+              <span>{t('start.shuffle')}</span>
             </label>
           </div>
 
@@ -241,31 +249,35 @@ export function StartView({
             disabled={poolSize === 0}
             onClick={onStartStandard}
           >
-            開始測驗
+            {t('start.startButton')}
           </button>
         </div>
 
-        <p className="hint setup-hint">
-          目前可選 {poolSize} 題（此難度 × 題型） · 快捷鍵：1–9 或 A–I 選答 · Enter 下一題 ·
-          多選與填空按「確認答案」鎖定後才計分
-        </p>
+        <p className="hint setup-hint">{t('start.poolHint', { count: poolSize })}</p>
       </section>
 
-      <section className="bookbar" aria-label="錯題本">
+      <section className="bookbar" aria-label={t('wrongbook.title')}>
         <div className="bl">
-          <b>錯題本</b>
+          <b>{t('wrongbook.title')}</b>
           <span>
             {wrongCount
-              ? `${wrongCount} 題待複習（答對即自動移出）`
-              : '暫無錯題，做完測驗會自動收集'}
+              ? t('wrongbook.meta', { count: wrongCount })
+              : t('wrongbook.empty')}
           </span>
         </div>
         <div className="grow" />
-        <button type="button" className="btn ghost" disabled={wrongCount === 0} onClick={onStartWrongbook}>
-          {wrongCount ? `複習錯題本（${wrongCount}）` : '複習錯題本'}
+        <button
+          type="button"
+          className="btn ghost"
+          disabled={wrongCount === 0}
+          onClick={onStartWrongbook}
+        >
+          {wrongCount
+            ? t('wrongbook.reviewCount', { count: wrongCount })
+            : t('wrongbook.review')}
         </button>
         <button type="button" className="btn clr" disabled={wrongCount === 0} onClick={handleClear}>
-          清空
+          {t('wrongbook.clear')}
         </button>
       </section>
 

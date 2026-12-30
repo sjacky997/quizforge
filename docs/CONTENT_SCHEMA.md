@@ -267,3 +267,73 @@ npm run build
 ```
 
 `questions` 不可為空；至少要放一題才能通過驗證。
+
+## Translation overlay（i18n）
+
+避免為每種語言複製一整套題庫，翻譯以 overlay 檔案描述：
+
+```
+src/content/translations/<subject-id>.<locale>.json
+```
+
+目前檔案：
+
+```
+src/content/translations/penetration-testing.en.json
+```
+
+Base pack 是繁體中文；`en` overlay 只存放可翻譯欄位。載入時會先驗證 base pack，再用 overlay 覆寫，因此：
+
+- 題目 `id`、`answer` indexes、`difficulty`、`tags`、`skill`、`theme` 不變。
+- UI 會在同一個 session 內即時切換語言，不必重新開始。
+- 錯題本與最佳分數以相同 id／difficulty 繼續使用。
+
+### 最外層
+
+| 欄位 | 型別 | 說明 |
+| --- | --- | --- |
+| `schemaVersion` | `1` | 格式版本。 |
+| `locale` | `en` 等 | 必須是支援的 locale。 |
+| `subjectId` | string | 必須對應 base pack 的 `id`。 |
+| `title` | string | 英文標題，**不要再包含課程代碼**，因為 UI 已顯示 `code`。 |
+| `shortTitle` | string | footer 用短名稱。 |
+| `tagline` | string | 標題下的說明。 |
+| `description` | string | 首頁卡片描述。 |
+| `sourceNote` | string | 內容來源。 |
+| `difficulties` | object | `easy`/`medium`/`hard`/`mixed`，每個有 `label`、`tag`、`description`。 |
+| `focusGroups` | object | key 為 group id，含 `title`、`description`、`categories`（category id → label）。 |
+| `references` | object | key 為 table id，含 `title`、`summaryPrefix`、`rowUnit`、`columns`、`rows`。 |
+| `questions` | object | key 為 question id，value 見下。 |
+
+### Question translation
+
+```json
+{
+  "pt-example": {
+    "prompt": "Which service corresponds to TCP port 25?",
+    "choices": ["SMTP (email)", "DNS", "POP3", "Telnet"],
+    "explanation": "25/TCP is SMTP...",
+    "hint": "nmap …"
+  }
+}
+```
+
+- `prompt`、`explanation`：必填。
+- `choices`：若原題有 choices，必須提供相同數量、相同順序的英文選項；答案索引不會被翻譯。
+- `hint`、`snippet`：若原題有，翻譯檔也必須提供，避免英文介面混入中文。
+- `acceptedAnswers`：命令與數值通常不需翻譯；如某語言真的需要改寫可接受答案，可在此欄提供（未提供時沿用 base）。
+- 不包含 `answer`：選項順序與正解索引由 base pack 負責。
+
+### 完整性與測試
+
+- `validateSubjectTranslation` 會檢查所有 838 個 question id、選項數、hint／snippet、focus categories 與 reference rows。
+- `src/tests/i18n.test.ts` 檢查：
+  - 英文翻譯所有題目都被覆蓋；
+  - 英文 UI／題幹／選項／解析不含 CJK；
+  - 選項數量與答案索引保持不變；
+  - 語言切換不影響進行中 session 的答案與鎖定狀態。
+- 新增語言時，除了 translation JSON，還需要在 `src/types/i18n.ts` 的 `LOCALES`、`src/i18n/strings.ts` 的字典，以及 `getSubjectTranslation` 的分支加入該 locale。UI 元件本身不用改。
+
+### Base 語言
+
+目前 base pack 是繁體中文，UI 也是繁中／英文雙語。如果某個新學科的 base 內容本身不是中文，仍建議保留一個完整 base pack；overlay 只負責該學科的英語（或其他語言）顯示。不要把 UI 字串寫進 pack，否則同一段文字會在多個學科重複。

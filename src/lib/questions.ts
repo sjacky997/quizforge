@@ -7,13 +7,6 @@ import type {
 } from '../types/content';
 import { matchesAcceptedAnswer } from './fill';
 
-export const TYPE_LABELS: Record<QuestionType, string> = {
-  single: '單選',
-  tf: '判斷',
-  multi: '多選',
-  fill: '填空',
-};
-
 export function letterAt(index: number): string {
   return String.fromCharCode(65 + index);
 }
@@ -78,7 +71,11 @@ function shuffledIndexes(length: number): number[] {
   return indexes;
 }
 
-export function prepareQuestion(question: Question, shuffleOptions: boolean): PreparedQuestion {
+export function prepareQuestion(
+  question: Question,
+  shuffleOptions: boolean,
+  trueFalseLabels: [string, string] = ['正確', '錯誤'],
+): PreparedQuestion {
   if (question.type === 'fill') {
     return { question, choices: [], correct: [], order: [] };
   }
@@ -86,7 +83,7 @@ export function prepareQuestion(question: Question, shuffleOptions: boolean): Pr
   if (question.type === 'tf') {
     return {
       question,
-      choices: ['正確', '錯誤'],
+      choices: trueFalseLabels,
       correct: [question.answer ? 0 : 1],
       order: [0, 1],
     };
@@ -137,19 +134,23 @@ export function isCorrect(prepared: PreparedQuestion, answer: Answer): boolean {
   return typeof answer === 'number' && correct.includes(answer);
 }
 
-export function answerLabel(prepared: PreparedQuestion, answer: Answer): string {
-  if (!isAttempted(answer)) return '未作答';
+export function answerLabel(
+  prepared: PreparedQuestion,
+  answer: Answer,
+  unansweredLabel = '未作答',
+): string {
+  if (!isAttempted(answer)) return unansweredLabel;
   if (prepared.question.type === 'fill') return String(answer);
 
   if (prepared.question.type === 'multi') {
-    if (!Array.isArray(answer)) return '未作答';
+    if (!Array.isArray(answer)) return unansweredLabel;
     return answer
       .map(index => letterAt(index))
       .sort()
       .join(', ');
   }
 
-  return typeof answer === 'number' ? letterAt(answer) : '未作答';
+  return typeof answer === 'number' ? letterAt(answer) : unansweredLabel;
 }
 
 export function correctAnswerLabel(prepared: PreparedQuestion): string {

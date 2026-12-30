@@ -4,10 +4,13 @@
 
 目前收錄 **03CIT4062 滲透測試筆試題庫**：838 題，包含單選、判斷、多選與指令填空，並提供端口與 CVSS v3.1 專項訓練。
 
+介面支援 **繁體中文／English**，右上角可切換；英文版包含 UI、題目、選項、解析、專練名稱與速查表。切換語言不會中斷進行中的測驗。
+
 ![QuizForge 首頁](docs/screenshots/landing.png)
 
 ## 功能
 
+- **中英雙語**：繁體中文與 English 即時切換；838 題均有英文題幹、選項與解析。
 - **三個難度 + 混合模式**：基礎 314 題、中等 310 題、困難 214 題；可選題型、題數與是否洗牌。
 - **練習模式 / 考試模式**：練習即時顯示答案與解析；考試模式下，單選可先改答案，按「下一題」後前進，交卷後才看解析。
 - **四種題型**：單選、判斷（T/F）、多選（全對才給分）、填空（大小寫、引號與參數順序可忽略，個別題目可設為順序敏感）。
@@ -19,6 +22,8 @@
 - **響應式**：手機與桌面皆可用；桌面題庫畫面如以下預覽。
 
 ![QuizForge 練習畫面](docs/screenshots/practice.png)
+
+![QuizForge English practice](docs/screenshots/practice-en.png)
 
 ## 快速開始
 
@@ -66,7 +71,7 @@ python -m http.server 8003 --directory dist
 | `npm run dev` | 啟動 Vite 開發伺服器 |
 | `npm run build` | 型別檢查並建置到 `dist/` |
 | `npm run preview` | 預覽建置結果 |
-| `npm test` | 跑 Vitest（答題、計分、錯題本、題庫完整性） |
+| `npm test` | 跑 Vitest（答題、計分、錯題本、題庫完整性、雙語翻譯） |
 | `npm run validate:content` | 獨立驗證題庫 pack 格式 |
 | `npm run check` | 依序驗證內容、跑測試、建置 |
 | `python -m http.server 8003 --directory dist` | 用 Python 標準庫服務建置後的靜態網站（venv 可選） |
@@ -88,7 +93,9 @@ src/content/packs/
 - `focusGroups`：專項訓練分類，透過 `skill` / `tags` 篩選題目
 - `references`：專項速查表
 
-Vite 以 `import.meta.glob` 自動發現所有 pack；新增檔案就會出現在首頁。詳細欄位見 [docs/CONTENT_SCHEMA.md](docs/CONTENT_SCHEMA.md)，加入流程見 [docs/ADDING_A_SUBJECT.md](docs/ADDING_A_SUBJECT.md)。
+介面文字在 `src/i18n/strings.ts`，題庫的英文版本則放在 `src/content/translations/`。目前 `penetration-testing.en.json` 覆蓋 838 題的題幹、選項、解析與所有顯示文字；英文 pack 以 overlay 方式疊在中文原題上，不重複維護題目結構。
+
+Vite 以 `import.meta.glob` 自動發現所有 pack 與翻譯檔；新增檔案就會出現在首頁。詳細欄位見 [docs/CONTENT_SCHEMA.md](docs/CONTENT_SCHEMA.md)，加入流程見 [docs/ADDING_A_SUBJECT.md](docs/ADDING_A_SUBJECT.md)。
 
 ## 專案結構
 
@@ -100,12 +107,13 @@ Vite 以 `import.meta.glob` 自動發現所有 pack；新增檔案就會出現�
 ├── src/
 │   ├── App.tsx                 # Hash 路由與首頁/學科切換
 │   ├── components/             # 共用 UI（品牌、RichText、速查表）
-│   ├── content/                # 題庫 packs 與自動登錄
+│   ├── content/                # 題庫 packs、翻譯 overlay 與自動登錄
 │   ├── features/
 │   │   ├── home/               # 學科入口首頁
 │   │   └── subject/            # 開始 / 作答 / 結果
 │   ├── hooks/                  # 進度、路由、計時
-│   ├── lib/                    # 純邏輯：出題、計分、錯題本、驗證
+│   ├── i18n/                   # UI 字串、語言 provider 與切換邏輯
+│   ├── lib/                    # 純邏輯：出題、計分、錯題本、驗證、本地化
 │   ├── tests/                  # Vitest 單元與內容測試
 │   ├── types/                  # 型別
 │   └── styles.css              # 全站樣式
@@ -129,9 +137,10 @@ Vite 以 `import.meta.glob` 自動發現所有 pack；新增檔案就會出現�
 
 1. 複製 `penetration-testing.json` 的結構，建立 `src/content/packs/<你的-id>.json`。
 2. 改 `id`（必須與檔名一致）、標題、問題與 `focusGroups`／`references`。
-3. `npm run validate:content`。
-4. `npm test` 與 `npm run build`。
-5. 首頁會自動多一張學科卡，不需要改任何 React 程式。
+3. 如需英文介面，建立 `src/content/translations/<你的-id>.en.json`（格式見文件）。
+4. `npm run validate:content`。
+5. `npm test` 與 `npm run build`。
+6. 首頁會自動多一張學科卡，不需要改任何 React 程式。
 
 完整模板、各題型 JSON 範例與檢查清單見 [docs/ADDING_A_SUBJECT.md](docs/ADDING_A_SUBJECT.md)。
 
@@ -169,10 +178,18 @@ git push
 - [docs/SOURCE_ANALYSIS.md](docs/SOURCE_ANALYSIS.md) — 原網站分析、功能對照與資料轉換
 - [docs/GITHUB_WORKFLOW.md](docs/GITHUB_WORKFLOW.md) — 命名建議、首次推送、日常更新、Pages 設定
 
+## 語言與翻譯
+
+- 預設語言依瀏覽器語言判斷，之後以右上角切換，選擇會存在 `localStorage`。
+- 英文題庫由 AI 輔助翻譯，已做完整性、選項數、答案索引與「不含中文」自動測試；正式用於高風險考試前，仍建議抽查少數題目的用語與答案。
+- 英文題目使用 `src/content/translations/penetration-testing.en.json`；UI 字串使用 `src/i18n/strings.ts`。
+
+![QuizForge English interface](docs/screenshots/landing-en.png)
+
 ## 已知限制
 
 - 目前只有本地 `localStorage`，不同裝置／瀏覽器不會同步，也沒有帳號。
-- 題庫全部以 JSON 打包進前端；學科變多、每科題數變大時，應改成按學科 lazy load。
+- 題庫與翻譯檔全部以 JSON 打包進前端；學科或語言變多、內容變大時，應改成按學科／語言 lazy load。
 - 沒有後台、題目編輯器或版本審核流程；內容更新目前以 Git 為準。
 - 圖形、圖片與數學式尚未有專用欄位；現有內容不需要。
 - 這個版本沒有提供 LICENSE；是否公開發佈、採用哪種授權，需由 repo 所有者決定。

@@ -1,6 +1,9 @@
-import { useCallback, useEffect, useState, type CSSProperties } from 'react';
+import { useCallback, useEffect, useMemo, useState, type CSSProperties } from 'react';
+import { LanguageToggle } from '../../components/LanguageToggle';
 import { useSubjectProgress } from '../../hooks/useSubjectProgress';
+import { useI18n } from '../../i18n/LocaleProvider';
 import { typeCounts, type Answer } from '../../lib/questions';
+import { localizeSession } from '../../lib/localize';
 import {
   createSession,
   type QuizSession,
@@ -24,6 +27,7 @@ const DEFAULT_SETUP: StandardSetup = {
 };
 
 export function SubjectPage({ pack }: { pack: SubjectPack }) {
+  const { t } = useI18n();
   const { stats, wrongbook, wrongCount, recordSession, clearWrongBook } = useSubjectProgress(pack);
   const [view, setView] = useState<View>('start');
   const [session, setSession] = useState<QuizSession | null>(null);
@@ -39,9 +43,12 @@ export function SubjectPage({ pack }: { pack: SubjectPack }) {
   }, [view]);
 
   const begin = (origin: SessionOrigin) => {
-    const nextSession = createSession(pack, origin, wrongbook);
+    const nextSession = createSession(pack, origin, wrongbook, [
+      t('quiz.true'),
+      t('quiz.false'),
+    ]);
     if (!nextSession) {
-      window.alert('這個範圍目前沒有題目。');
+      window.alert(t('subject.noQuestions'));
       return;
     }
     setSession(nextSession);
@@ -64,7 +71,7 @@ export function SubjectPage({ pack }: { pack: SubjectPack }) {
   };
 
   const onQuit = () => {
-    if (window.confirm('結束本次測驗並看成績？')) finish();
+    if (window.confirm(t('subject.quitConfirm'))) finish();
   };
 
   const setCurrentAnswer = (answer: Answer, lock: boolean) => {
@@ -139,19 +146,40 @@ export function SubjectPage({ pack }: { pack: SubjectPack }) {
   };
 
   const counts = typeCounts(pack);
-  const bankInfo = `題庫 ${pack.questions.length} 題 · 單選 ${counts.single} / 判斷 ${counts.tf} / 多選 ${counts.multi} / 填空 ${counts.fill}`;
+  const bankInfo = t('subject.bankInfo', {
+    total: pack.questions.length,
+    single: counts.single,
+    tf: counts.tf,
+    multi: counts.multi,
+    fill: counts.fill,
+  });
   const themeStyle = {
     '--subject-from': pack.theme.from,
     '--subject-to': pack.theme.to,
   } as CSSProperties;
 
+  const displaySession = useMemo(
+    () =>
+      session
+        ? localizeSession(session, pack, {
+            trueFalse: [t('quiz.true'), t('quiz.false')],
+            wrongbookTitle: t('session.wrongbookTitle'),
+            retryTitle: t('session.retryTitle'),
+          })
+        : null,
+    [pack, session, t],
+  );
+
   return (
     <div className="wrap subject-wrap">
-      <nav className="crumbs" aria-label="頁面路徑">
-        <a href="#/">← 所有學科</a>
-        <span aria-hidden="true">/</span>
-        <span>QuizForge</span>
-      </nav>
+      <div className="subject-nav">
+        <nav className="crumbs" aria-label={t('subject.crumbsAria')}>
+          <a href="#/">{t('subject.back')}</a>
+          <span aria-hidden="true">/</span>
+          <span>QuizForge</span>
+        </nav>
+        <LanguageToggle />
+      </div>
 
       <header className="top">
         <div className="brand">
@@ -182,9 +210,9 @@ export function SubjectPage({ pack }: { pack: SubjectPack }) {
         />
       ) : null}
 
-      {view === 'quiz' && session ? (
+      {view === 'quiz' && displaySession ? (
         <QuizView
-          session={session}
+          session={displaySession}
           onAnswer={setCurrentAnswer}
           onConfirm={confirmCurrentAnswer}
           onNext={nextQuestion}
@@ -192,19 +220,26 @@ export function SubjectPage({ pack }: { pack: SubjectPack }) {
         />
       ) : null}
 
-      {view === 'result' && session && outcome ? (
+      {view === 'result' && displaySession && outcome ? (
         <ResultView
-          session={session}
+          session={displaySession}
           outcome={outcome}
           wrongCount={wrongCount}
-          onAgain={() => begin(session.origin)}
+          onAgain={() => {
+            if (session) begin(session.origin);
+          }}
           onRetryWrong={retryWrong}
           onHome={backHome}
         />
       ) : null}
 
       <footer>
-        {pack.code} {pack.shortTitle} · 題庫共 {pack.questions.length} 題 · {pack.sourceNote}
+        {t('subject.footer', {
+          code: pack.code,
+          shortTitle: pack.shortTitle,
+          total: pack.questions.length,
+          sourceNote: pack.sourceNote,
+        })}
       </footer>
     </div>
   );

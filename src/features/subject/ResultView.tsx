@@ -1,8 +1,9 @@
 import type { CSSProperties } from 'react';
 import { RichText } from '../../components/RichText';
-import { formatDuration, resultHeadline } from '../../lib/format';
+import { useI18n } from '../../i18n/LocaleProvider';
+import { QUESTION_TYPE_LABEL_KEYS } from '../../i18n/strings';
+import { formatDuration } from '../../lib/format';
 import {
-  TYPE_LABELS,
   answerLabel,
   correctAnswerLabel,
 } from '../../lib/questions';
@@ -17,6 +18,13 @@ interface ResultViewProps {
   onHome: () => void;
 }
 
+function headlineKey(score: number) {
+  if (score >= 90) return 'result.headline90' as const;
+  if (score >= 75) return 'result.headline75' as const;
+  if (score >= 60) return 'result.headline60' as const;
+  return 'result.headline0' as const;
+}
+
 export function ResultView({
   session,
   outcome,
@@ -25,6 +33,7 @@ export function ResultView({
   onRetryWrong,
   onHome,
 }: ResultViewProps) {
+  const { t } = useI18n();
   const wrongItems = outcome.wrongIndexes.map(index => ({
     item: session.items[index],
     answer: session.answers[index],
@@ -36,44 +45,47 @@ export function ResultView({
       <div className="ring" style={ringStyle} aria-hidden="true">
         <div className="in">
           <b>{outcome.score}</b>
-          <span>分</span>
+          <span>{t('result.scoreUnit')}</span>
         </div>
       </div>
 
-      <h2 id="result-title">{resultHeadline(outcome.score)}</h2>
+      <h2 id="result-title">{t(headlineKey(outcome.score))}</h2>
       <p className="sub result-sub">
-        範圍：{session.title} · 模式：{session.mode === 'practice' ? '練習' : '考試'} · 共{' '}
-        {outcome.total} 題
+        {t('result.subtitle', {
+          title: session.title,
+          mode: session.mode === 'practice' ? t('result.modePractice') : t('result.modeExam'),
+          total: outcome.total,
+        })}
       </p>
 
       <div className="stats">
         <div className="stat">
           <b>{outcome.correct}</b>
-          <span>答對</span>
+          <span>{t('result.statCorrect')}</span>
         </div>
         <div className="stat">
           <b>{outcome.total - outcome.correct}</b>
-          <span>答錯</span>
+          <span>{t('result.statWrong')}</span>
         </div>
         <div className="stat">
           <b>{outcome.score}%</b>
-          <span>正確率</span>
+          <span>{t('result.statRate')}</span>
         </div>
         <div className="stat">
           <b>{formatDuration(outcome.elapsedSeconds)}</b>
-          <span>用時</span>
+          <span>{t('result.statTime')}</span>
         </div>
       </div>
 
       <p className="book-info">
         {wrongCount
-          ? `錯題本現有 ${wrongCount} 題，可按「複習錯題本」集中補洞。`
-          : '錯題本已清空，沒有需要複習的題目。'}
+          ? t('result.bookInfo', { count: wrongCount })
+          : t('result.bookEmpty')}
       </p>
 
       <div className="result-actions">
         <button type="button" className="btn primary" onClick={onAgain}>
-          再練一次
+          {t('result.again')}
         </button>
         <button
           type="button"
@@ -81,40 +93,43 @@ export function ResultView({
           disabled={wrongItems.length === 0}
           onClick={onRetryWrong}
         >
-          只練錯題
+          {t('result.retryWrong')}
         </button>
         <button type="button" className="btn ghost" onClick={onHome}>
-          回首頁
+          {t('result.home')}
         </button>
       </div>
 
       <div className="review">
         {wrongItems.length === 0 ? (
           <h3>
-            錯題回顧 <em>全對，沒有錯題</em>
+            {t('result.reviewTitle')} <em>{t('result.reviewAllCorrect')}</em>
           </h3>
         ) : (
           <>
             <h3>
-              錯題回顧 <em>{wrongItems.length} 題</em>
+              {t('result.reviewTitle')}{' '}
+              <em>{t('result.reviewCount', { count: wrongItems.length })}</em>
             </h3>
             {wrongItems.map(({ item, answer }, index) => (
               <div className="wrong" key={`${item.question.id}-${index}`}>
                 <div className="q">
-                  <span className="tpill">{TYPE_LABELS[item.question.type]}</span>
+                  <span className="tpill">
+                    {t(QUESTION_TYPE_LABEL_KEYS[item.question.type])}
+                  </span>
                   <RichText text={item.question.prompt} />
                   {item.question.snippet ? <pre className="scan">{item.question.snippet}</pre> : null}
                 </div>
                 <div className="l">
-                  <b>你的答案：</b>
-                  {answerLabel(item, answer)}
+                  <b>{t('result.yourAnswer')}</b>
+                  {answerLabel(item, answer, t('result.unanswered'))}
                 </div>
                 <div className="l g">
-                  <b>正確答案：</b>
+                  <b>{t('result.correctAnswer')}</b>
                   {correctAnswerLabel(item)}
                 </div>
                 {item.question.type === 'multi' ? (
-                  <div className="l muted">多選需全部選對且不漏選才給分。</div>
+                  <div className="l muted">{t('result.multiNote')}</div>
                 ) : null}
                 <div className="e">
                   <RichText text={item.question.explanation} />

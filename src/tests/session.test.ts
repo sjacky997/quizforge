@@ -1,6 +1,5 @@
 import { describe, expect, it } from 'vitest';
 import { getSubject } from '../content';
-import { TYPE_LABELS } from '../lib/questions';
 import { createSession, scoreSession, type StandardSetup } from '../lib/session';
 
 const pack = getSubject('penetration-testing')!;
@@ -43,7 +42,6 @@ describe('session builder', () => {
     );
     expect(session!.items).toHaveLength(38);
     expect(session!.items.every(item => item.question.type === 'fill')).toBe(true);
-    expect(TYPE_LABELS.fill).toBe('填空');
   });
 
   it('builds the port-forward focus set', () => {

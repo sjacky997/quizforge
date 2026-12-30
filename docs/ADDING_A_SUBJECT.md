@@ -129,7 +129,32 @@ cp src/content/packs/penetration-testing.json \
 
 如果不需要速查表，`referenceIds` 設為 `[]`，`references` 也可為 `[]`。
 
-## 5. 驗證
+## 5. 加入英文翻譯（可選）
+
+介面的英文字串已在 `src/i18n/strings.ts`，不需要為每個學科重做。要讓新學科有英文版，請新增：
+
+```
+src/content/translations/<你的-id>.en.json
+```
+
+完整欄位見 [CONTENT_SCHEMA.md](CONTENT_SCHEMA.md) 的「Translation overlay」：
+
+- `subjectId` 必須等於 pack 的 `id`，`locale` 為 `en`。
+- 提供 `title`（**不要重複包含 code**）、`shortTitle`、`tagline`、`description`、`sourceNote`。
+- 提供四個難度的 `label` / `tag` / `description`。
+- 翻譯所有 `questions[...]` 的 `prompt`、`explanation`、`choices`；原題有 `hint`、`snippet` 的要一起翻譯。
+- focus groups 與 references 也要逐項翻譯。
+
+完成後：
+
+```bash
+npm test
+npm run build
+```
+
+`build` 會在啟動驗證時檢查該學科所有題目是否都有英文版；測試另外檢查英文題目不含中文、選項數一致與答案索引未變。未通過時不要 commit。
+
+## 6. 驗證
 
 ```bash
 npm run validate:content
@@ -151,7 +176,7 @@ npm run dev
 - 專練分類的數字合理，點下去能完成一輪。
 - 手機寬度下沒有橫向捲動。
 
-## 6. Commit 與 push
+## 7. Commit 與 push
 
 ```bash
 npm run check
@@ -169,6 +194,7 @@ git push
 - [ ] `fill.acceptedAnswers` 至少有一個答案；需要參數順序時設 `ignoreTokenOrder: false`。
 - [ ] `focusGroups` 的每個 category 都有 `skill` 或 `tags`，且 filter 真的命中題目。
 - [ ] `referenceIds` 都存在；表格每 row 的 cell 數正確。
+- [ ] 如有英文版，所有題目、選項、解析、hint、snippet、focus labels 與 references 都已翻譯，沒有中英混雜。
 - [ ] 內容來源與使用權限清楚；題庫不是自己原創時，不要誤用開放授權。
 - [ ] `npm run check` 通過。
 - [ ] 手機與桌面各看一次首頁與作答頁。
