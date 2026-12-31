@@ -10,7 +10,7 @@
   "description": "滲透測試流程、工具、端口、CVSS 與常見攻擊向量的筆試練習。",
   "sourceNote": "內容整理自課件與 Exam Master Notes",
   "sourceUrl": "https://ucn4tcy7cpyp.doubao.link/app/app_17mpqeajgbp",
-  "updatedAt": "2026-12-30",
+  "updatedAt": "2026-12-31",
   "theme": {
     "from": "#5b8cff",
     "to": "#7c5cff"
@@ -1030,7 +1030,11 @@
         "權限提升"
       ],
       "answer": 0,
-      "explanation": "CWE 是弱點分類；CWE-787 = Out-of-bounds Write。"
+      "explanation": "CWE 是弱點分類；CWE-787 = Out-of-bounds Write。",
+      "skill": "cwe-787",
+      "tags": [
+        "cwe"
+      ]
     },
     {
       "id": "pt-qmskay5",
@@ -1044,7 +1048,10 @@
         "威脅建模"
       ],
       "answer": 0,
-      "explanation": "可藉此理解漏洞產生的根本原因。"
+      "explanation": "可藉此理解漏洞產生的根本原因。",
+      "tags": [
+        "cwe"
+      ]
     },
     {
       "id": "pt-qzb557z",
@@ -4028,7 +4035,11 @@
         "CWE-798 Hardcoded Credentials"
       ],
       "answer": 0,
-      "explanation": "B701 纔是 CWE-94；B324 是 CWE-327。"
+      "explanation": "B701 纔是 CWE-94；B324 是 CWE-327。",
+      "skill": "cwe-78",
+      "tags": [
+        "cwe"
+      ]
     },
     {
       "id": "pt-qiu36uz",
@@ -4042,7 +4053,11 @@
         "CWE-89"
       ],
       "answer": 0,
-      "explanation": "autoescape 關閉會導致模板注入／XSS 風險。"
+      "explanation": "autoescape 關閉會導致模板注入／XSS 風險。",
+      "skill": "cwe-94",
+      "tags": [
+        "cwe"
+      ]
     },
     {
       "id": "pt-qbuymxf",
@@ -4056,7 +4071,11 @@
         "CWE-22"
       ],
       "answer": 0,
-      "explanation": "若用於非安全用途可加 usedforsecurity=False，屬誤報。"
+      "explanation": "若用於非安全用途可加 usedforsecurity=False，屬誤報。",
+      "skill": "cwe-327",
+      "tags": [
+        "cwe"
+      ]
     },
     {
       "id": "pt-q4oldr4",
@@ -4764,7 +4783,11 @@
         "緩衝區溢位"
       ],
       "answer": 0,
-      "explanation": "CWE-362 Race Condition；影響 2.6.22 至 4.8.3 核心。"
+      "explanation": "CWE-362 Race Condition；影響 2.6.22 至 4.8.3 核心。",
+      "skill": "cwe-362",
+      "tags": [
+        "cwe"
+      ]
     },
     {
       "id": "pt-q65j7po",
@@ -4778,7 +4801,10 @@
         "CSRF"
       ],
       "answer": 0,
-      "explanation": "Buffer Overflow 可能造成 DoS 或 RCE。"
+      "explanation": "Buffer Overflow 可能造成 DoS 或 RCE。",
+      "tags": [
+        "cwe"
+      ]
     },
     {
       "id": "pt-q5ig3y",
@@ -4792,7 +4818,10 @@
         "弱隨機數"
       ],
       "answer": 0,
-      "explanation": "CWE-250 不必要的權限、CWE-269 權限管理不當。"
+      "explanation": "CWE-250 不必要的權限、CWE-269 權限管理不當。",
+      "tags": [
+        "cwe"
+      ]
     },
     {
       "id": "pt-q9sjyvo",
@@ -8849,7 +8878,10 @@
         "沒有 HTTP 重新導向"
       ],
       "answer": 0,
-      "explanation": "應用層 XSS 可影響全站使用者，是該報告中最高 severity 的一項。"
+      "explanation": "應用層 XSS 可影響全站使用者，是該報告中最高 severity 的一項。",
+      "tags": [
+        "cwe"
+      ]
     },
     {
       "id": "pt-qn7z7x2",
@@ -12307,6 +12339,594 @@
       "tags": [
         "cvss"
       ]
+    },
+    {
+      "id": "pt-cwe79-1",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "CWE-79 代表哪一類弱點？",
+      "choices": [
+        "跨站腳本（Cross-site Scripting, XSS）",
+        "SQL 注入",
+        "跨站請求偽造（CSRF）",
+        "路徑遍歷"
+      ],
+      "answer": 0,
+      "explanation": "CWE-79 是跨站腳本（XSS）；成因通常是輸出未依情境編碼或轉義。",
+      "tags": [
+        "cwe",
+        "cwe-79"
+      ],
+      "skill": "cwe-79"
+    },
+    {
+      "id": "pt-cwe79-2",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "以下哪種措施最能直接防範 CWE-79？",
+      "choices": [
+        "依輸出情境進行編碼或轉義",
+        "以 MD5 儲存密碼",
+        "關閉 HTTPS",
+        "移除 CSRF token"
+      ],
+      "answer": 0,
+      "explanation": "XSS 的根本防線是依 HTML、屬性、JavaScript 或 URL 等情境編碼；CSP 可作縱深防禦。",
+      "tags": [
+        "cwe",
+        "cwe-79"
+      ],
+      "skill": "cwe-79"
+    },
+    {
+      "id": "pt-cwe89-1",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "CWE-89 對應哪一種弱點？",
+      "choices": [
+        "SQL 注入",
+        "跨站腳本",
+        "命令注入",
+        "不安全反序列化"
+      ],
+      "answer": 0,
+      "explanation": "CWE-89 是 SQL Injection；攻擊者把 SQL 語法注入查詢字串。",
+      "tags": [
+        "cwe",
+        "cwe-89"
+      ],
+      "skill": "cwe-89"
+    },
+    {
+      "id": "pt-cwe89-2",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "要從根本上修補 CWE-89，最有效的做法是？",
+      "choices": [
+        "使用參數化查詢（prepared statements）",
+        "只在前端過濾單引號",
+        "隱藏資料庫錯誤訊息",
+        "限制登入失敗次數"
+      ],
+      "answer": 0,
+      "explanation": "參數化查詢讓資料與 SQL 語法分離；隱藏錯誤與輸入過濾只是輔助。",
+      "tags": [
+        "cwe",
+        "cwe-89"
+      ],
+      "skill": "cwe-89"
+    },
+    {
+      "id": "pt-cwe78-1",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "CWE-78 代表哪一類弱點？",
+      "choices": [
+        "作業系統命令注入（OS Command Injection）",
+        "程式碼注入",
+        "SQL 注入",
+        "路徑遍歷"
+      ],
+      "answer": 0,
+      "explanation": "CWE-78 是 OS Command Injection；使用者輸入被當成系統命令的一部分執行。",
+      "tags": [
+        "cwe",
+        "cwe-78"
+      ],
+      "skill": "cwe-78"
+    },
+    {
+      "id": "pt-cwe78-2",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "程式以 shell=True 執行由使用者提供的字串，最可能引入哪個 CWE？",
+      "choices": [
+        "CWE-78 OS Command Injection",
+        "CWE-89 SQL Injection",
+        "CWE-352 CSRF",
+        "CWE-327 弱加密"
+      ],
+      "answer": 0,
+      "explanation": "把使用者輸入接進 shell 命令列，攻擊者可注入額外命令；應避免 shell 並使用參數陣列。",
+      "tags": [
+        "cwe",
+        "cwe-78"
+      ],
+      "skill": "cwe-78"
+    },
+    {
+      "id": "pt-cwe22-1",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "CWE-22 是指哪一種弱點？",
+      "choices": [
+        "路徑遍歷（Path Traversal）",
+        "跨站腳本",
+        "權限提升",
+        "弱隨機數"
+      ],
+      "answer": 0,
+      "explanation": "CWE-22 是路徑遍歷；攻擊者以 ../ 等序列存取預定目錄以外的檔案。",
+      "tags": [
+        "cwe",
+        "cwe-22"
+      ],
+      "skill": "cwe-22"
+    },
+    {
+      "id": "pt-cwe22-2",
+      "type": "tf",
+      "difficulty": "medium",
+      "prompt": "攻擊者以 filename=../../../../etc/passwd 讀到伺服器檔案，屬於 CWE-22。",
+      "answer": true,
+      "explanation": "以 ../ 跳出預定目錄即為路徑遍歷；防護應以白名單並正規化路徑後比對。",
+      "tags": [
+        "cwe",
+        "cwe-22"
+      ],
+      "skill": "cwe-22"
+    },
+    {
+      "id": "pt-cwe787-1",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "CWE-787 屬於哪一類記憶體安全問題？",
+      "choices": [
+        "寫入超出配置大小的緩衝區",
+        "讀取已釋放的記憶體",
+        "解參考空指標",
+        "使用未初始化變數"
+      ],
+      "answer": 0,
+      "explanation": "CWE-787 是越界寫入，會覆寫配置範圍外的記憶體。",
+      "tags": [
+        "cwe",
+        "cwe-787"
+      ],
+      "skill": "cwe-787"
+    },
+    {
+      "id": "pt-cwe787-2",
+      "type": "single",
+      "difficulty": "hard",
+      "prompt": "CWE-787 為何可能造成遠端程式碼執行？",
+      "choices": [
+        "可覆寫鄰近的控制資料（如返回位址）",
+        "它會加密系統檔案",
+        "它只會造成顯示錯誤",
+        "它強制使用 HTTPS"
+      ],
+      "answer": 0,
+      "explanation": "越界寫入可破壞堆疊或堆積上的指標與控制資料，進而劫持執行流程。",
+      "tags": [
+        "cwe",
+        "cwe-787"
+      ],
+      "skill": "cwe-787"
+    },
+    {
+      "id": "pt-cwe125-1",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "CWE-125 是指？",
+      "choices": [
+        "讀取超出緩衝區邊界",
+        "寫入超出緩衝區邊界",
+        "使用已釋放的記憶體",
+        "未檢查函式回傳值"
+      ],
+      "answer": 0,
+      "explanation": "CWE-125 是越界讀取，會讀到配置範圍外的記憶體。",
+      "tags": [
+        "cwe",
+        "cwe-125"
+      ],
+      "skill": "cwe-125"
+    },
+    {
+      "id": "pt-cwe125-2",
+      "type": "tf",
+      "difficulty": "medium",
+      "prompt": "CWE-125 除了可能令程式崩潰，也可能造成敏感資料外洩。",
+      "answer": true,
+      "explanation": "越界讀取可能把記憶體內容回傳給攻擊者，屬資訊洩漏風險。",
+      "tags": [
+        "cwe",
+        "cwe-125"
+      ],
+      "skill": "cwe-125"
+    },
+    {
+      "id": "pt-cwe416-1",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "CWE-416 是指？",
+      "choices": [
+        "記憶體釋放後仍被使用（Use After Free）",
+        "不可信資料的反序列化",
+        "整數溢位",
+        "弱亂數"
+      ],
+      "answer": 0,
+      "explanation": "CWE-416 是釋放後使用；程式在 free 之後仍存取該記憶體。",
+      "tags": [
+        "cwe",
+        "cwe-416"
+      ],
+      "skill": "cwe-416"
+    },
+    {
+      "id": "pt-cwe416-2",
+      "type": "single",
+      "difficulty": "hard",
+      "prompt": "CWE-416 最常出現在哪類程式？",
+      "choices": [
+        "手動管理記憶體的 C／C++ 程式",
+        "只使用 HTML 的靜態網頁",
+        "以 CSS 撰寫的樣式表",
+        "純文字設定檔"
+      ],
+      "answer": 0,
+      "explanation": "需要手動配置與釋放記憶體的語言（如 C／C++）最容易出現釋放後使用。",
+      "tags": [
+        "cwe",
+        "cwe-416"
+      ],
+      "skill": "cwe-416"
+    },
+    {
+      "id": "pt-cwe94-1",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "CWE-94 是指哪類弱點？",
+      "choices": [
+        "程式碼注入（Code Injection）",
+        "SQL 注入",
+        "跨站腳本",
+        "硬編碼憑證"
+      ],
+      "answer": 0,
+      "explanation": "CWE-94 是程式碼注入；攻擊者可直接控制被執行的程式碼。",
+      "tags": [
+        "cwe",
+        "cwe-94"
+      ],
+      "skill": "cwe-94"
+    },
+    {
+      "id": "pt-cwe94-2",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "以下哪一段程式碼最典型地引入 CWE-94？",
+      "choices": [
+        "eval(userInput)",
+        "printf(\"%d\", count)",
+        "document.getElementById(\"x\")",
+        "JSON.parse('{\"a\":1}')"
+      ],
+      "answer": 0,
+      "explanation": "把使用者輸入交給 eval 等動態求值機制，等於允許攻擊者注入並執行程式碼。",
+      "tags": [
+        "cwe",
+        "cwe-94"
+      ],
+      "skill": "cwe-94"
+    },
+    {
+      "id": "pt-cwe327-1",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "CWE-327 是指？",
+      "choices": [
+        "使用已破解或有風險的加密演算法",
+        "使用參數化查詢",
+        "未限制上傳檔案類型",
+        "把憑證寫死在原始碼"
+      ],
+      "answer": 0,
+      "explanation": "CWE-327 指使用已破解或有風險的加密演算法，例如 MD5、SHA-1。",
+      "tags": [
+        "cwe",
+        "cwe-327"
+      ],
+      "skill": "cwe-327"
+    },
+    {
+      "id": "pt-cwe327-2",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "以下哪一項最符合 CWE-327？",
+      "choices": [
+        "以 MD5 計算密碼雜湊",
+        "以 bcrypt 儲存密碼",
+        "以 CSP 限制腳本來源",
+        "以 CSRF token 驗證請求"
+      ],
+      "answer": 0,
+      "explanation": "MD5 已不適合用於安全用途的雜湊，屬 CWE-327。",
+      "tags": [
+        "cwe",
+        "cwe-327"
+      ],
+      "skill": "cwe-327"
+    },
+    {
+      "id": "pt-cwe798-1",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "CWE-798 是指？",
+      "choices": [
+        "硬編碼憑證（Hard-coded Credentials）",
+        "不安全反序列化",
+        "越界寫入",
+        "競態條件"
+      ],
+      "answer": 0,
+      "explanation": "CWE-798 指把密碼、金鑰等憑證寫死在原始碼或設定檔中。",
+      "tags": [
+        "cwe",
+        "cwe-798"
+      ],
+      "skill": "cwe-798"
+    },
+    {
+      "id": "pt-cwe798-2",
+      "type": "tf",
+      "difficulty": "medium",
+      "prompt": "把資料庫密碼直接寫在程式原始碼中，屬於 CWE-798。",
+      "answer": true,
+      "explanation": "原始碼一旦外流或進入版本控制，攻擊者即可取得憑證。",
+      "tags": [
+        "cwe",
+        "cwe-798"
+      ],
+      "skill": "cwe-798"
+    },
+    {
+      "id": "pt-cwe352-1",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "CWE-352 是指？",
+      "choices": [
+        "跨站請求偽造（CSRF）",
+        "跨站腳本（XSS）",
+        "SQL 注入",
+        "開放重導向"
+      ],
+      "answer": 0,
+      "explanation": "CWE-352 是 CSRF；攻擊者誘使已登入的使用者發出非預期的請求。",
+      "tags": [
+        "cwe",
+        "cwe-352"
+      ],
+      "skill": "cwe-352"
+    },
+    {
+      "id": "pt-cwe352-2",
+      "type": "multi",
+      "difficulty": "medium",
+      "prompt": "以下哪些是防範 CWE-352 的常見做法？",
+      "choices": [
+        "驗證不可預測的 CSRF token",
+        "設定 SameSite Cookie",
+        "檢查 Origin／Referer 標頭",
+        "以 MD5 雜湊密碼"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "CSRF 防護以同步 token 為主，SameSite 與 Origin 檢查為輔；雜湊密碼與 CSRF 無關。",
+      "tags": [
+        "cwe",
+        "cwe-352"
+      ],
+      "skill": "cwe-352"
+    },
+    {
+      "id": "pt-cwe434-1",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "CWE-434 是指？",
+      "choices": [
+        "未限制危險檔案類型的上傳",
+        "伺服器端請求偽造",
+        "不安全反序列化",
+        "路徑遍歷"
+      ],
+      "answer": 0,
+      "explanation": "CWE-434 指允許上傳 .php、.jsp 等可執行檔案，進而取得遠端執行。",
+      "tags": [
+        "cwe",
+        "cwe-434"
+      ],
+      "skill": "cwe-434"
+    },
+    {
+      "id": "pt-cwe434-2",
+      "type": "single",
+      "difficulty": "hard",
+      "prompt": "攻擊者上傳一個 .php 檔案並透過網址存取以取得命令執行權，最可能利用哪個 CWE？",
+      "choices": [
+        "CWE-434 未限制上傳",
+        "CWE-79 XSS",
+        "CWE-327 弱加密",
+        "CWE-476 空指標解參考"
+      ],
+      "answer": 0,
+      "explanation": "可執行檔案上傳後被 Web 伺服器執行，是典型的 CWE-434 利用；應限制類型、改隨機檔名並存放於不可執行目錄。",
+      "tags": [
+        "cwe",
+        "cwe-434"
+      ],
+      "skill": "cwe-434"
+    },
+    {
+      "id": "pt-cwe918-1",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "CWE-918 是指？",
+      "choices": [
+        "伺服器端請求偽造（SSRF）",
+        "跨站請求偽造（CSRF）",
+        "跨站腳本",
+        "命令注入"
+      ],
+      "answer": 0,
+      "explanation": "CWE-918 是 SSRF；伺服器依攻擊者提供的目標發出請求。",
+      "tags": [
+        "cwe",
+        "cwe-918"
+      ],
+      "skill": "cwe-918"
+    },
+    {
+      "id": "pt-cwe918-2",
+      "type": "single",
+      "difficulty": "hard",
+      "prompt": "Web 應用依使用者提供的 URL 直接向內部網路發出 HTTP 請求，最可能造成哪個 CWE？",
+      "choices": [
+        "CWE-918 SSRF",
+        "CWE-352 CSRF",
+        "CWE-434 未限制上傳",
+        "CWE-798 硬編碼憑證"
+      ],
+      "answer": 0,
+      "explanation": "未驗證的使用者 URL 使伺服器成為攻擊跳板，可存取內網服務。",
+      "tags": [
+        "cwe",
+        "cwe-918"
+      ],
+      "skill": "cwe-918"
+    },
+    {
+      "id": "pt-cwe502-1",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "CWE-502 是指？",
+      "choices": [
+        "不可信資料的反序列化",
+        "不安全加密",
+        "競態條件",
+        "空指標解參考"
+      ],
+      "answer": 0,
+      "explanation": "CWE-502 指將不可信資料反序列化，攻擊者可控制重建的物件。",
+      "tags": [
+        "cwe",
+        "cwe-502"
+      ],
+      "skill": "cwe-502"
+    },
+    {
+      "id": "pt-cwe502-2",
+      "type": "single",
+      "difficulty": "hard",
+      "prompt": "Java 應用把使用者提交的位元組流交給 ObjectInputStream 反序列化，最可能引入哪個 CWE？",
+      "choices": [
+        "CWE-502 反序列化",
+        "CWE-89 SQL 注入",
+        "CWE-79 XSS",
+        "CWE-918 SSRF"
+      ],
+      "answer": 0,
+      "explanation": "反序列化 gadget chain 可導致遠端程式碼執行。",
+      "tags": [
+        "cwe",
+        "cwe-502"
+      ],
+      "skill": "cwe-502"
+    },
+    {
+      "id": "pt-cwe362-1",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "CWE-362 是指？",
+      "choices": [
+        "競態條件（Race Condition）",
+        "緩衝區溢位",
+        "命令注入",
+        "弱亂數"
+      ],
+      "answer": 0,
+      "explanation": "CWE-362 是競態條件；程式行為取決於不可控的事件先後順序。",
+      "tags": [
+        "cwe",
+        "cwe-362"
+      ],
+      "skill": "cwe-362"
+    },
+    {
+      "id": "pt-cwe362-2",
+      "type": "single",
+      "difficulty": "hard",
+      "prompt": "程式先檢查檔案是否存在，再依檢查結果開啟；若兩步之間檔案被替換，屬於哪個 CWE？",
+      "choices": [
+        "CWE-362 TOCTOU 競態條件",
+        "CWE-22 路徑遍歷",
+        "CWE-434 未限制上傳",
+        "CWE-502 反序列化"
+      ],
+      "answer": 0,
+      "explanation": "檢查與使用之間存在時間差（TOCTOU），攻擊者可在此期間替換檔案。",
+      "tags": [
+        "cwe",
+        "cwe-362"
+      ],
+      "skill": "cwe-362"
+    },
+    {
+      "id": "pt-cwe476-1",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "CWE-476 是指？",
+      "choices": [
+        "空指標解參考（NULL Pointer Dereference）",
+        "越界讀取",
+        "使用已釋放記憶體",
+        "整數溢位"
+      ],
+      "answer": 0,
+      "explanation": "CWE-476 是空指標解參考；程式在未檢查的情況下存取空指標。",
+      "tags": [
+        "cwe",
+        "cwe-476"
+      ],
+      "skill": "cwe-476"
+    },
+    {
+      "id": "pt-cwe476-2",
+      "type": "tf",
+      "difficulty": "medium",
+      "prompt": "CWE-476 通常會使程式異常終止，可被用來造成拒絕服務。",
+      "answer": true,
+      "explanation": "存取空指標通常引發崩潰，攻擊者可藉此令服務中斷。",
+      "tags": [
+        "cwe",
+        "cwe-476"
+      ],
+      "skill": "cwe-476"
     }
   ],
   "focusGroups": [
@@ -12385,6 +13005,137 @@
           "filter": {
             "tags": [
               "cvss"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "cwe",
+      "title": "CWE 專練",
+      "description": "依 CWE 弱點類型分類練習",
+      "referenceIds": [
+        "cwe"
+      ],
+      "categories": [
+        {
+          "id": "cwe-79",
+          "label": "CWE-79 XSS",
+          "filter": {
+            "skill": "cwe-79"
+          }
+        },
+        {
+          "id": "cwe-89",
+          "label": "CWE-89 SQLi",
+          "filter": {
+            "skill": "cwe-89"
+          }
+        },
+        {
+          "id": "cwe-78",
+          "label": "CWE-78 命令注入",
+          "filter": {
+            "skill": "cwe-78"
+          }
+        },
+        {
+          "id": "cwe-22",
+          "label": "CWE-22 路徑遍歷",
+          "filter": {
+            "skill": "cwe-22"
+          }
+        },
+        {
+          "id": "cwe-787",
+          "label": "CWE-787 越界寫入",
+          "filter": {
+            "skill": "cwe-787"
+          }
+        },
+        {
+          "id": "cwe-125",
+          "label": "CWE-125 越界讀取",
+          "filter": {
+            "skill": "cwe-125"
+          }
+        },
+        {
+          "id": "cwe-416",
+          "label": "CWE-416 UAF",
+          "filter": {
+            "skill": "cwe-416"
+          }
+        },
+        {
+          "id": "cwe-94",
+          "label": "CWE-94 程式碼注入",
+          "filter": {
+            "skill": "cwe-94"
+          }
+        },
+        {
+          "id": "cwe-327",
+          "label": "CWE-327 弱加密",
+          "filter": {
+            "skill": "cwe-327"
+          }
+        },
+        {
+          "id": "cwe-798",
+          "label": "CWE-798 硬編碼憑證",
+          "filter": {
+            "skill": "cwe-798"
+          }
+        },
+        {
+          "id": "cwe-352",
+          "label": "CWE-352 CSRF",
+          "filter": {
+            "skill": "cwe-352"
+          }
+        },
+        {
+          "id": "cwe-434",
+          "label": "CWE-434 任意上傳",
+          "filter": {
+            "skill": "cwe-434"
+          }
+        },
+        {
+          "id": "cwe-918",
+          "label": "CWE-918 SSRF",
+          "filter": {
+            "skill": "cwe-918"
+          }
+        },
+        {
+          "id": "cwe-502",
+          "label": "CWE-502 反序列化",
+          "filter": {
+            "skill": "cwe-502"
+          }
+        },
+        {
+          "id": "cwe-362",
+          "label": "CWE-362 競態條件",
+          "filter": {
+            "skill": "cwe-362"
+          }
+        },
+        {
+          "id": "cwe-476",
+          "label": "CWE-476 空指標",
+          "filter": {
+            "skill": "cwe-476"
+          }
+        },
+        {
+          "id": "all",
+          "label": "全部 CWE 題",
+          "filter": {
+            "tags": [
+              "cwe"
             ]
           }
         }
@@ -12654,6 +13405,99 @@
           "等級",
           "Severity",
           "0.0 None｜0.1–3.9 Low｜4.0–6.9 Medium｜7.0–8.9 High｜9.0–10.0 Critical"
+        ]
+      ]
+    },
+    {
+      "id": "cwe",
+      "title": "CWE 速查表",
+      "summaryPrefix": "展開 CWE 速查表",
+      "rowUnit": "項",
+      "columns": [
+        "CWE",
+        "名稱",
+        "常見影響"
+      ],
+      "rows": [
+        [
+          "CWE-79",
+          "跨站腳本（Cross-site Scripting, XSS）",
+          "在瀏覽器執行任意腳本、竊取工作階段"
+        ],
+        [
+          "CWE-89",
+          "SQL 注入",
+          "讀取或竄改資料庫、繞過驗證"
+        ],
+        [
+          "CWE-78",
+          "作業系統命令注入（OS Command Injection）",
+          "在伺服器上執行任意系統命令"
+        ],
+        [
+          "CWE-22",
+          "路徑遍歷（Path Traversal）",
+          "讀取或覆寫預定目錄以外的檔案"
+        ],
+        [
+          "CWE-787",
+          "越界寫入（Out-of-bounds Write）",
+          "記憶體損毀、程式崩潰、可能遠端執行"
+        ],
+        [
+          "CWE-125",
+          "越界讀取（Out-of-bounds Read）",
+          "資訊洩漏、可能造成程式崩潰"
+        ],
+        [
+          "CWE-416",
+          "釋放後使用（Use After Free）",
+          "記憶體損毀、可能遠端執行"
+        ],
+        [
+          "CWE-94",
+          "程式碼注入（Code Injection）",
+          "攻擊者控制的程式碼被執行"
+        ],
+        [
+          "CWE-327",
+          "已破解或有風險的加密演算法",
+          "密碼或資料被破解、雜湊碰撞"
+        ],
+        [
+          "CWE-798",
+          "硬編碼憑證（Hard-coded Credentials）",
+          "憑證洩漏、未授權存取"
+        ],
+        [
+          "CWE-352",
+          "跨站請求偽造（CSRF）",
+          "以受害者身分執行未授權操作"
+        ],
+        [
+          "CWE-434",
+          "未限制危險檔案類型的上傳",
+          "上傳 Web Shell、遠端執行"
+        ],
+        [
+          "CWE-918",
+          "伺服器端請求偽造（SSRF）",
+          "存取內部服務、資料外洩"
+        ],
+        [
+          "CWE-502",
+          "不可信資料的反序列化",
+          "遠端執行、權限提升"
+        ],
+        [
+          "CWE-362",
+          "競態條件（Race Condition）",
+          "TOCTOU、權限提升、資料損毀"
+        ],
+        [
+          "CWE-476",
+          "空指標解參考（NULL Pointer Dereference）",
+          "程式異常終止、拒絕服務"
         ]
       ]
     }

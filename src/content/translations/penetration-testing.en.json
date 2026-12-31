@@ -49,6 +49,29 @@
         "definition": "Definitions and concepts",
         "all": "All CVSS questions"
       }
+    },
+    "cwe": {
+      "title": "CWE drill",
+      "description": "Practice organised by CWE weakness type",
+      "categories": {
+        "cwe-79": "CWE-79 XSS",
+        "cwe-89": "CWE-89 SQLi",
+        "cwe-78": "CWE-78 Command injection",
+        "cwe-22": "CWE-22 Path traversal",
+        "cwe-787": "CWE-787 Out-of-bounds write",
+        "cwe-125": "CWE-125 Out-of-bounds read",
+        "cwe-416": "CWE-416 Use after free",
+        "cwe-94": "CWE-94 Code injection",
+        "cwe-327": "CWE-327 Weak crypto",
+        "cwe-798": "CWE-798 Hard-coded credentials",
+        "cwe-352": "CWE-352 CSRF",
+        "cwe-434": "CWE-434 Unrestricted upload",
+        "cwe-918": "CWE-918 SSRF",
+        "cwe-502": "CWE-502 Deserialization",
+        "cwe-362": "CWE-362 Race condition",
+        "cwe-476": "CWE-476 NULL dereference",
+        "all": "All CWE questions"
+      }
     }
   },
   "references": {
@@ -312,6 +335,98 @@
           "Rating",
           "Severity",
           "0.0 None｜0.1–3.9 Low｜4.0–6.9 Medium｜7.0–8.9 High｜9.0–10.0 Critical"
+        ]
+      ]
+    },
+    "cwe": {
+      "title": "CWE quick reference",
+      "summaryPrefix": "Show CWE quick reference",
+      "rowUnit": "CWEs",
+      "columns": [
+        "CWE",
+        "Name",
+        "Typical impact"
+      ],
+      "rows": [
+        [
+          "CWE-79",
+          "Cross-site Scripting (XSS)",
+          "Arbitrary script execution in the browser; session theft"
+        ],
+        [
+          "CWE-89",
+          "SQL Injection",
+          "Read or tamper with the database; authentication bypass"
+        ],
+        [
+          "CWE-78",
+          "OS Command Injection",
+          "Arbitrary OS command execution on the server"
+        ],
+        [
+          "CWE-22",
+          "Path Traversal",
+          "Read or overwrite files outside the intended directory"
+        ],
+        [
+          "CWE-787",
+          "Out-of-bounds Write",
+          "Memory corruption, crash, possibly remote code execution"
+        ],
+        [
+          "CWE-125",
+          "Out-of-bounds Read",
+          "Information disclosure, potential crash"
+        ],
+        [
+          "CWE-416",
+          "Use After Free",
+          "Memory corruption, possibly remote code execution"
+        ],
+        [
+          "CWE-94",
+          "Code Injection",
+          "Attacker-controlled code execution"
+        ],
+        [
+          "CWE-327",
+          "Broken or Risky Cryptographic Algorithm",
+          "Password or data compromise; hash collisions"
+        ],
+        [
+          "CWE-798",
+          "Hard-coded Credentials",
+          "Credential leak; unauthorized access"
+        ],
+        [
+          "CWE-352",
+          "Cross-Site Request Forgery (CSRF)",
+          "Unauthorized actions performed as the victim"
+        ],
+        [
+          "CWE-434",
+          "Unrestricted Upload of File with Dangerous Type",
+          "Web shell upload; remote code execution"
+        ],
+        [
+          "CWE-918",
+          "Server-Side Request Forgery (SSRF)",
+          "Access to internal services; data exfiltration"
+        ],
+        [
+          "CWE-502",
+          "Deserialization of Untrusted Data",
+          "Remote code execution; privilege escalation"
+        ],
+        [
+          "CWE-362",
+          "Race Condition",
+          "TOCTOU, privilege escalation, data corruption"
+        ],
+        [
+          "CWE-476",
+          "NULL Pointer Dereference",
+          "Abnormal termination; denial of service"
         ]
       ]
     }
@@ -8190,6 +8305,302 @@
         "Scope does not affect any calculation"
       ],
       "explanation": "S:C changes three things: the PR weights, the Impact formula, and the 1.08 multiplier on the total."
+    },
+    "pt-cwe79-1": {
+      "prompt": "What type of weakness does CWE-79 represent?",
+      "choices": [
+        "Cross-site Scripting (XSS)",
+        "SQL injection",
+        "Cross-site Request Forgery (CSRF)",
+        "Path traversal"
+      ],
+      "explanation": "CWE-79 is Cross-site Scripting (XSS), usually caused by output that is not encoded or escaped for its context."
+    },
+    "pt-cwe79-2": {
+      "prompt": "Which measure most directly prevents CWE-79?",
+      "choices": [
+        "Encode or escape output for its context",
+        "Store passwords with MD5",
+        "Disable HTTPS",
+        "Remove CSRF tokens"
+      ],
+      "explanation": "The core defense against XSS is context-aware encoding (HTML, attribute, JavaScript, URL); CSP adds defense in depth."
+    },
+    "pt-cwe89-1": {
+      "prompt": "Which weakness does CWE-89 represent?",
+      "choices": [
+        "SQL injection",
+        "Cross-site scripting",
+        "Command injection",
+        "Insecure deserialization"
+      ],
+      "explanation": "CWE-89 is SQL Injection, where an attacker injects SQL syntax into a query string."
+    },
+    "pt-cwe89-2": {
+      "prompt": "What is the most effective way to fix CWE-89 at the root?",
+      "choices": [
+        "Use parameterized queries (prepared statements)",
+        "Filter quote characters on the client only",
+        "Hide database error messages",
+        "Limit failed login attempts"
+      ],
+      "explanation": "Parameterized queries keep data separate from SQL syntax; hiding errors and filtering input are only supplementary."
+    },
+    "pt-cwe78-1": {
+      "prompt": "What type of weakness does CWE-78 represent?",
+      "choices": [
+        "OS Command Injection",
+        "Code injection",
+        "SQL injection",
+        "Path traversal"
+      ],
+      "explanation": "CWE-78 is OS Command Injection; user input is executed as part of a system command."
+    },
+    "pt-cwe78-2": {
+      "prompt": "A program runs user-supplied text with shell=True. Which CWE is most likely introduced?",
+      "choices": [
+        "CWE-78 OS Command Injection",
+        "CWE-89 SQL Injection",
+        "CWE-352 CSRF",
+        "CWE-327 Weak crypto"
+      ],
+      "explanation": "Concatenating user input into a shell command line lets an attacker inject extra commands; avoid the shell and use an argument array."
+    },
+    "pt-cwe22-1": {
+      "prompt": "Which weakness does CWE-22 describe?",
+      "choices": [
+        "Path traversal",
+        "Cross-site scripting",
+        "Privilege escalation",
+        "Weak randomness"
+      ],
+      "explanation": "CWE-22 is Path Traversal; an attacker uses sequences such as ../ to reach files outside the intended directory."
+    },
+    "pt-cwe22-2": {
+      "prompt": "An attacker reads a server file using filename=../../../../etc/passwd. This is CWE-22.",
+      "explanation": "Stepping outside the intended directory with ../ is path traversal; defend by allow-listing and comparing normalized paths."
+    },
+    "pt-cwe787-1": {
+      "prompt": "What kind of memory safety issue is CWE-787?",
+      "choices": [
+        "Writing past the end of an allocated buffer",
+        "Reading already-freed memory",
+        "Dereferencing a NULL pointer",
+        "Using an uninitialized variable"
+      ],
+      "explanation": "CWE-787 is an out-of-bounds write, overwriting memory outside the allocated region."
+    },
+    "pt-cwe787-2": {
+      "prompt": "Why can CWE-787 lead to remote code execution?",
+      "choices": [
+        "It can overwrite nearby control data such as a return address",
+        "It encrypts system files",
+        "It only causes display errors",
+        "It forces HTTPS"
+      ],
+      "explanation": "An out-of-bounds write can corrupt pointers and control data on the stack or heap, hijacking execution flow."
+    },
+    "pt-cwe125-1": {
+      "prompt": "What is CWE-125?",
+      "choices": [
+        "Reading beyond a buffer's bounds",
+        "Writing beyond a buffer's bounds",
+        "Using freed memory",
+        "Not checking a function's return value"
+      ],
+      "explanation": "CWE-125 is an out-of-bounds read, reading memory outside the allocated region."
+    },
+    "pt-cwe125-2": {
+      "prompt": "Besides crashing the program, CWE-125 can also leak sensitive data.",
+      "explanation": "An out-of-bounds read may return memory contents to the attacker, an information-disclosure risk."
+    },
+    "pt-cwe416-1": {
+      "prompt": "What is CWE-416?",
+      "choices": [
+        "Use After Free",
+        "Deserialization of untrusted data",
+        "Integer overflow",
+        "Weak randomness"
+      ],
+      "explanation": "CWE-416 is use after free; the program still accesses memory after it has been freed."
+    },
+    "pt-cwe416-2": {
+      "prompt": "Where does CWE-416 occur most often?",
+      "choices": [
+        "C/C++ programs that manage memory manually",
+        "Static pages written only in HTML",
+        "Stylesheets written in CSS",
+        "Plain-text configuration files"
+      ],
+      "explanation": "Languages that require manual allocation and release of memory (such as C/C++) are most prone to use after free."
+    },
+    "pt-cwe94-1": {
+      "prompt": "What type of weakness is CWE-94?",
+      "choices": [
+        "Code Injection",
+        "SQL injection",
+        "Cross-site scripting",
+        "Hard-coded credentials"
+      ],
+      "explanation": "CWE-94 is code injection; an attacker can directly control the code that executes."
+    },
+    "pt-cwe94-2": {
+      "prompt": "Which line of code most typically introduces CWE-94?",
+      "choices": [
+        "eval(userInput)",
+        "printf(\"%d\", count)",
+        "document.getElementById(\"x\")",
+        "JSON.parse('{\"a\":1}')"
+      ],
+      "explanation": "Passing user input to dynamic evaluation such as eval lets an attacker inject and execute code."
+    },
+    "pt-cwe327-1": {
+      "prompt": "What is CWE-327?",
+      "choices": [
+        "Use of a broken or risky cryptographic algorithm",
+        "Use of parameterized queries",
+        "No restriction on uploaded file types",
+        "Hard-coding credentials in source code"
+      ],
+      "explanation": "CWE-327 means using a broken or risky algorithm such as MD5 or SHA-1."
+    },
+    "pt-cwe327-2": {
+      "prompt": "Which of the following best matches CWE-327?",
+      "choices": [
+        "Hashing passwords with MD5",
+        "Storing passwords with bcrypt",
+        "Restricting script sources with CSP",
+        "Validating requests with a CSRF token"
+      ],
+      "explanation": "MD5 is no longer suitable for security-sensitive hashing and is an example of CWE-327."
+    },
+    "pt-cwe798-1": {
+      "prompt": "What is CWE-798?",
+      "choices": [
+        "Hard-coded Credentials",
+        "Insecure deserialization",
+        "Out-of-bounds write",
+        "Race condition"
+      ],
+      "explanation": "CWE-798 means hard-coding credentials such as passwords or keys in source code or configuration files."
+    },
+    "pt-cwe798-2": {
+      "prompt": "Writing a database password directly in source code is CWE-798.",
+      "explanation": "Once the source leaks or enters version control, an attacker can obtain the credentials."
+    },
+    "pt-cwe352-1": {
+      "prompt": "What is CWE-352?",
+      "choices": [
+        "Cross-Site Request Forgery (CSRF)",
+        "Cross-site Scripting (XSS)",
+        "SQL injection",
+        "Open redirect"
+      ],
+      "explanation": "CWE-352 is CSRF; an attacker tricks a logged-in user into issuing an unintended request."
+    },
+    "pt-cwe352-2": {
+      "prompt": "Which of the following are common defenses against CWE-352?",
+      "choices": [
+        "Verify an unpredictable CSRF token",
+        "Set SameSite cookies",
+        "Check the Origin/Referer header",
+        "Hash passwords with MD5"
+      ],
+      "explanation": "CSRF protection relies mainly on synchronizer tokens, with SameSite and Origin checks as supplementary controls; password hashing is unrelated."
+    },
+    "pt-cwe434-1": {
+      "prompt": "What is CWE-434?",
+      "choices": [
+        "Unrestricted upload of files with dangerous types",
+        "Server-side request forgery",
+        "Insecure deserialization",
+        "Path traversal"
+      ],
+      "explanation": "CWE-434 allows uploading executable files such as .php or .jsp, leading to remote code execution."
+    },
+    "pt-cwe434-2": {
+      "prompt": "An attacker uploads a .php file and accesses it over HTTP to gain command execution. Which CWE is most likely exploited?",
+      "choices": [
+        "CWE-434 Unrestricted upload",
+        "CWE-79 XSS",
+        "CWE-327 Weak crypto",
+        "CWE-476 NULL pointer dereference"
+      ],
+      "explanation": "An uploaded executable file run by the web server is a classic CWE-434 exploit; restrict file types, randomize names, and store uploads outside executable directories."
+    },
+    "pt-cwe918-1": {
+      "prompt": "What is CWE-918?",
+      "choices": [
+        "Server-Side Request Forgery (SSRF)",
+        "Cross-Site Request Forgery (CSRF)",
+        "Cross-site scripting",
+        "Command injection"
+      ],
+      "explanation": "CWE-918 is SSRF; the server makes a request to a target chosen by the attacker."
+    },
+    "pt-cwe918-2": {
+      "prompt": "A web application makes an HTTP request to an internal network address using a user-supplied URL. Which CWE is most likely?",
+      "choices": [
+        "CWE-918 SSRF",
+        "CWE-352 CSRF",
+        "CWE-434 Unrestricted upload",
+        "CWE-798 Hard-coded credentials"
+      ],
+      "explanation": "An unvalidated user URL turns the server into an attack proxy that can reach internal services."
+    },
+    "pt-cwe502-1": {
+      "prompt": "What is CWE-502?",
+      "choices": [
+        "Deserialization of untrusted data",
+        "Insecure encryption",
+        "Race condition",
+        "NULL pointer dereference"
+      ],
+      "explanation": "CWE-502 deserializes untrusted data, letting an attacker control the reconstructed objects."
+    },
+    "pt-cwe502-2": {
+      "prompt": "A Java application passes a user-supplied byte stream to ObjectInputStream for deserialization. Which CWE is most likely introduced?",
+      "choices": [
+        "CWE-502 Deserialization",
+        "CWE-89 SQL injection",
+        "CWE-79 XSS",
+        "CWE-918 SSRF"
+      ],
+      "explanation": "A deserialization gadget chain can lead to remote code execution."
+    },
+    "pt-cwe362-1": {
+      "prompt": "What is CWE-362?",
+      "choices": [
+        "Race Condition",
+        "Buffer overflow",
+        "Command injection",
+        "Weak randomness"
+      ],
+      "explanation": "CWE-362 is a race condition; behavior depends on the uncontrolled ordering of events."
+    },
+    "pt-cwe362-2": {
+      "prompt": "A program first checks whether a file exists and then opens it; if the file is swapped between the two steps, which CWE applies?",
+      "choices": [
+        "CWE-362 TOCTOU race condition",
+        "CWE-22 Path traversal",
+        "CWE-434 Unrestricted upload",
+        "CWE-502 Deserialization"
+      ],
+      "explanation": "A time gap between check and use (TOCTOU) lets an attacker replace the file in between."
+    },
+    "pt-cwe476-1": {
+      "prompt": "What is CWE-476?",
+      "choices": [
+        "NULL Pointer Dereference",
+        "Out-of-bounds read",
+        "Use after free",
+        "Integer overflow"
+      ],
+      "explanation": "CWE-476 is a NULL pointer dereference; the program dereferences a NULL pointer without checking."
+    },
+    "pt-cwe476-2": {
+      "prompt": "CWE-476 usually terminates the program abnormally and can be used to cause denial of service.",
+      "explanation": "Dereferencing a NULL pointer usually crashes the program, letting an attacker disrupt the service."
     }
   }
 }

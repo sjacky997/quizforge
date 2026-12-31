@@ -224,7 +224,7 @@ interface QuestionFilter {
 - 修改題幹時，如果語意仍然是同一題，**保留 id**，這樣使用者不會失去錯題記錄。
 - 不要用 `q1`、`q2` 依陣列位置產生 id；插入一題會讓後面全部錯位。
 - 如果刪題，使用者的舊錯題記錄會被 `loadWrongBook` 自動忽略。
-- 原始題庫的 id 是由題幹 hash 得來（`pt-<hash>`），已經確保 838 題唯一；新題可以自由使用其他命名。
+- 原始題庫的 id 是由題幹 hash 得來（`pt-<hash>`），已經確保原始 838 題唯一；CWE 專練題使用 `pt-cwe<cwe>-<序號>`（例如 `pt-cwe787-1`），兩者不重疊。
 
 ## 驗證
 
@@ -236,7 +236,7 @@ npm run build
 
 - `validate:content`：快速檢查 JSON 結構、重複 id、答案索引、參考表欄數等。
 - 完整驗證器在 `src/lib/validatePack.ts`，啟動 app 時也會跑；有錯會直接列出 index。
-- `src/tests/content.test.ts` 另外檢查目前滲透測試 pack 的 838 題與分佈；新增其他學科不會影響這些斷言。
+- `src/tests/content.test.ts` 另外檢查目前滲透測試 pack 的 870 題與分佈；新增其他學科不會影響這些斷言。
 
 ## 最小空骨架
 
@@ -326,7 +326,7 @@ Base pack 是繁體中文；`en` overlay 只存放可翻譯欄位。載入時會
 
 ### 完整性與測試
 
-- `validateSubjectTranslation` 會檢查所有 838 個 question id、選項數、hint／snippet、focus categories 與 reference rows。
+- `validateSubjectTranslation` 會檢查所有 870 個 question id、選項數、hint／snippet、focus categories 與 reference rows。
 - `src/tests/i18n.test.ts` 檢查：
   - 英文翻譯所有題目都被覆蓋；
   - 英文 UI／題幹／選項／解析不含 CJK；

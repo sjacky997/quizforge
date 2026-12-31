@@ -28,7 +28,7 @@ describe('session builder', () => {
       { kind: 'standard', setup: setup({ difficulty: 'mixed', count: 0, type: 'all' }) },
       {},
     );
-    expect(session!.items).toHaveLength(838);
+    expect(session!.items).toHaveLength(870);
     expect(new Set(session!.items.map(item => item.question.difficulty))).toEqual(
       new Set(['easy', 'medium', 'hard']),
     );
@@ -61,6 +61,25 @@ describe('session builder', () => {
       {},
     );
     expect(session!.items).toHaveLength(78);
+  });
+
+  it('builds a CWE focus category from the skill filter', () => {
+    const session = createSession(
+      pack,
+      { kind: 'focus', groupId: 'cwe', categoryId: 'cwe-787' },
+      {},
+    );
+    expect(session!.items.length).toBeGreaterThanOrEqual(2);
+    expect(session!.items.every(item => item.question.skill === 'cwe-787')).toBe(true);
+  });
+
+  it('builds the all-CWE focus set from the tag filter', () => {
+    const session = createSession(
+      pack,
+      { kind: 'focus', groupId: 'cwe', categoryId: 'all' },
+      {},
+    );
+    expect(session!.items).toHaveLength(41);
   });
 
   it('creates a wrong-book session from existing wrong-book entries only', () => {

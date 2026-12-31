@@ -24,14 +24,14 @@ describe('English subject translation', () => {
     expect(translation).toBeDefined();
     expect(SUBJECT_TRANSLATIONS.length).toBeGreaterThanOrEqual(1);
     expect(validateSubjectTranslation(pack, translation)).toEqual([]);
-    expect(Object.keys(translation.questions)).toHaveLength(838);
+    expect(Object.keys(translation.questions)).toHaveLength(870);
   });
 
   it('translates all visible question text and metadata without Chinese text', () => {
     const strings = collectStrings(englishPack);
     expect(strings.some(value => cjk.test(value))).toBe(false);
     expect(englishPack.title).toBe('Penetration Testing Quiz Bank');
-    expect(englishPack.questions).toHaveLength(838);
+    expect(englishPack.questions).toHaveLength(870);
   });
 
   it('keeps every question id, option count and answer key intact', () => {
@@ -57,10 +57,13 @@ describe('English subject translation', () => {
   it('localizes focus groups and reference tables', () => {
     expect(englishPack.focusGroups[0].title).toBe('Port drill');
     expect(englishPack.focusGroups[1].title).toBe('CVSS drill');
+    expect(englishPack.focusGroups[2].title).toBe('CWE drill');
     expect(englishPack.references[0].title).toBe('Port quick reference');
     expect(englishPack.references[0].rows).toHaveLength(39);
     expect(englishPack.references[1].rows).toHaveLength(9);
     expect(englishPack.references[1].rows[8][0]).toBe('Rating');
+    expect(englishPack.references[2].title).toBe('CWE quick reference');
+    expect(englishPack.references[2].rows).toHaveLength(16);
   });
 
   it('has no translation for the base locale', () => {
