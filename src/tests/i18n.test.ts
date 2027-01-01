@@ -24,14 +24,14 @@ describe('English subject translation', () => {
     expect(translation).toBeDefined();
     expect(SUBJECT_TRANSLATIONS.length).toBeGreaterThanOrEqual(1);
     expect(validateSubjectTranslation(pack, translation)).toEqual([]);
-    expect(Object.keys(translation.questions)).toHaveLength(870);
+    expect(Object.keys(translation.questions)).toHaveLength(823);
   });
 
   it('translates all visible question text and metadata without Chinese text', () => {
     const strings = collectStrings(englishPack);
     expect(strings.some(value => cjk.test(value))).toBe(false);
     expect(englishPack.title).toBe('Penetration Testing Quiz Bank');
-    expect(englishPack.questions).toHaveLength(870);
+    expect(englishPack.questions).toHaveLength(823);
   });
 
   it('keeps every question id, option count and answer key intact', () => {

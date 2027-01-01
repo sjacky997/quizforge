@@ -14,21 +14,21 @@ describe('subject pack registry', () => {
 
   it('keeps all source questions and their type distribution', () => {
     const pack = getSubject('penetration-testing')!;
-    expect(pack.questions).toHaveLength(870);
+    expect(pack.questions).toHaveLength(823);
     expect(typeCounts(pack)).toEqual({
-      single: 725,
-      tf: 67,
-      multi: 40,
+      single: 680,
+      tf: 66,
+      multi: 39,
       fill: 38,
     });
   });
 
   it('keeps the difficulty distribution and unique ids', () => {
     const pack = getSubject('penetration-testing')!;
-    expect(pack.questions.filter(question => question.difficulty === 'easy')).toHaveLength(330);
-    expect(pack.questions.filter(question => question.difficulty === 'medium')).toHaveLength(320);
-    expect(pack.questions.filter(question => question.difficulty === 'hard')).toHaveLength(220);
-    expect(new Set(pack.questions.map(question => question.id)).size).toBe(870);
+    expect(pack.questions.filter(question => question.difficulty === 'easy')).toHaveLength(312);
+    expect(pack.questions.filter(question => question.difficulty === 'medium')).toHaveLength(299);
+    expect(pack.questions.filter(question => question.difficulty === 'hard')).toHaveLength(212);
+    expect(new Set(pack.questions.map(question => question.id)).size).toBe(823);
   });
 
   it('has a non-empty question set for every focus category', () => {
@@ -49,8 +49,8 @@ describe('subject pack registry', () => {
     expect(pack.references.find(table => table.id === 'cvss')?.rows).toHaveLength(9);
     expect(pack.references.find(table => table.id === 'cwe')?.rows).toHaveLength(16);
     expect(pack.questions.filter(question => question.tags?.includes('port'))).toHaveLength(78);
-    expect(pack.questions.filter(question => question.tags?.includes('cvss'))).toHaveLength(116);
-    expect(pack.questions.filter(question => question.tags?.includes('cwe'))).toHaveLength(41);
+    expect(pack.questions.filter(question => question.tags?.includes('cvss'))).toHaveLength(106);
+    expect(pack.questions.filter(question => question.tags?.includes('cwe'))).toHaveLength(38);
   });
 });
 

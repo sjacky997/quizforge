@@ -220,7 +220,8 @@ interface QuestionFilter {
 
 錯題本以 `question.id` 記住題目，所以：
 
-- 新題請分配新的唯一 id。
+- 新題請分配新的唯一 id，並先搜尋是否已有相同或等價題目；重複題只保留第一次出現的 id。
+- 2027-01-01 已做過全庫去重：移除重複副本，並把被刪題目的 `skill`／`tags` 轉移到保留題。
 - 修改題幹時，如果語意仍然是同一題，**保留 id**，這樣使用者不會失去錯題記錄。
 - 不要用 `q1`、`q2` 依陣列位置產生 id；插入一題會讓後面全部錯位。
 - 如果刪題，使用者的舊錯題記錄會被 `loadWrongBook` 自動忽略。
@@ -236,7 +237,7 @@ npm run build
 
 - `validate:content`：快速檢查 JSON 結構、重複 id、答案索引、參考表欄數等。
 - 完整驗證器在 `src/lib/validatePack.ts`，啟動 app 時也會跑；有錯會直接列出 index。
-- `src/tests/content.test.ts` 另外檢查目前滲透測試 pack 的 870 題與分佈；新增其他學科不會影響這些斷言。
+- `src/tests/content.test.ts` 另外檢查目前滲透測試 pack 的 823 題與分佈；新增其他學科不會影響這些斷言。
 
 ## 最小空骨架
 
@@ -326,7 +327,7 @@ Base pack 是繁體中文；`en` overlay 只存放可翻譯欄位。載入時會
 
 ### 完整性與測試
 
-- `validateSubjectTranslation` 會檢查所有 870 個 question id、選項數、hint／snippet、focus categories 與 reference rows。
+- `validateSubjectTranslation` 會檢查所有 823 個 question id、選項數、hint／snippet、focus categories 與 reference rows。
 - `src/tests/i18n.test.ts` 檢查：
   - 英文翻譯所有題目都被覆蓋；
   - 英文 UI／題幹／選項／解析不含 CJK；

@@ -10,7 +10,7 @@
   "description": "滲透測試流程、工具、端口、CVSS 與常見攻擊向量的筆試練習。",
   "sourceNote": "內容整理自課件與 Exam Master Notes",
   "sourceUrl": "https://ucn4tcy7cpyp.doubao.link/app/app_17mpqeajgbp",
-  "updatedAt": "2026-12-31",
+  "updatedAt": "2027-01-01",
   "theme": {
     "from": "#5b8cff",
     "to": "#7c5cff"
@@ -50,7 +50,11 @@
         "Telnet"
       ],
       "answer": 0,
-      "explanation": "25/TCP 是 SMTP，用來寄信；收信是 110 POP3 或 143 IMAP。"
+      "explanation": "25/TCP 是 SMTP，用來寄信；收信是 110 POP3 或 143 IMAP。",
+      "skill": "port-forward",
+      "tags": [
+        "port"
+      ]
     },
     {
       "id": "pt-qz9vni2",
@@ -64,7 +68,11 @@
         "TFTP"
       ],
       "answer": 0,
-      "explanation": "53 是 DNS。DHCP 是 67/68，SNMP 是 161/162，TFTP 是 69。"
+      "explanation": "53 是 DNS。DHCP 是 67/68，SNMP 是 161/162，TFTP 是 69。",
+      "skill": "port-forward",
+      "tags": [
+        "port"
+      ]
     },
     {
       "id": "pt-qctkeyv",
@@ -78,7 +86,11 @@
         "RDP"
       ],
       "answer": 0,
-      "explanation": "445/TCP 是 Microsoft AD & SMB（檔案分享），也是 MS17-010 EternalBlue 的攻擊埠。"
+      "explanation": "445/TCP 是 Microsoft AD & SMB（檔案分享），也是 MS17-010 EternalBlue 的攻擊埠。",
+      "skill": "port-forward",
+      "tags": [
+        "port"
+      ]
     },
     {
       "id": "pt-qx6yvn1",
@@ -92,7 +104,11 @@
         "Telnet"
       ],
       "answer": 0,
-      "explanation": "3389 是 Windows 遠端桌面 RDP。"
+      "explanation": "3389 是 Windows 遠端桌面 RDP。",
+      "skill": "port-forward",
+      "tags": [
+        "port"
+      ]
     },
     {
       "id": "pt-qmet64g",
@@ -106,7 +122,11 @@
         "SMTP"
       ],
       "answer": 0,
-      "explanation": "22 是 SSH；23 纔是明文 Telnet。"
+      "explanation": "22 是 SSH；23 纔是明文 Telnet。",
+      "skill": "port-forward",
+      "tags": [
+        "port"
+      ]
     },
     {
       "id": "pt-qombotw",
@@ -120,7 +140,11 @@
         "LDAP"
       ],
       "answer": 0,
-      "explanation": "143 是 IMAP（收信並保留在伺服器）；POP3 是 110。"
+      "explanation": "143 是 IMAP（收信並保留在伺服器）；POP3 是 110。",
+      "skill": "port-forward",
+      "tags": [
+        "port"
+      ]
     },
     {
       "id": "pt-qngeont",
@@ -134,7 +158,11 @@
         "SNMP"
       ],
       "answer": 0,
-      "explanation": "389 是 LDAP（目錄服務）；Kerberos 是 88。"
+      "explanation": "389 是 LDAP（目錄服務）；Kerberos 是 88。",
+      "skill": "port-forward",
+      "tags": [
+        "port"
+      ]
     },
     {
       "id": "pt-q9sjhll",
@@ -148,7 +176,11 @@
         "PostgreSQL"
       ],
       "answer": 0,
-      "explanation": "1433 是微軟 SQL Server 的預設埠。"
+      "explanation": "1433 是微軟 SQL Server 的預設埠。",
+      "skill": "port-forward",
+      "tags": [
+        "port"
+      ]
     },
     {
       "id": "pt-qfnylif",
@@ -204,7 +236,11 @@
         "NTP"
       ],
       "answer": 0,
-      "explanation": "69/UDP 是 TFTP（Trivial FTP）。"
+      "explanation": "69/UDP 是 TFTP（Trivial FTP）。",
+      "skill": "port-forward",
+      "tags": [
+        "port"
+      ]
     },
     {
       "id": "pt-qwx4ykr",
@@ -218,7 +254,11 @@
         "TFTP"
       ],
       "answer": 0,
-      "explanation": "123/UDP 是 NTP，也常被用於 UDP Ping Pong 放大攻擊。"
+      "explanation": "123/UDP 是 NTP，也常被用於 UDP Ping Pong 放大攻擊。",
+      "skill": "port-forward",
+      "tags": [
+        "port"
+      ]
     },
     {
       "id": "pt-qultet7",
@@ -232,7 +272,11 @@
         "SNMP"
       ],
       "answer": 0,
-      "explanation": "88 是 Kerberos 認證。"
+      "explanation": "88 是 Kerberos 認證。",
+      "skill": "port-forward",
+      "tags": [
+        "port"
+      ]
     },
     {
       "id": "pt-q4ob08i",
@@ -246,7 +290,11 @@
         "HTTP"
       ],
       "answer": 0,
-      "explanation": "110 是 POP3。"
+      "explanation": "110 是 POP3。",
+      "skill": "port-forward",
+      "tags": [
+        "port"
+      ]
     },
     {
       "id": "pt-qgar6pr",
@@ -260,7 +308,11 @@
         "TFTP"
       ],
       "answer": 0,
-      "explanation": "23 是 Telnet，明文傳輸，常被拿來做 TCP 會話劫持示範。"
+      "explanation": "23 是 Telnet，明文傳輸，常被拿來做 TCP 會話劫持示範。",
+      "skill": "port-forward",
+      "tags": [
+        "port"
+      ]
     },
     {
       "id": "pt-qalvzqq",
@@ -288,7 +340,11 @@
         "SMB"
       ],
       "answer": 0,
-      "explanation": "135 是 Microsoft EPMAP（Endpoint Mapper）。"
+      "explanation": "135 是 Microsoft EPMAP（Endpoint Mapper）。",
+      "skill": "port-forward",
+      "tags": [
+        "port"
+      ]
     },
     {
       "id": "pt-qlh213z",
@@ -3363,7 +3419,11 @@
         "5432"
       ],
       "answer": 0,
-      "explanation": "MySQL 3306、Oracle 1521、PostgreSQL 5432。"
+      "explanation": "MySQL 3306、Oracle 1521、PostgreSQL 5432。",
+      "skill": "port-reverse",
+      "tags": [
+        "port"
+      ]
     },
     {
       "id": "pt-qjtciaz",
@@ -3377,7 +3437,11 @@
         "27017"
       ],
       "answer": 0,
-      "explanation": "MongoDB 是 27017。"
+      "explanation": "MongoDB 是 27017。",
+      "skill": "port-reverse",
+      "tags": [
+        "port"
+      ]
     },
     {
       "id": "pt-qi94wkr",
@@ -3391,7 +3455,11 @@
         "2375"
       ],
       "answer": 0,
-      "explanation": "未授權存取是常見風險。"
+      "explanation": "未授權存取是常見風險。",
+      "skill": "port-reverse",
+      "tags": [
+        "port"
+      ]
     },
     {
       "id": "pt-q27kxf5",
@@ -3405,7 +3473,11 @@
         "8080"
       ],
       "answer": 0,
-      "explanation": "9300 是節點間通訊埠。"
+      "explanation": "9300 是節點間通訊埠。",
+      "skill": "port-reverse",
+      "tags": [
+        "port"
+      ]
     },
     {
       "id": "pt-qrrtjir",
@@ -3433,7 +3505,11 @@
         "139"
       ],
       "answer": 0,
-      "explanation": "111 是 rpcbind，兩者常一起出現。"
+      "explanation": "111 是 rpcbind，兩者常一起出現。",
+      "skill": "port-reverse",
+      "tags": [
+        "port"
+      ]
     },
     {
       "id": "pt-qreuwfz",
@@ -3475,7 +3551,11 @@
         "445"
       ],
       "answer": 0,
-      "explanation": "暴力破解 RDP 是常見攻擊。"
+      "explanation": "暴力破解 RDP 是常見攻擊。",
+      "skill": "port-reverse",
+      "tags": [
+        "port"
+      ]
     },
     {
       "id": "pt-qtj26tk",
@@ -3727,7 +3807,11 @@
         "123"
       ],
       "answer": 0,
-      "explanation": "162 是 trap；community string 常為 public/private。"
+      "explanation": "162 是 trap；community string 常為 public/private。",
+      "skill": "port-reverse",
+      "tags": [
+        "port"
+      ]
     },
     {
       "id": "pt-qspkike",
@@ -3741,7 +3825,11 @@
         "123"
       ],
       "answer": 0,
-      "explanation": "515 是 LPD、520 是 RIP、123 是 NTP。"
+      "explanation": "515 是 LPD、520 是 RIP、123 是 NTP。",
+      "skill": "port-reverse",
+      "tags": [
+        "port"
+      ]
     },
     {
       "id": "pt-qpabsoi",
@@ -4713,7 +4801,11 @@
         "三種 Scope 值"
       ],
       "answer": 0,
-      "explanation": "Confidentiality/Integrity/Availability Requirement。"
+      "explanation": "Confidentiality/Integrity/Availability Requirement。",
+      "skill": "cvss-definition",
+      "tags": [
+        "cvss"
+      ]
     },
     {
       "id": "pt-qrpw61x",
@@ -7213,7 +7305,11 @@
         "5355"
       ],
       "answer": 0,
-      "explanation": "137 名稱服務、138 資料包、139 會話；445 是 SMB over TCP。"
+      "explanation": "137 名稱服務、138 資料包、139 會話；445 是 SMB over TCP。",
+      "skill": "port-reverse",
+      "tags": [
+        "port"
+      ]
     },
     {
       "id": "pt-q7awi0g",
@@ -7552,20 +7648,6 @@
       "explanation": "藏進附錄是可重現性缺陷（Report 1 的問題）。"
     },
     {
-      "id": "pt-q38oxj8",
-      "type": "single",
-      "difficulty": "medium",
-      "prompt": "報告附錄（Appendix）最適合放什麼？",
-      "choices": [
-        "冗長的原始掃描輸出與程式碼清單",
-        "整體風險結論",
-        "給高層的商業摘要",
-        "測試人員履歷"
-      ],
-      "answer": 0,
-      "explanation": "主文放結論與方法，附錄放原始細節。"
-    },
-    {
       "id": "pt-q4ck3ss",
       "type": "single",
       "difficulty": "medium",
@@ -7638,20 +7720,6 @@
       ],
       "answer": 0,
       "explanation": "欄位數不同會直接報錯。"
-    },
-    {
-      "id": "pt-qtdtpir",
-      "type": "single",
-      "difficulty": "hard",
-      "prompt": "在 MySQL 中列舉所有資料表名稱，通常查哪個系統資料庫？",
-      "choices": [
-        "information_schema",
-        "mysql",
-        "performance_schema",
-        "sys"
-      ],
-      "answer": 0,
-      "explanation": "information_schema.tables／columns 是最常見的列舉來源。"
     },
     {
       "id": "pt-q128isi",
@@ -7982,20 +8050,6 @@
       "snippet": "Vulnerability                        Port  Severity\nSQL injection (product.php?id=1)     443   Critical\nReflected XSS (search.php?q=)        443   High\nOutdated Apache 2.4.49               443   High\nCookie without HttpOnly flag         443   Low"
     },
     {
-      "id": "pt-qalk48n",
-      "type": "single",
-      "difficulty": "easy",
-      "prompt": "TCP 端口 3389 通常對應哪個服務？",
-      "choices": [
-        "Microsoft Remote Desktop（RDP）",
-        "SMTP",
-        "MySQL",
-        "SMB 檔案共享"
-      ],
-      "answer": 0,
-      "explanation": "3389 是 RDP，遠端桌面。"
-    },
-    {
       "id": "pt-q40wrsc",
       "type": "single",
       "difficulty": "easy",
@@ -8007,35 +8061,11 @@
         "FTP"
       ],
       "answer": 0,
-      "explanation": "3306 是 MySQL 的預設端口。"
-    },
-    {
-      "id": "pt-qdwhy3r",
-      "type": "single",
-      "difficulty": "easy",
-      "prompt": "TCP 端口 25 通常對應哪個服務？",
-      "choices": [
-        "SMTP",
-        "SMB",
-        "RDP",
-        "SSH"
-      ],
-      "answer": 0,
-      "explanation": "25 是 SMTP，郵件傳送。"
-    },
-    {
-      "id": "pt-qjcvfco",
-      "type": "single",
-      "difficulty": "easy",
-      "prompt": "TCP 端口 53 通常對應哪個服務？",
-      "choices": [
-        "DNS",
-        "HTTP",
-        "RDP",
-        "MySQL"
-      ],
-      "answer": 0,
-      "explanation": "53 是 DNS（TCP 用於區域傳送等，UDP 用於一般查詢）。"
+      "explanation": "3306 是 MySQL 的預設端口。",
+      "skill": "port-forward",
+      "tags": [
+        "port"
+      ]
     },
     {
       "id": "pt-qlomjlf",
@@ -8396,20 +8426,6 @@
       "explanation": "原則：preserve the data required mentioned in the testing engagement；otherwise destroy。"
     },
     {
-      "id": "pt-q1t78e7",
-      "type": "single",
-      "difficulty": "hard",
-      "prompt": "Post-engagement cleanup 的最高原則是甚麼？",
-      "choices": [
-        "把系統回復到測試前的原始狀態（移除 shell、帳號、後門與工具）",
-        "保留一個備用帳號方便日後覆測",
-        "只刪除自己上傳的檔案，其他不動",
-        "把測試工具留在系統供客戶使用"
-      ],
-      "answer": 0,
-      "explanation": "課程寫明：restore the system to its original, pre-test state。"
-    },
-    {
       "id": "pt-qzgk33j",
       "type": "tf",
       "difficulty": "easy",
@@ -8504,26 +8520,6 @@
       "prompt": "測試完成後，客戶資料應無限期保留，方便日後覆測比對。",
       "answer": false,
       "explanation": "錯誤。只保留 engagement 要求保留的資料，其餘應銷毀。"
-    },
-    {
-      "id": "pt-qy6ii0c",
-      "type": "multi",
-      "difficulty": "medium",
-      "prompt": "下列哪些屬於 OSINT（公開來源情報）？",
-      "choices": [
-        "社交媒體帖文",
-        "nmap 掃描結果",
-        "上市公司董事名單",
-        "whois 查到的名稱伺服器",
-        "公司招聘廣告"
-      ],
-      "answer": [
-        0,
-        2,
-        3,
-        4
-      ],
-      "explanation": "nmap 是主動掃描（技術手段），其餘皆為公開來源；此題對應 CW04 Section C 的判斷邏輯。"
     },
     {
       "id": "pt-qg2ytcp",
@@ -9087,14 +9083,6 @@
       "explanation": "課程列出 primary／day-to-day／technical／emergency contact 與 24 小時 SOC。"
     },
     {
-      "id": "pt-q23r73r",
-      "type": "tf",
-      "difficulty": "medium",
-      "prompt": "`nmap -sn` 掃描本地網段時，主要靠 ARP request 判斷主機是否存活。",
-      "answer": true,
-      "explanation": "正確。同網段 nmap 用 ARP「who has x?」，只有在 ARP 不通時才退回 ICMP／TCP 探測。"
-    },
-    {
       "id": "pt-q2decsx",
       "type": "tf",
       "difficulty": "medium",
@@ -9199,20 +9187,6 @@
       ],
       "answer": 0,
       "explanation": "VirtualBox 屬 Oracle，支援 VDI／VMDK／VHD／HDD。"
-    },
-    {
-      "id": "pt-q7kp8ot",
-      "type": "single",
-      "difficulty": "medium",
-      "prompt": "QEMU 的原生磁碟映像格式是甚麼？",
-      "choices": [
-        "qcow2",
-        "VDI",
-        "VHDX",
-        "VMDK"
-      ],
-      "answer": 0,
-      "explanation": "QEMU 支援多種格式，但原生格式是 qcow2。"
     },
     {
       "id": "pt-qqen1zh",
@@ -9444,24 +9418,6 @@
       ]
     },
     {
-      "id": "pt-q4zzsd",
-      "type": "single",
-      "difficulty": "easy",
-      "prompt": "【端口】TCP 22 對應哪個服務？",
-      "choices": [
-        "NetBIOS 名稱服務（NBNS）",
-        "DHCP 伺服器",
-        "SSH",
-        "DNS"
-      ],
-      "answer": 2,
-      "explanation": "22 是 SSH；23 纔是明文 Telnet。",
-      "skill": "port-forward",
-      "tags": [
-        "port"
-      ]
-    },
-    {
       "id": "pt-q3krfhr",
       "type": "single",
       "difficulty": "easy",
@@ -9475,24 +9431,6 @@
       "answer": 3,
       "explanation": "22 是 SSH；23 纔是明文 Telnet。",
       "skill": "port-reverse",
-      "tags": [
-        "port"
-      ]
-    },
-    {
-      "id": "pt-qw6jpck",
-      "type": "single",
-      "difficulty": "easy",
-      "prompt": "【端口】TCP 23 對應哪個服務？",
-      "choices": [
-        "syslog",
-        "Telnet",
-        "MySQL",
-        "SSH"
-      ],
-      "answer": 1,
-      "explanation": "23 是明文 Telnet，封包可被嗅探。",
-      "skill": "port-forward",
       "tags": [
         "port"
       ]
@@ -9516,24 +9454,6 @@
       ]
     },
     {
-      "id": "pt-qpsj1na",
-      "type": "single",
-      "difficulty": "easy",
-      "prompt": "【端口】TCP 25 對應哪個服務？",
-      "choices": [
-        "LDAP",
-        "SMB（Microsoft-DS）",
-        "POP3S",
-        "SMTP"
-      ],
-      "answer": 3,
-      "explanation": "25 是寄信（SMTP）；收信是 110 POP3 或 143 IMAP。",
-      "skill": "port-forward",
-      "tags": [
-        "port"
-      ]
-    },
-    {
       "id": "pt-q5b5w7t",
       "type": "single",
       "difficulty": "easy",
@@ -9547,24 +9467,6 @@
       "answer": 2,
       "explanation": "25 是寄信（SMTP）；收信是 110 POP3 或 143 IMAP。",
       "skill": "port-reverse",
-      "tags": [
-        "port"
-      ]
-    },
-    {
-      "id": "pt-qcp3fkh",
-      "type": "single",
-      "difficulty": "easy",
-      "prompt": "【端口】TCP/UDP 53 對應哪個服務？",
-      "choices": [
-        "IMAPS",
-        "WinRM（HTTP）",
-        "DNS",
-        "SNMP Trap"
-      ],
-      "answer": 2,
-      "explanation": "53 是 DNS；UDP 一般查詢、TCP 用於區域傳送。",
-      "skill": "port-forward",
       "tags": [
         "port"
       ]
@@ -9660,24 +9562,6 @@
       ]
     },
     {
-      "id": "pt-qf2hruo",
-      "type": "single",
-      "difficulty": "medium",
-      "prompt": "【端口】UDP 69 對應哪個服務？",
-      "choices": [
-        "TFTP",
-        "SNMP Trap",
-        "Elasticsearch",
-        "SSH"
-      ],
-      "answer": 0,
-      "explanation": "69/UDP 是 TFTP，常用於網路設備傳固件。",
-      "skill": "port-forward",
-      "tags": [
-        "port"
-      ]
-    },
-    {
       "id": "pt-q7bwwvz",
       "type": "single",
       "difficulty": "medium",
@@ -9732,24 +9616,6 @@
       ]
     },
     {
-      "id": "pt-qckunmp",
-      "type": "single",
-      "difficulty": "medium",
-      "prompt": "【端口】TCP 88 對應哪個服務？",
-      "choices": [
-        "RDP（遠端桌面）",
-        "HTTP",
-        "Kerberos",
-        "Microsoft SQL Server"
-      ],
-      "answer": 2,
-      "explanation": "88 是 Kerberos 認證，AD 環境的關鍵埠。",
-      "skill": "port-forward",
-      "tags": [
-        "port"
-      ]
-    },
-    {
       "id": "pt-q1cqchs",
       "type": "single",
       "difficulty": "medium",
@@ -9763,24 +9629,6 @@
       "answer": 3,
       "explanation": "88 是 Kerberos 認證，AD 環境的關鍵埠。",
       "skill": "port-reverse",
-      "tags": [
-        "port"
-      ]
-    },
-    {
-      "id": "pt-qwi76f5",
-      "type": "single",
-      "difficulty": "easy",
-      "prompt": "【端口】TCP 110 對應哪個服務？",
-      "choices": [
-        "SNMP Trap",
-        "FTP 控制通道（control）",
-        "POP3",
-        "TFTP"
-      ],
-      "answer": 2,
-      "explanation": "110 是 POP3 收信；143 是 IMAP。",
-      "skill": "port-forward",
       "tags": [
         "port"
       ]
@@ -9804,24 +9652,6 @@
       ]
     },
     {
-      "id": "pt-qkrc9ix",
-      "type": "single",
-      "difficulty": "medium",
-      "prompt": "【端口】UDP 123 對應哪個服務？",
-      "choices": [
-        "HTTPS",
-        "NFS",
-        "FTP 控制通道（control）",
-        "NTP"
-      ],
-      "answer": 3,
-      "explanation": "123/UDP 是 NTP，常被用於放大攻擊。",
-      "skill": "port-forward",
-      "tags": [
-        "port"
-      ]
-    },
-    {
       "id": "pt-qpih8ln",
       "type": "single",
       "difficulty": "medium",
@@ -9835,24 +9665,6 @@
       "answer": 2,
       "explanation": "123/UDP 是 NTP，常被用於放大攻擊。",
       "skill": "port-reverse",
-      "tags": [
-        "port"
-      ]
-    },
-    {
-      "id": "pt-qgqo22g",
-      "type": "single",
-      "difficulty": "medium",
-      "prompt": "【端口】TCP 135 對應哪個服務？",
-      "choices": [
-        "Telnet",
-        "Elasticsearch",
-        "NFS",
-        "MSRPC"
-      ],
-      "answer": 3,
-      "explanation": "135 是 Windows RPC 端點對應器。",
-      "skill": "port-forward",
       "tags": [
         "port"
       ]
@@ -9894,24 +9706,6 @@
       ]
     },
     {
-      "id": "pt-q3frssd",
-      "type": "single",
-      "difficulty": "medium",
-      "prompt": "【端口】NetBIOS 名稱服務（NBNS） 預設用哪個端口？",
-      "choices": [
-        "137",
-        "67",
-        "139",
-        "143"
-      ],
-      "answer": 0,
-      "explanation": "137 是 NBNS，Responder／nbns_response 騙的就是它。",
-      "skill": "port-reverse",
-      "tags": [
-        "port"
-      ]
-    },
-    {
       "id": "pt-qtipdh0",
       "type": "single",
       "difficulty": "medium",
@@ -9943,24 +9737,6 @@
       "answer": 2,
       "explanation": "139 是 NetBIOS session，配合 445 判斷 SMB。",
       "skill": "port-reverse",
-      "tags": [
-        "port"
-      ]
-    },
-    {
-      "id": "pt-q98a6hl",
-      "type": "single",
-      "difficulty": "easy",
-      "prompt": "【端口】TCP 143 對應哪個服務？",
-      "choices": [
-        "IMAP",
-        "PostgreSQL",
-        "VNC",
-        "RDP（遠端桌面）"
-      ],
-      "answer": 0,
-      "explanation": "143 是 IMAP；993 是 IMAPS。",
-      "skill": "port-forward",
       "tags": [
         "port"
       ]
@@ -10002,24 +9778,6 @@
       ]
     },
     {
-      "id": "pt-qxdf4u9",
-      "type": "single",
-      "difficulty": "medium",
-      "prompt": "【端口】SNMP 預設用哪個端口？",
-      "choices": [
-        "123",
-        "161",
-        "2049",
-        "88"
-      ],
-      "answer": 1,
-      "explanation": "161 是 SNMP 查詢，snmp-check 就是打這個埠。",
-      "skill": "port-reverse",
-      "tags": [
-        "port"
-      ]
-    },
-    {
       "id": "pt-qmfoytm",
       "type": "single",
       "difficulty": "hard",
@@ -10051,24 +9809,6 @@
       "answer": 1,
       "explanation": "162 是 SNMP trap，由設備主動回報。",
       "skill": "port-reverse",
-      "tags": [
-        "port"
-      ]
-    },
-    {
-      "id": "pt-qkxqw5p",
-      "type": "single",
-      "difficulty": "medium",
-      "prompt": "【端口】TCP 389 對應哪個服務？",
-      "choices": [
-        "Microsoft SQL Server",
-        "LDAP",
-        "NFS",
-        "MySQL"
-      ],
-      "answer": 1,
-      "explanation": "389 是 LDAP；636 是 LDAPS。",
-      "skill": "port-forward",
       "tags": [
         "port"
       ]
@@ -10128,24 +9868,6 @@
       ]
     },
     {
-      "id": "pt-qocxros",
-      "type": "single",
-      "difficulty": "easy",
-      "prompt": "【端口】TCP 445 對應哪個服務？",
-      "choices": [
-        "SMB（Microsoft-DS）",
-        "SMTP",
-        "DHCP 伺服器",
-        "DHCP 用戶端"
-      ],
-      "answer": 0,
-      "explanation": "445 是 SMB，MS17-010 EternalBlue 的攻擊埠。",
-      "skill": "port-forward",
-      "tags": [
-        "port"
-      ]
-    },
-    {
       "id": "pt-qac56ls",
       "type": "single",
       "difficulty": "easy",
@@ -10177,24 +9899,6 @@
       "answer": 2,
       "explanation": "514/UDP 是 syslog 日誌傳送。",
       "skill": "port-forward",
-      "tags": [
-        "port"
-      ]
-    },
-    {
-      "id": "pt-q5izztw",
-      "type": "single",
-      "difficulty": "hard",
-      "prompt": "【端口】syslog 預設用哪個端口？",
-      "choices": [
-        "9200",
-        "514",
-        "123",
-        "6379"
-      ],
-      "answer": 1,
-      "explanation": "514/UDP 是 syslog 日誌傳送。",
-      "skill": "port-reverse",
       "tags": [
         "port"
       ]
@@ -10308,42 +10012,6 @@
       ]
     },
     {
-      "id": "pt-q9n7ohm",
-      "type": "single",
-      "difficulty": "medium",
-      "prompt": "【端口】TCP 1433 對應哪個服務？",
-      "choices": [
-        "MySQL",
-        "DHCP 伺服器",
-        "DHCP 用戶端",
-        "Microsoft SQL Server"
-      ],
-      "answer": 3,
-      "explanation": "1433 是 MSSQL 預設埠。",
-      "skill": "port-forward",
-      "tags": [
-        "port"
-      ]
-    },
-    {
-      "id": "pt-qjgukm8",
-      "type": "single",
-      "difficulty": "medium",
-      "prompt": "【端口】Microsoft SQL Server 預設用哪個端口？",
-      "choices": [
-        "23",
-        "445",
-        "1433",
-        "636"
-      ],
-      "answer": 2,
-      "explanation": "1433 是 MSSQL 預設埠。",
-      "skill": "port-reverse",
-      "tags": [
-        "port"
-      ]
-    },
-    {
       "id": "pt-qj44ppk",
       "type": "single",
       "difficulty": "hard",
@@ -10357,24 +10025,6 @@
       "answer": 0,
       "explanation": "1521 是 Oracle listener。",
       "skill": "port-forward",
-      "tags": [
-        "port"
-      ]
-    },
-    {
-      "id": "pt-q5qsvny",
-      "type": "single",
-      "difficulty": "hard",
-      "prompt": "【端口】Oracle Database 預設用哪個端口？",
-      "choices": [
-        "123",
-        "1521",
-        "21",
-        "135"
-      ],
-      "answer": 1,
-      "explanation": "1521 是 Oracle listener。",
-      "skill": "port-reverse",
       "tags": [
         "port"
       ]
@@ -10398,42 +10048,6 @@
       ]
     },
     {
-      "id": "pt-qs1vrii",
-      "type": "single",
-      "difficulty": "hard",
-      "prompt": "【端口】NFS 預設用哪個端口？",
-      "choices": [
-        "143",
-        "20",
-        "636",
-        "2049"
-      ],
-      "answer": 3,
-      "explanation": "2049 是 NFS，常見於 Linux 檔案分享。",
-      "skill": "port-reverse",
-      "tags": [
-        "port"
-      ]
-    },
-    {
-      "id": "pt-qmdfjyz",
-      "type": "single",
-      "difficulty": "easy",
-      "prompt": "【端口】TCP 3306 對應哪個服務？",
-      "choices": [
-        "DHCP 伺服器",
-        "FTP 資料通道（data）",
-        "VNC",
-        "MySQL"
-      ],
-      "answer": 3,
-      "explanation": "3306 是 MySQL；對外開放是明顯風險。",
-      "skill": "port-forward",
-      "tags": [
-        "port"
-      ]
-    },
-    {
       "id": "pt-qwza9xj",
       "type": "single",
       "difficulty": "easy",
@@ -10446,42 +10060,6 @@
       ],
       "answer": 3,
       "explanation": "3306 是 MySQL；對外開放是明顯風險。",
-      "skill": "port-reverse",
-      "tags": [
-        "port"
-      ]
-    },
-    {
-      "id": "pt-qdr7pju",
-      "type": "single",
-      "difficulty": "easy",
-      "prompt": "【端口】TCP 3389 對應哪個服務？",
-      "choices": [
-        "IMAP",
-        "syslog",
-        "HTTPS",
-        "RDP（遠端桌面）"
-      ],
-      "answer": 3,
-      "explanation": "3389 是 Windows RDP（ms-wbt-server），配合 135／139／445 可判定 Windows。",
-      "skill": "port-forward",
-      "tags": [
-        "port"
-      ]
-    },
-    {
-      "id": "pt-qh1lrdj",
-      "type": "single",
-      "difficulty": "easy",
-      "prompt": "【端口】RDP（遠端桌面） 預設用哪個端口？",
-      "choices": [
-        "22",
-        "3389",
-        "11211",
-        "993"
-      ],
-      "answer": 1,
-      "explanation": "3389 是 Windows RDP（ms-wbt-server），配合 135／139／445 可判定 Windows。",
       "skill": "port-reverse",
       "tags": [
         "port"
@@ -10614,24 +10192,6 @@
       ]
     },
     {
-      "id": "pt-q9vb2g6",
-      "type": "single",
-      "difficulty": "medium",
-      "prompt": "【端口】Redis 預設用哪個端口？",
-      "choices": [
-        "162",
-        "443",
-        "6379",
-        "995"
-      ],
-      "answer": 2,
-      "explanation": "6379 是 Redis，常因未設密碼被入侵。",
-      "skill": "port-reverse",
-      "tags": [
-        "port"
-      ]
-    },
-    {
       "id": "pt-q7euebj",
       "type": "single",
       "difficulty": "easy",
@@ -10681,24 +10241,6 @@
       "answer": 3,
       "explanation": "9200 是 Elasticsearch 的 REST 介面。",
       "skill": "port-forward",
-      "tags": [
-        "port"
-      ]
-    },
-    {
-      "id": "pt-qs2rzlq",
-      "type": "single",
-      "difficulty": "hard",
-      "prompt": "【端口】Elasticsearch 預設用哪個端口？",
-      "choices": [
-        "3389",
-        "88",
-        "9200",
-        "123"
-      ],
-      "answer": 2,
-      "explanation": "9200 是 Elasticsearch 的 REST 介面。",
-      "skill": "port-reverse",
       "tags": [
         "port"
       ]
@@ -10776,24 +10318,6 @@
       ]
     },
     {
-      "id": "pt-qyy3auu",
-      "type": "single",
-      "difficulty": "easy",
-      "prompt": "【CVSS】CVSS v3.1 中 AV = Network (N) 的權重是多少？",
-      "choices": [
-        "0.68",
-        "0.22",
-        "0.77",
-        "0.85"
-      ],
-      "answer": 3,
-      "explanation": "AV：Network 0.85 / Adjacent 0.62 / Local 0.55 / Physical 0.20。Network 可從網際網路遠端觸發，是最容易的向量，因此取 0.85。",
-      "skill": "cvss-weight",
-      "tags": [
-        "cvss"
-      ]
-    },
-    {
       "id": "pt-qlrn1t9",
       "type": "single",
       "difficulty": "easy",
@@ -10830,24 +10354,6 @@
       ]
     },
     {
-      "id": "pt-q4oc84f",
-      "type": "single",
-      "difficulty": "medium",
-      "prompt": "【CVSS】CVSS v3.1 中 AV = Physical (P) 的權重是多少？",
-      "choices": [
-        "0.56",
-        "0.20",
-        "0.77",
-        "0.62"
-      ],
-      "answer": 1,
-      "explanation": "AV：Network 0.85 / Adjacent 0.62 / Local 0.55 / Physical 0.20。Physical 需實際接觸設備，是最難的向量，取 0.20。",
-      "skill": "cvss-weight",
-      "tags": [
-        "cvss"
-      ]
-    },
-    {
       "id": "pt-qm9kler",
       "type": "single",
       "difficulty": "easy",
@@ -10866,42 +10372,6 @@
       ]
     },
     {
-      "id": "pt-q40w63r",
-      "type": "single",
-      "difficulty": "medium",
-      "prompt": "【CVSS】CVSS v3.1 中 AC = High (H) 的權重是多少？",
-      "choices": [
-        "0.50",
-        "0.44",
-        "0.20",
-        "0.00"
-      ],
-      "answer": 1,
-      "explanation": "AC:H 表示需特定時機／競態／罕見條件，權重 0.44。",
-      "skill": "cvss-weight",
-      "tags": [
-        "cvss"
-      ]
-    },
-    {
-      "id": "pt-qto7a27",
-      "type": "single",
-      "difficulty": "easy",
-      "prompt": "【CVSS】CVSS v3.1 中 PR = None (S:U) 的權重是多少？",
-      "choices": [
-        "0.00",
-        "0.62",
-        "0.85",
-        "0.55"
-      ],
-      "answer": 2,
-      "explanation": "Scope Unchanged 時 PR：None 0.85 / Low 0.62 / High 0.27；Scope Changed 時 None 0.85 / Low 0.68 / High 0.50。無需任何權限即可攻擊，取 0.85。",
-      "skill": "cvss-weight",
-      "tags": [
-        "cvss"
-      ]
-    },
-    {
       "id": "pt-qb3rks1",
       "type": "single",
       "difficulty": "medium",
@@ -10914,42 +10384,6 @@
       ],
       "answer": 2,
       "explanation": "Scope Unchanged 時 PR：None 0.85 / Low 0.62 / High 0.27；Scope Changed 時 Low 變成 0.68、High 變成 0.50。本題 S:U，取 0.62。",
-      "skill": "cvss-weight",
-      "tags": [
-        "cvss"
-      ]
-    },
-    {
-      "id": "pt-q1qxpmp",
-      "type": "single",
-      "difficulty": "medium",
-      "prompt": "【CVSS】CVSS v3.1 中 PR = High (S:U) 的權重是多少？",
-      "choices": [
-        "0.00",
-        "0.62",
-        "0.22",
-        "0.27"
-      ],
-      "answer": 3,
-      "explanation": "Scope Unchanged 時 PR：None 0.85 / Low 0.62 / High 0.27；Scope Changed 時 High 反而升高到 0.50。本題 S:U，取 0.27。",
-      "skill": "cvss-weight",
-      "tags": [
-        "cvss"
-      ]
-    },
-    {
-      "id": "pt-q92ud0h",
-      "type": "single",
-      "difficulty": "hard",
-      "prompt": "【CVSS】CVSS v3.1 中 PR = Low (S:C) 的權重是多少？",
-      "choices": [
-        "0.77",
-        "0.68",
-        "0.22",
-        "0.20"
-      ],
-      "answer": 1,
-      "explanation": "Scope Changed 時 PR：None 0.85 / Low 0.68 / High 0.50（S:U 則是 0.85 / 0.62 / 0.27）。本題取 0.68。",
       "skill": "cvss-weight",
       "tags": [
         "cvss"
@@ -10992,42 +10426,6 @@
       ]
     },
     {
-      "id": "pt-qjorhsc",
-      "type": "single",
-      "difficulty": "medium",
-      "prompt": "【CVSS】CVSS v3.1 中 UI = Required (R) 的權重是多少？",
-      "choices": [
-        "0.62",
-        "0.56",
-        "0.55",
-        "0.68"
-      ],
-      "answer": 0,
-      "explanation": "UI：None 0.85 / Required 0.62。需受害者點擊或開啟檔案，取 0.62。",
-      "skill": "cvss-weight",
-      "tags": [
-        "cvss"
-      ]
-    },
-    {
-      "id": "pt-qjlzxfq",
-      "type": "single",
-      "difficulty": "easy",
-      "prompt": "【CVSS】CVSS v3.1 中 C = High (H) 的權重是多少？",
-      "choices": [
-        "0.56",
-        "0.44",
-        "0.62",
-        "0.00"
-      ],
-      "answer": 0,
-      "explanation": "C / I / A：High 0.56 / Low 0.22 / None 0.00。機密性完全喪失（可讀取任意資料）取 0.56。",
-      "skill": "cvss-weight",
-      "tags": [
-        "cvss"
-      ]
-    },
-    {
       "id": "pt-qjn2wis",
       "type": "single",
       "difficulty": "easy",
@@ -11058,24 +10456,6 @@
       ],
       "answer": 1,
       "explanation": "C / I / A 共用同一組權重：High 0.56 / Low 0.22 / None 0.00。完整性完全喪失（可竄改任意資料）取 0.56。",
-      "skill": "cvss-weight",
-      "tags": [
-        "cvss"
-      ]
-    },
-    {
-      "id": "pt-qoa2kpm",
-      "type": "single",
-      "difficulty": "medium",
-      "prompt": "【CVSS】CVSS v3.1 中 A = Low (L) 的權重是多少？",
-      "choices": [
-        "0.85",
-        "0.22",
-        "0.55",
-        "0.62"
-      ],
-      "answer": 1,
-      "explanation": "C / I / A：High 0.56 / Low 0.22 / None 0.00。可用性部分受損、服務仍可運作時取 0.22。",
       "skill": "cvss-weight",
       "tags": [
         "cvss"
@@ -11489,24 +10869,6 @@
       "prompt": "CVSS Base 分數的等級界線是 4.0、7.0、9.0。",
       "answer": true,
       "explanation": "分別是 Medium、High、Critical 的起點；Low 起於 0.1。"
-    },
-    {
-      "id": "pt-qw7wayh",
-      "type": "single",
-      "difficulty": "easy",
-      "prompt": "【CVSS】向量 AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H 的 CVSS v3.1 Base 分數是多少？",
-      "choices": [
-        "9.8",
-        "8.7",
-        "10.0",
-        "9.2"
-      ],
-      "answer": 0,
-      "explanation": "指標取值：AV=0.85、AC=0.77、PR=0.85（Scope Unchanged，用 S:U 那組）、UI=0.85；C=0.56、I=0.56、A=0.56\nExploitability = 8.22 × 0.85 × 0.77 × 0.85 × 0.85 = 3.887\nISS = 1 − (1−0.56)(1−0.56)(1−0.56) = 0.9148\nImpact = 6.42 × 0.9148 = 5.873（S:U）\nBase = roundup(min(5.873 + 3.887, 10)) = roundup(9.760) = 9.8（Critical）",
-      "skill": "cvss-calc",
-      "tags": [
-        "cvss"
-      ]
     },
     {
       "id": "pt-qs13s46",
@@ -12187,24 +11549,6 @@
       ]
     },
     {
-      "id": "pt-q2hckyh",
-      "type": "single",
-      "difficulty": "hard",
-      "prompt": "【CVSS】Environmental 指標組中的 CR / IR / AR 代表？",
-      "choices": [
-        "Confidentiality / Integrity / Availability Requirement（資產對三性的需求程度）",
-        "Collateral Risk / Impact Rate / Attack Reliability",
-        "CVSS Rating / Impact Ratio / Attack Range",
-        "Credential Requirement / Identity Role / Access Rights"
-      ],
-      "answer": 0,
-      "explanation": "CR/IR/AR 表示該環境對機密性、完整性、可用性的需求，用來微調環境分數。",
-      "skill": "cvss-definition",
-      "tags": [
-        "cvss"
-      ]
-    },
-    {
       "id": "pt-qqja7i2",
       "type": "single",
       "difficulty": "medium",
@@ -12436,25 +11780,6 @@
       "skill": "cwe-78"
     },
     {
-      "id": "pt-cwe78-2",
-      "type": "single",
-      "difficulty": "medium",
-      "prompt": "程式以 shell=True 執行由使用者提供的字串，最可能引入哪個 CWE？",
-      "choices": [
-        "CWE-78 OS Command Injection",
-        "CWE-89 SQL Injection",
-        "CWE-352 CSRF",
-        "CWE-327 弱加密"
-      ],
-      "answer": 0,
-      "explanation": "把使用者輸入接進 shell 命令列，攻擊者可注入額外命令；應避免 shell 並使用參數陣列。",
-      "tags": [
-        "cwe",
-        "cwe-78"
-      ],
-      "skill": "cwe-78"
-    },
-    {
       "id": "pt-cwe22-1",
       "type": "single",
       "difficulty": "easy",
@@ -12485,25 +11810,6 @@
         "cwe-22"
       ],
       "skill": "cwe-22"
-    },
-    {
-      "id": "pt-cwe787-1",
-      "type": "single",
-      "difficulty": "easy",
-      "prompt": "CWE-787 屬於哪一類記憶體安全問題？",
-      "choices": [
-        "寫入超出配置大小的緩衝區",
-        "讀取已釋放的記憶體",
-        "解參考空指標",
-        "使用未初始化變數"
-      ],
-      "answer": 0,
-      "explanation": "CWE-787 是越界寫入，會覆寫配置範圍外的記憶體。",
-      "tags": [
-        "cwe",
-        "cwe-787"
-      ],
-      "skill": "cwe-787"
     },
     {
       "id": "pt-cwe787-2",
@@ -12645,25 +11951,6 @@
       ],
       "answer": 0,
       "explanation": "CWE-327 指使用已破解或有風險的加密演算法，例如 MD5、SHA-1。",
-      "tags": [
-        "cwe",
-        "cwe-327"
-      ],
-      "skill": "cwe-327"
-    },
-    {
-      "id": "pt-cwe327-2",
-      "type": "single",
-      "difficulty": "medium",
-      "prompt": "以下哪一項最符合 CWE-327？",
-      "choices": [
-        "以 MD5 計算密碼雜湊",
-        "以 bcrypt 儲存密碼",
-        "以 CSP 限制腳本來源",
-        "以 CSRF token 驗證請求"
-      ],
-      "answer": 0,
-      "explanation": "MD5 已不適合用於安全用途的雜湊，屬 CWE-327。",
       "tags": [
         "cwe",
         "cwe-327"

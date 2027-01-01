@@ -5458,16 +5458,6 @@
       ],
       "explanation": "Hiding it in an appendix is a reproducibility flaw (the problem in Report 1)."
     },
-    "pt-q38oxj8": {
-      "prompt": "What is an appendix best suited for?",
-      "choices": [
-        "Lengthy raw scan output and code listings",
-        "The overall risk conclusion",
-        "The business summary for executives",
-        "Tester resumes"
-      ],
-      "explanation": "The main body holds conclusions and methodology; the appendix holds raw details."
-    },
     "pt-q4ck3ss": {
       "prompt": "What should an executive summary most of all contain?",
       "choices": [
@@ -5517,16 +5507,6 @@
         "You must disable the WAF"
       ],
       "explanation": "A mismatched column count causes an immediate error."
-    },
-    "pt-qtdtpir": {
-      "prompt": "In MySQL, which system database is usually queried to enumerate all table names?",
-      "choices": [
-        "information_schema",
-        "mysql",
-        "performance_schema",
-        "sys"
-      ],
-      "explanation": "information_schema.tables and columns are the most common source for enumeration."
     },
     "pt-q128isi": {
       "prompt": "Which option must sqlmap's `--tables` be combined with to specify the database?",
@@ -5764,16 +5744,6 @@
       "snippet": "Vulnerability                        Port  Severity\nSQL injection (product.php?id=1)     443   Critical\nReflected XSS (search.php?q=)        443   High\nOutdated Apache 2.4.49               443   High\nCookie without HttpOnly flag         443   Low",
       "explanation": "A Critical SQL injection can read and write the database directly, so it takes priority over High and Low items."
     },
-    "pt-qalk48n": {
-      "prompt": "TCP port 3389 usually corresponds to which service?",
-      "choices": [
-        "Microsoft Remote Desktop (RDP)",
-        "SMTP",
-        "MySQL",
-        "SMB file sharing"
-      ],
-      "explanation": "3389 is RDP, Remote Desktop."
-    },
     "pt-q40wrsc": {
       "prompt": "TCP port 3306 usually corresponds to which service?",
       "choices": [
@@ -5783,26 +5753,6 @@
         "FTP"
       ],
       "explanation": "3306 is MySQL's default port."
-    },
-    "pt-qdwhy3r": {
-      "prompt": "TCP port 25 usually corresponds to which service?",
-      "choices": [
-        "SMTP",
-        "SMB",
-        "RDP",
-        "SSH"
-      ],
-      "explanation": "25 is SMTP, for mail transfer."
-    },
-    "pt-qjcvfco": {
-      "prompt": "TCP port 53 usually corresponds to which service?",
-      "choices": [
-        "DNS",
-        "HTTP",
-        "RDP",
-        "MySQL"
-      ],
-      "explanation": "53 is DNS (TCP is used for zone transfers and similar, UDP for ordinary queries)."
     },
     "pt-qlomjlf": {
       "prompt": "What is the correct ordering of report Severity from high to low?",
@@ -6058,16 +6008,6 @@
       ],
       "explanation": "Principle: preserve the data required mentioned in the testing engagement; otherwise destroy."
     },
-    "pt-q1t78e7": {
-      "prompt": "What is the highest principle of post-engagement cleanup?",
-      "choices": [
-        "Restore the system to its original pre-test state (remove shells, accounts, backdoors, and tools)",
-        "Keep a spare account for future retesting",
-        "Delete only the files you uploaded and leave everything else untouched",
-        "Leave the testing tools on the system for the client to use"
-      ],
-      "explanation": "The course states: restore the system to its original, pre-test state."
-    },
     "pt-qzgk33j": {
       "prompt": "Zsh is currently the default shell on Kali Linux and macOS.",
       "explanation": "True. The course states that Zsh is the default shell for Kali and macOS and can be regarded as an improved version of Bash."
@@ -6115,17 +6055,6 @@
     "pt-q7h3rgk": {
       "prompt": "After testing, client data should be retained indefinitely to allow comparison in future retests.",
       "explanation": "False. Only the data required by the engagement is retained; the rest should be destroyed."
-    },
-    "pt-qy6ii0c": {
-      "prompt": "Which of the following are OSINT (open-source intelligence)?",
-      "choices": [
-        "Social media posts",
-        "nmap scan results",
-        "Lists of directors of publicly listed companies",
-        "Name servers found via whois",
-        "Company job postings"
-      ],
-      "explanation": "nmap is active scanning (a technical technique); the rest are all public sources. This question corresponds to the judgement logic in CW04 Section C."
     },
     "pt-qg2ytcp": {
       "prompt": "Which data exfiltration channels does the course list?",
@@ -6475,10 +6404,6 @@
       ],
       "explanation": "The course lists primary/day-to-day/technical/emergency contacts and a 24-hour SOC."
     },
-    "pt-q23r73r": {
-      "prompt": "When `nmap -sn` scans a local network segment, it mainly relies on ARP requests to determine whether hosts are alive.",
-      "explanation": "True. On the same segment nmap uses ARP ('who has x?'), falling back to ICMP/TCP probes only when ARP fails."
-    },
     "pt-q2decsx": {
       "prompt": "Zenmap's intense scan (`nmap -T4 -A -v`) only performs port scanning and does not perform OS detection or version detection.",
       "explanation": "False. -A enables OS detection, version detection, scripts, and traceroute."
@@ -6552,16 +6477,6 @@
         "QEMU"
       ],
       "explanation": "VirtualBox belongs to Oracle and supports VDI/VMDK/VHD/HDD."
-    },
-    "pt-q7kp8ot": {
-      "prompt": "What is QEMU's native disk image format?",
-      "choices": [
-        "qcow2",
-        "VDI",
-        "VHDX",
-        "VMDK"
-      ],
-      "explanation": "QEMU supports several formats, but its native format is qcow2."
     },
     "pt-qqen1zh": {
       "prompt": "How should paper copies of a test report be stored?",
@@ -6703,16 +6618,6 @@
       ],
       "explanation": "21 is FTP control; exam trap: don't answer DNS when you see 20."
     },
-    "pt-q4zzsd": {
-      "prompt": "[Port] Which service corresponds to TCP 22?",
-      "choices": [
-        "NetBIOS name service (NBNS)",
-        "DHCP server",
-        "SSH",
-        "DNS"
-      ],
-      "explanation": "22 is SSH; 23 is plaintext Telnet."
-    },
     "pt-q3krfhr": {
       "prompt": "[Port] Which port does SSH use by default?",
       "choices": [
@@ -6722,16 +6627,6 @@
         "22"
       ],
       "explanation": "22 is SSH; 23 is plaintext Telnet."
-    },
-    "pt-qw6jpck": {
-      "prompt": "[Port] Which service corresponds to TCP 23?",
-      "choices": [
-        "syslog",
-        "Telnet",
-        "MySQL",
-        "SSH"
-      ],
-      "explanation": "23 is plaintext Telnet; packets can be sniffed."
     },
     "pt-q86xoxd": {
       "prompt": "[Port] Which port does Telnet use by default?",
@@ -6743,16 +6638,6 @@
       ],
       "explanation": "23 is plaintext Telnet; packets can be sniffed."
     },
-    "pt-qpsj1na": {
-      "prompt": "[Port] Which service corresponds to TCP 25?",
-      "choices": [
-        "LDAP",
-        "SMB (Microsoft-DS)",
-        "POP3S",
-        "SMTP"
-      ],
-      "explanation": "25 is for sending mail (SMTP); receiving mail uses 110 POP3 or 143 IMAP."
-    },
     "pt-q5b5w7t": {
       "prompt": "[Port] Which port does SMTP use by default?",
       "choices": [
@@ -6762,16 +6647,6 @@
         "993"
       ],
       "explanation": "25 is for sending mail (SMTP); receiving mail uses 110 POP3 or 143 IMAP."
-    },
-    "pt-qcp3fkh": {
-      "prompt": "[Port] Which service corresponds to TCP/UDP 53?",
-      "choices": [
-        "IMAPS",
-        "WinRM (HTTP)",
-        "DNS",
-        "SNMP Trap"
-      ],
-      "explanation": "53 is DNS; UDP for general queries and TCP for zone transfers."
     },
     "pt-qou26yg": {
       "prompt": "[Port] Which port does DNS use by default?",
@@ -6823,16 +6698,6 @@
       ],
       "explanation": "68 is the DHCP client."
     },
-    "pt-qf2hruo": {
-      "prompt": "[Port] Which service corresponds to UDP 69?",
-      "choices": [
-        "TFTP",
-        "SNMP Trap",
-        "Elasticsearch",
-        "SSH"
-      ],
-      "explanation": "69/UDP is TFTP, commonly used to transfer firmware to network devices."
-    },
     "pt-q7bwwvz": {
       "prompt": "[Port] Which port does TFTP use by default?",
       "choices": [
@@ -6863,16 +6728,6 @@
       ],
       "explanation": "80 is plaintext HTTP, which can be intercepted."
     },
-    "pt-qckunmp": {
-      "prompt": "[Port] Which service corresponds to TCP 88?",
-      "choices": [
-        "RDP (Remote Desktop)",
-        "HTTP",
-        "Kerberos",
-        "Microsoft SQL Server"
-      ],
-      "explanation": "88 is Kerberos authentication, a critical port in AD environments."
-    },
     "pt-q1cqchs": {
       "prompt": "[Port] Which port does Kerberos use by default?",
       "choices": [
@@ -6882,16 +6737,6 @@
         "88"
       ],
       "explanation": "88 is Kerberos authentication, a critical port in AD environments."
-    },
-    "pt-qwi76f5": {
-      "prompt": "[Port] Which service corresponds to TCP 110?",
-      "choices": [
-        "SNMP Trap",
-        "FTP control channel",
-        "POP3",
-        "TFTP"
-      ],
-      "explanation": "110 is POP3 for receiving mail; 143 is IMAP."
     },
     "pt-qbnhi3f": {
       "prompt": "[Port] Which port does POP3 use by default?",
@@ -6903,16 +6748,6 @@
       ],
       "explanation": "110 is POP3 for receiving mail; 143 is IMAP."
     },
-    "pt-qkrc9ix": {
-      "prompt": "[Port] Which service corresponds to UDP 123?",
-      "choices": [
-        "HTTPS",
-        "NFS",
-        "FTP control channel",
-        "NTP"
-      ],
-      "explanation": "123/UDP is NTP, often used for amplification attacks."
-    },
     "pt-qpih8ln": {
       "prompt": "[Port] Which port does NTP use by default?",
       "choices": [
@@ -6922,16 +6757,6 @@
         "110"
       ],
       "explanation": "123/UDP is NTP, often used for amplification attacks."
-    },
-    "pt-qgqo22g": {
-      "prompt": "[Port] Which service corresponds to TCP 135?",
-      "choices": [
-        "Telnet",
-        "Elasticsearch",
-        "NFS",
-        "MSRPC"
-      ],
-      "explanation": "135 is the Windows RPC endpoint mapper."
     },
     "pt-q7490ag": {
       "prompt": "[Port] Which port does MSRPC use by default?",
@@ -6950,16 +6775,6 @@
         "NetBIOS Name Service (NBNS)",
         "SNMP Trap",
         "SMTP"
-      ],
-      "explanation": "137 is NBNS; this is what Responder/nbns_response spoofs."
-    },
-    "pt-q3frssd": {
-      "prompt": "[Port] Which port does NetBIOS Name Service (NBNS) use by default?",
-      "choices": [
-        "137",
-        "67",
-        "139",
-        "143"
       ],
       "explanation": "137 is NBNS; this is what Responder/nbns_response spoofs."
     },
@@ -6983,16 +6798,6 @@
       ],
       "explanation": "139 is NetBIOS session; together with 445 it indicates SMB."
     },
-    "pt-q98a6hl": {
-      "prompt": "[Port] Which service corresponds to TCP 143?",
-      "choices": [
-        "IMAP",
-        "PostgreSQL",
-        "VNC",
-        "RDP (Remote Desktop)"
-      ],
-      "explanation": "143 is IMAP; 993 is IMAPS."
-    },
     "pt-q573k8m": {
       "prompt": "[Port] Which port does IMAP use by default?",
       "choices": [
@@ -7010,16 +6815,6 @@
         "IMAP",
         "FTP control channel",
         "MySQL"
-      ],
-      "explanation": "161 is SNMP queries; snmp-check targets this port."
-    },
-    "pt-qxdf4u9": {
-      "prompt": "[Port] Which port does SNMP use by default?",
-      "choices": [
-        "123",
-        "161",
-        "2049",
-        "88"
       ],
       "explanation": "161 is SNMP queries; snmp-check targets this port."
     },
@@ -7042,16 +6837,6 @@
         "139"
       ],
       "explanation": "162 is SNMP trap, reported proactively by devices."
-    },
-    "pt-qkxqw5p": {
-      "prompt": "[Port] Which service corresponds to TCP 389?",
-      "choices": [
-        "Microsoft SQL Server",
-        "LDAP",
-        "NFS",
-        "MySQL"
-      ],
-      "explanation": "389 is LDAP; 636 is LDAPS."
     },
     "pt-q9nvjl0": {
       "prompt": "[Port] Which port does LDAP use by default?",
@@ -7083,16 +6868,6 @@
       ],
       "explanation": "443 is HTTP over TLS."
     },
-    "pt-qocxros": {
-      "prompt": "[Port] Which service corresponds to TCP 445?",
-      "choices": [
-        "SMB (Microsoft-DS)",
-        "SMTP",
-        "DHCP server",
-        "DHCP client"
-      ],
-      "explanation": "445 is SMB, the attack port for MS17-010 EternalBlue."
-    },
     "pt-qac56ls": {
       "prompt": "[Port] Which port does SMB (Microsoft-DS) use by default?",
       "choices": [
@@ -7110,16 +6885,6 @@
         "SMB (Microsoft-DS)",
         "syslog",
         "TFTP"
-      ],
-      "explanation": "514/UDP is syslog log transmission."
-    },
-    "pt-q5izztw": {
-      "prompt": "[Port] Which port does syslog use by default?",
-      "choices": [
-        "9200",
-        "514",
-        "123",
-        "6379"
       ],
       "explanation": "514/UDP is syslog log transmission."
     },
@@ -7183,26 +6948,6 @@
       ],
       "explanation": "995 is POP3 over TLS."
     },
-    "pt-q9n7ohm": {
-      "prompt": "[Port] Which service corresponds to TCP 1433?",
-      "choices": [
-        "MySQL",
-        "DHCP server",
-        "DHCP client",
-        "Microsoft SQL Server"
-      ],
-      "explanation": "1433 is the default MSSQL port."
-    },
-    "pt-qjgukm8": {
-      "prompt": "[Port] Which port does Microsoft SQL Server use by default?",
-      "choices": [
-        "23",
-        "445",
-        "1433",
-        "636"
-      ],
-      "explanation": "1433 is the default MSSQL port."
-    },
     "pt-qj44ppk": {
       "prompt": "[Port] Which service corresponds to TCP 1521?",
       "choices": [
@@ -7210,16 +6955,6 @@
         "WinRM (HTTP)",
         "SSH",
         "NetBIOS Session Service"
-      ],
-      "explanation": "1521 is the Oracle listener."
-    },
-    "pt-q5qsvny": {
-      "prompt": "[Port] Which port does Oracle Database use by default?",
-      "choices": [
-        "123",
-        "1521",
-        "21",
-        "135"
       ],
       "explanation": "1521 is the Oracle listener."
     },
@@ -7233,26 +6968,6 @@
       ],
       "explanation": "2049 is NFS, common for Linux file sharing."
     },
-    "pt-qs1vrii": {
-      "prompt": "[Port] Which port does NFS use by default?",
-      "choices": [
-        "143",
-        "20",
-        "636",
-        "2049"
-      ],
-      "explanation": "2049 is NFS, common for Linux file sharing."
-    },
-    "pt-qmdfjyz": {
-      "prompt": "[Port] Which service corresponds to TCP 3306?",
-      "choices": [
-        "DHCP server",
-        "FTP data channel",
-        "VNC",
-        "MySQL"
-      ],
-      "explanation": "3306 is MySQL; exposing it to the internet is an obvious risk."
-    },
     "pt-qwza9xj": {
       "prompt": "[Port] Which port does MySQL use by default?",
       "choices": [
@@ -7262,26 +6977,6 @@
         "3306"
       ],
       "explanation": "3306 is MySQL; exposing it to the internet is an obvious risk."
-    },
-    "pt-qdr7pju": {
-      "prompt": "[Port] Which service corresponds to TCP 3389?",
-      "choices": [
-        "IMAP",
-        "syslog",
-        "HTTPS",
-        "RDP (Remote Desktop)"
-      ],
-      "explanation": "3389 is Windows RDP (ms-wbt-server); combined with 135/139/445 it identifies Windows."
-    },
-    "pt-qh1lrdj": {
-      "prompt": "[Port] Which port does RDP (Remote Desktop) use by default?",
-      "choices": [
-        "22",
-        "3389",
-        "11211",
-        "993"
-      ],
-      "explanation": "3389 is Windows RDP (ms-wbt-server); combined with 135/139/445 it identifies Windows."
     },
     "pt-qvnhem5": {
       "prompt": "[Port] Which service corresponds to TCP 5432?",
@@ -7353,16 +7048,6 @@
       ],
       "explanation": "6379 is Redis, often compromised due to no password set."
     },
-    "pt-q9vb2g6": {
-      "prompt": "[Port] Which port does Redis use by default?",
-      "choices": [
-        "162",
-        "443",
-        "6379",
-        "995"
-      ],
-      "explanation": "6379 is Redis, often compromised due to no password set."
-    },
     "pt-q7euebj": {
       "prompt": "[Port] Which service corresponds to TCP 8080?",
       "choices": [
@@ -7390,16 +7075,6 @@
         "SNMP",
         "IMAP",
         "Elasticsearch"
-      ],
-      "explanation": "9200 is the Elasticsearch REST interface."
-    },
-    "pt-qs2rzlq": {
-      "prompt": "[Port] Which port does Elasticsearch use by default?",
-      "choices": [
-        "3389",
-        "88",
-        "9200",
-        "123"
       ],
       "explanation": "9200 is the Elasticsearch REST interface."
     },
@@ -7443,16 +7118,6 @@
       ],
       "explanation": "27017 is the default MongoDB port."
     },
-    "pt-qyy3auu": {
-      "prompt": "[CVSS] In CVSS v3.1, what is the weight for AV = Network (N)?",
-      "choices": [
-        "0.68",
-        "0.22",
-        "0.77",
-        "0.85"
-      ],
-      "explanation": "AV: Network 0.85 / Adjacent 0.62 / Local 0.55 / Physical 0.20. Network can be triggered remotely from the internet and is the easiest vector, so it uses 0.85."
-    },
     "pt-qlrn1t9": {
       "prompt": "[CVSS] In CVSS v3.1, what is the weight for AV = Adjacent (A)?",
       "choices": [
@@ -7473,16 +7138,6 @@
       ],
       "explanation": "AV: Network 0.85 / Adjacent 0.62 / Local 0.55 / Physical 0.20. Local requires executing code on the host first or having an existing local account, so it uses 0.55."
     },
-    "pt-q4oc84f": {
-      "prompt": "[CVSS] In CVSS v3.1, what is the weight for AV = Physical (P)?",
-      "choices": [
-        "0.56",
-        "0.20",
-        "0.77",
-        "0.62"
-      ],
-      "explanation": "AV: Network 0.85 / Adjacent 0.62 / Local 0.55 / Physical 0.20. Physical requires actual access to the device and is the hardest vector, so it uses 0.20."
-    },
     "pt-qm9kler": {
       "prompt": "[CVSS] In CVSS v3.1, what is the weight for AC = Low (L)?",
       "choices": [
@@ -7493,26 +7148,6 @@
       ],
       "explanation": "AC:L indicates stable, repeatable attack conditions, with a weight of 0.77."
     },
-    "pt-q40w63r": {
-      "prompt": "[CVSS] In CVSS v3.1, what is the weight for AC = High (H)?",
-      "choices": [
-        "0.50",
-        "0.44",
-        "0.20",
-        "0.00"
-      ],
-      "explanation": "AC:H indicates that specific timing, a race condition, or rare conditions are required, with a weight of 0.44."
-    },
-    "pt-qto7a27": {
-      "prompt": "[CVSS] In CVSS v3.1, what is the weight for PR = None (S:U)?",
-      "choices": [
-        "0.00",
-        "0.62",
-        "0.85",
-        "0.55"
-      ],
-      "explanation": "When Scope is Unchanged, PR: None 0.85 / Low 0.62 / High 0.27; when Scope is Changed, None 0.85 / Low 0.68 / High 0.50. No privileges are needed to attack, so it uses 0.85."
-    },
     "pt-qb3rks1": {
       "prompt": "[CVSS] In CVSS v3.1, what is the weight for PR = Low (S:U)?",
       "choices": [
@@ -7522,26 +7157,6 @@
         "0.85"
       ],
       "explanation": "When Scope is Unchanged, PR: None 0.85 / Low 0.62 / High 0.27; when Scope is Changed, Low becomes 0.68 and High becomes 0.50. This question is S:U, so it uses 0.62."
-    },
-    "pt-q1qxpmp": {
-      "prompt": "[CVSS] In CVSS v3.1, what is the weight for PR = High (S:U)?",
-      "choices": [
-        "0.00",
-        "0.62",
-        "0.22",
-        "0.27"
-      ],
-      "explanation": "When Scope is Unchanged, PR: None 0.85 / Low 0.62 / High 0.27; when Scope is Changed, High actually increases to 0.50. This question is S:U, so it uses 0.27."
-    },
-    "pt-q92ud0h": {
-      "prompt": "[CVSS] In CVSS v3.1, what is the weight for PR = Low (S:C)?",
-      "choices": [
-        "0.77",
-        "0.68",
-        "0.22",
-        "0.20"
-      ],
-      "explanation": "When Scope is Changed, PR: None 0.85 / Low 0.68 / High 0.50 (for S:U it is 0.85 / 0.62 / 0.27). This question uses 0.68."
     },
     "pt-qlxjnf7": {
       "prompt": "[CVSS] In CVSS v3.1, what is the weight for PR = High (S:C)?",
@@ -7563,26 +7178,6 @@
       ],
       "explanation": "UI: None 0.85 / Required 0.62. No user interaction is required to trigger it, so the weight is 0.85."
     },
-    "pt-qjorhsc": {
-      "prompt": "[CVSS] What is the weight of UI = Required (R) in CVSS v3.1?",
-      "choices": [
-        "0.62",
-        "0.56",
-        "0.55",
-        "0.68"
-      ],
-      "explanation": "UI: None 0.85 / Required 0.62. The victim must click or open a file, so the weight is 0.62."
-    },
-    "pt-qjlzxfq": {
-      "prompt": "[CVSS] What is the weight of C = High (H) in CVSS v3.1?",
-      "choices": [
-        "0.56",
-        "0.44",
-        "0.62",
-        "0.00"
-      ],
-      "explanation": "C / I / A: High 0.56 / Low 0.22 / None 0.00. Total loss of confidentiality (any data can be read) uses 0.56."
-    },
     "pt-qjn2wis": {
       "prompt": "[CVSS] What is the weight of C = Low (L) in CVSS v3.1?",
       "choices": [
@@ -7602,16 +7197,6 @@
         "0.27"
       ],
       "explanation": "C / I / A share the same set of weights: High 0.56 / Low 0.22 / None 0.00. Complete loss of integrity (any data can be modified) uses 0.56."
-    },
-    "pt-qoa2kpm": {
-      "prompt": "[CVSS] What is the weight of A = Low (L) in CVSS v3.1?",
-      "choices": [
-        "0.85",
-        "0.22",
-        "0.55",
-        "0.62"
-      ],
-      "explanation": "C / I / A: High 0.56 / Low 0.22 / None 0.00. Partial loss of availability while the service still runs uses 0.22."
     },
     "pt-qd670q4": {
       "prompt": "In CVSS v3.1, Network has the highest weight among the four Attack Vector values.",
@@ -7833,16 +7418,6 @@
     "pt-qg6ncxx": {
       "prompt": "The CVSS Base score rating boundaries are 4.0, 7.0 and 9.0.",
       "explanation": "They are the starting points for Medium, High and Critical respectively; Low starts at 0.1."
-    },
-    "pt-qw7wayh": {
-      "prompt": "[CVSS] What is the CVSS v3.1 Base score for the vector AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H?",
-      "choices": [
-        "9.8",
-        "8.7",
-        "10.0",
-        "9.2"
-      ],
-      "explanation": "Metric values: AV=0.85, AC=0.77, PR=0.85 (Scope Unchanged, using the S:U set), UI=0.85; C=0.56, I=0.56, A=0.56\nExploitability = 8.22 × 0.85 × 0.77 × 0.85 × 0.85 = 3.887\nISS = 1 − (1−0.56)(1−0.56)(1−0.56) = 0.9148\nImpact = 6.42 × 0.9148 = 5.873 (S:U)\nBase = roundup(min(5.873 + 3.887, 10)) = roundup(9.760) = 9.8 (Critical)"
     },
     "pt-qs13s46": {
       "prompt": "[CVSS] Which severity rating does the score calculated from the vector AV:N/AC:L/PR:N/UI:N/S:U/C:H/I:H/A:H fall into?",
@@ -8226,16 +7801,6 @@
       ],
       "explanation": "E:H means a reliable, operationally usable exploit exists; the score is multiplied by a higher temporal weight."
     },
-    "pt-q2hckyh": {
-      "prompt": "[CVSS] What do CR / IR / AR represent in the Environmental metric group?",
-      "choices": [
-        "Confidentiality / Integrity / Availability Requirement (the asset's required level of the three properties)",
-        "Collateral Risk / Impact Rate / Attack Reliability",
-        "CVSS Rating / Impact Ratio / Attack Range",
-        "Credential Requirement / Identity Role / Access Rights"
-      ],
-      "explanation": "CR/IR/AR express the environment's requirements for confidentiality, integrity and availability, and are used to fine-tune the environmental score."
-    },
     "pt-qqja7i2": {
       "prompt": "[CVSS] For the same vulnerability, the score after adding Temporal and Environmental metrics is usually...",
       "choices": [
@@ -8356,16 +7921,6 @@
       ],
       "explanation": "CWE-78 is OS Command Injection; user input is executed as part of a system command."
     },
-    "pt-cwe78-2": {
-      "prompt": "A program runs user-supplied text with shell=True. Which CWE is most likely introduced?",
-      "choices": [
-        "CWE-78 OS Command Injection",
-        "CWE-89 SQL Injection",
-        "CWE-352 CSRF",
-        "CWE-327 Weak crypto"
-      ],
-      "explanation": "Concatenating user input into a shell command line lets an attacker inject extra commands; avoid the shell and use an argument array."
-    },
     "pt-cwe22-1": {
       "prompt": "Which weakness does CWE-22 describe?",
       "choices": [
@@ -8379,16 +7934,6 @@
     "pt-cwe22-2": {
       "prompt": "An attacker reads a server file using filename=../../../../etc/passwd. This is CWE-22.",
       "explanation": "Stepping outside the intended directory with ../ is path traversal; defend by allow-listing and comparing normalized paths."
-    },
-    "pt-cwe787-1": {
-      "prompt": "What kind of memory safety issue is CWE-787?",
-      "choices": [
-        "Writing past the end of an allocated buffer",
-        "Reading already-freed memory",
-        "Dereferencing a NULL pointer",
-        "Using an uninitialized variable"
-      ],
-      "explanation": "CWE-787 is an out-of-bounds write, overwriting memory outside the allocated region."
     },
     "pt-cwe787-2": {
       "prompt": "Why can CWE-787 lead to remote code execution?",
@@ -8463,16 +8008,6 @@
         "Hard-coding credentials in source code"
       ],
       "explanation": "CWE-327 means using a broken or risky algorithm such as MD5 or SHA-1."
-    },
-    "pt-cwe327-2": {
-      "prompt": "Which of the following best matches CWE-327?",
-      "choices": [
-        "Hashing passwords with MD5",
-        "Storing passwords with bcrypt",
-        "Restricting script sources with CSP",
-        "Validating requests with a CSRF token"
-      ],
-      "explanation": "MD5 is no longer suitable for security-sensitive hashing and is an example of CWE-327."
     },
     "pt-cwe798-1": {
       "prompt": "What is CWE-798?",

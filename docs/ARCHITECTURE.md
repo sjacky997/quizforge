@@ -255,7 +255,7 @@ const packModules = import.meta.glob<{ default: unknown }>('./packs/*.json', {
 - 現階段只有一個學科、一個英文翻譯。
 - 設定簡單，不會出現載入時的閃爍或 Suspense 邊界。
 
-代價是 JS 約 823 KB（gzip 255 KB），其中大多數是 870 題的中文 base pack 與英文 overlay。若未來有更多大型學科或語言，應改成：
+代價是 JS 約 798 KB（gzip 250 KB），其中大多數是 823 題的中文 base pack 與英文 overlay。若未來有更多大型學科或語言，應改成：
 
 - 首頁只讀小型的 `subject-summary.json` / metadata；
 - 進入 `#/<id>` 時才動態 import 該 pack 與目前語言的 translation；
@@ -270,7 +270,7 @@ const packModules = import.meta.glob<{ default: unknown }>('./packs/*.json', {
 1. **UI 字串**：`src/i18n/strings.ts` 的 `zh-Hant` / `en` 字典，以 key 查找並支援 `{count}` 插值；`LocaleProvider` 管理目前語言、`<html lang>` 與 localStorage。
 2. **題庫內容**：繁中 base pack + locale overlay。`src/content/translations/<subject-id>.<locale>.json` 只放可翻譯欄位；`localizePack` 疊回 base pack，保持 id、答案索引、選項數與主題色不變。
 
-`validateSubjectTranslation` 會檢查每個題目是否有題幹／解析、選項數是否一致、原本有 hint／snippet 的題目是否提供翻譯、focus categories 與 reference table 的列數。`src/tests/i18n.test.ts` 另外檢查 870 題全數覆蓋、英文內容不含中文，以及切換語言不影響 session 的答案與鎖定狀態。
+`validateSubjectTranslation` 會檢查每個題目是否有題幹／解析、選項數是否一致、原本有 hint／snippet 的題目是否提供翻譯、focus categories 與 reference table 的列數。`src/tests/i18n.test.ts` 另外檢查 823 題全數覆蓋、英文內容不含中文，以及切換語言不影響 session 的答案與鎖定狀態。
 
 新增語言時，不需要改 UI 元件：在 `Locale` 型別、`LOCALES`、UI 字典與對應 translation JSON 增加該 locale 即可；詳見 [CONTENT_SCHEMA.md](CONTENT_SCHEMA.md)。
 
@@ -290,8 +290,8 @@ const packModules = import.meta.glob<{ default: unknown }>('./packs/*.json', {
 - `questions.test.ts`：選項洗牌後正解映射、T/F、多選全對才給分、標籤。
 - `session.test.ts`：標準/混合/篩選/專練/錯題本 session 的出題數量與組成、計分。
 - `results.test.ts`：錯題本新增/移除/未作答、最佳分數。
-- `content.test.ts`：pack 自動發現、格式驗證、870 題與各分佈、參考表。
-- `i18n.test.ts`：英文註冊與完整性、870 題全覆蓋、答案索引不變、語言切換不影響 session、UI 插值。
+- `content.test.ts`：pack 自動發現、格式驗證、823 題與各分佈、參考表。
+- `i18n.test.ts`：英文註冊與完整性、823 題全覆蓋、答案索引不變、語言切換不影響 session、UI 插值。
 
 未覆蓋：實際 DOM 與視覺回歸。原因是這個 repo 沒有加入 Playwright；互動曾以本機 Chrome 手動/腳本驗證。若要長期維護 UI，下一步建議加一個小型的 Playwright smoke test，至少涵蓋中／英切換與四種題型。
 

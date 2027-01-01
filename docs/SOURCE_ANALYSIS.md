@@ -68,7 +68,7 @@
 
 | 原始 | 新格式 | 說明 |
 | --- | --- | --- |
-| `BANK` | `questions` | 838 題全部保留；順序不變。 |
+| `BANK` | `questions` | 838 題轉入；順序不變，之後去重移除部分重複副本。 |
 | `q` | `prompt` | 支援反引號 inline code。 |
 | `o` | `choices` | `single` / `multi` 使用；`tf` 沒有 choices。 |
 | `a`（單選） | `answer: number` | 0-based index。 |
@@ -124,15 +124,15 @@ pt-q1a2b3c
 10. **CSS**：保留原深色視覺語言，但重整為 module scale、responsive 與 reduced-motion。
 11. **部署**：原本只能在豆包平台；新版可 build 成靜態檔，GitHub Pages workflow 模板已附（目前未啟用）。
 12. **錯誤訊息**：內容格式錯誤會在 build/啟動階段以 index 指出，而不是靜默少題。
-13. **中英雙語**：新增 English UI 與 870 題的英文 overlay；可在 session 進行中切換，進度與錯題本不受影響。
-14. **CWE 專練**（2026-12-31 追加）：新增 32 題 CWE 專練題、16 個分類與 CWE 速查表；原有 838 題的內容與答案不變。
+13. **中英雙語**：新增 English UI 與 823 題的英文 overlay；可在 session 進行中切換，進度與錯題本不受影響。
+14. **CWE 專練與去重**（2026-12-31／2027-01-01）：追加 32 題 CWE 專練題（其後因重複移除 3 題）、16 個分類與 CWE 速查表；之後全庫移除 47 題重複題，目前共 823 題。
 
 ## 英文版本
 
 原始頁面只有繁體中文。新版新增：
 
 - UI 字典：`src/i18n/strings.ts`（`zh-Hant` / `en`）。
-- 題庫 overlay：`src/content/translations/penetration-testing.en.json`，覆蓋全部 870 題的題幹、選項、解析，以及有 hint／snippet 的題目。
+- 題庫 overlay：`src/content/translations/penetration-testing.en.json`，覆蓋全部 823 題的題幹、選項、解析，以及有 hint／snippet 的題目。
 - 專練名稱、難度描述、端口／CVSS 速查表與 footer 來源文字也有英文版。
 - 題目 `id`、答案索引、選項數、難度與 tags 不變；英文版不是第二份獨立題庫，而是疊在繁中 base pack 上。
 - 翻譯由 AI 輔助，使用標準資安術語；已通過完整性、選項數、索引與無 CJK 字元的自動測試。高風險考試前仍建議人工抽查。
@@ -150,7 +150,7 @@ pt-q1a2b3c
 - 原本的端口／CVSS 專練是按鈕直接建立 session，沒有顯示「難度」；新版一樣，但 badge 顯示分類名稱。
 - 原始填空說明是「大小寫、引號與參數順序不計」；新版對個別 `loose: false` 的題目改成更精確的提示。
 - 原本頁面使用 `alert`/`confirm`；新版保留 `confirm`，未改成自訂 modal，以減少 UI 複雜度。
-- 沒有修改答案或刪除任何原始題目；原始 838 題是從原始 `BANK` 直接轉換，之後於 2026-12-31 追加 32 題 CWE 專練題，目前共 870 題。
+- 原始 838 題的答案未被修改；原始 `BANK` 直接轉換後，於 2026-12-31 追加 32 題 CWE 專練題，並於 2027-01-01 移除 47 題重複題（端口 27、CVSS 11、CWE 3、一般 6），目前共 823 題。
 - 目前沒有後端與帳號；進度只在本機 browser。
 - 題庫全部打包進前端，未來學科變多需要 lazy load，詳見 [ARCHITECTURE.md](ARCHITECTURE.md)。
 
