@@ -63,14 +63,12 @@ describe('session builder', () => {
     expect(session!.items).toHaveLength(78);
   });
 
-  it('builds a CWE focus category from the skill filter', () => {
-    const session = createSession(
-      pack,
-      { kind: 'focus', groupId: 'cwe', categoryId: 'cwe-787' },
-      {},
-    );
-    expect(session!.items.length).toBeGreaterThanOrEqual(2);
-    expect(session!.items.every(item => item.question.skill === 'cwe-787')).toBe(true);
+  it('exposes only the all-CWE category in the CWE focus group', () => {
+    const group = pack.focusGroups.find(candidate => candidate.id === 'cwe')!;
+    expect(group.categories.map(category => category.id)).toEqual(['all']);
+    expect(
+      createSession(pack, { kind: 'focus', groupId: 'cwe', categoryId: 'cwe-787' }, {}),
+    ).toBeNull();
   });
 
   it('builds the all-CWE focus set from the tag filter', () => {

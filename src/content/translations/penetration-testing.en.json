@@ -52,24 +52,8 @@
     },
     "cwe": {
       "title": "CWE drill",
-      "description": "Practice organised by CWE weakness type",
+      "description": "Mixed practice across all CWE weakness types",
       "categories": {
-        "cwe-79": "CWE-79 XSS",
-        "cwe-89": "CWE-89 SQLi",
-        "cwe-78": "CWE-78 Command injection",
-        "cwe-22": "CWE-22 Path traversal",
-        "cwe-787": "CWE-787 Out-of-bounds write",
-        "cwe-125": "CWE-125 Out-of-bounds read",
-        "cwe-416": "CWE-416 Use after free",
-        "cwe-94": "CWE-94 Code injection",
-        "cwe-327": "CWE-327 Weak crypto",
-        "cwe-798": "CWE-798 Hard-coded credentials",
-        "cwe-352": "CWE-352 CSRF",
-        "cwe-434": "CWE-434 Unrestricted upload",
-        "cwe-918": "CWE-918 SSRF",
-        "cwe-502": "CWE-502 Deserialization",
-        "cwe-362": "CWE-362 Race condition",
-        "cwe-476": "CWE-476 NULL dereference",
         "all": "All CWE questions"
       }
     }
