@@ -1,0 +1,1042 @@
+{
+  "schemaVersion": 1,
+  "locale": "en",
+  "subjectId": "digital-forensics",
+  "title": "Digital Forensics Quiz Bank",
+  "shortTitle": "Digital Forensics",
+  "tagline": "Evidence handling · File systems · Memory · IoT · Malware · Mobile · Network forensics",
+  "description": "Multiple-choice, true/false, multi-select and fill-in practice for Digital Forensics: acquisition and chain of custody, data carving, evidence search, file systems, the Windows Registry, memory analysis, IoT devices, document and steganography analysis, malware analysis, Android and network forensics.",
+  "sourceNote": "Compiled from the Digital Forensics course slides and lab materials",
+  "difficulties": {
+    "easy": {
+      "label": "Easy",
+      "tag": "EASY",
+      "description": "Definitions, tool purposes, evidence types and single-step judgements"
+    },
+    "medium": {
+      "label": "Medium",
+      "tag": "MEDIUM",
+      "description": "Tool commands, workflow decisions, evidence interpretation and applied questions"
+    },
+    "hard": {
+      "label": "Hard",
+      "tag": "HARD",
+      "description": "Cross-tool reasoning, detail traps and combined forensic analysis"
+    },
+    "mixed": {
+      "label": "Mixed",
+      "tag": "MIXED",
+      "description": "Random mixture of all three difficulties"
+    }
+  },
+  "focusGroups": {},
+  "references": {},
+  "questions": {
+    "df-fund-01": {
+      "prompt": "According to NIST, what is the core process of digital forensics?",
+      "choices": [
+        "Identification, collection, examination and analysis while preserving integrity and a strict chain of custody",
+        "Only recovering deleted files",
+        "Installing antivirus and scanning",
+        "Only analysing malware"
+      ],
+      "explanation": "NIST describes digital forensics as the scientific application of identification, collection, examination and analysis while preserving integrity and maintaining a strict chain of custody."
+    },
+    "df-fund-02": {
+      "prompt": "What is the correct order of the four phases in the NIST digital forensics framework?",
+      "choices": [
+        "Acquisition → Examination → Analysis → Presentation",
+        "Analysis → Acquisition → Presentation → Examination",
+        "Examination → Acquisition → Analysis → Presentation",
+        "Acquisition → Analysis → Examination → Presentation"
+      ],
+      "explanation": "The NIST phases are Acquisition, Examination, Analysis and Presentation."
+    },
+    "df-fund-03": {
+      "prompt": "Which of the following is volatile data?",
+      "choices": [
+        "Running processes and network connections in RAM",
+        "Files on a hard disk",
+        "A USB flash drive",
+        "An archived backup tape"
+      ],
+      "explanation": "RAM, caches and running processes disappear on shutdown or logoff and are volatile; hard disks and USB drives are non-volatile."
+    },
+    "df-fund-04": {
+      "prompt": "Under RFC 3227 order of volatility, which should be collected first?",
+      "choices": [
+        "CPU registers and cache",
+        "Hard disk",
+        "Backup tape",
+        "Network topology documents"
+      ],
+      "explanation": "The order runs from most volatile to least volatile: registers/cache → routing table, ARP cache, processes, RAM → temporary file systems → swap → disk → network topology and archival media."
+    },
+    "df-fund-05": {
+      "prompt": "What is the main purpose of a chain of custody?",
+      "choices": [
+        "Recording who handled evidence, when and how, to prove its integrity",
+        "Speeding up forensic tool installation",
+        "Automatically cracking passwords",
+        "Deleting personal data from evidence"
+      ],
+      "explanation": "The chain of custody is an evidence logbook recording every handling step, transfer and hash value so that tampering can be ruled out in court."
+    },
+    "df-fund-06": {
+      "prompt": "What is the main purpose of computing an MD5 or SHA-256 hash of a disk image?",
+      "choices": [
+        "Verifying the integrity of the evidence",
+        "Encrypting the image",
+        "Compressing the image",
+        "Increasing read speed"
+      ],
+      "explanation": "A hash is a digital fingerprint; comparing hashes before and after acquisition, transfer and analysis verifies that the evidence was not altered."
+    },
+    "df-fund-07": {
+      "prompt": "Which statement about the EnCase Evidence File (E01) format is correct?",
+      "choices": [
+        "It adds metadata such as the investigator and timestamp, and includes checksums for every 32 KB plus an MD5 for the whole image",
+        "It is a raw dd image with no metadata",
+        "It works only on Linux",
+        "It automatically decrypts evidence"
+      ],
+      "explanation": "An E01 file stores the image plus metadata, checksums per 32 KB and an MD5 hash for the entire image."
+    },
+    "df-fund-08": {
+      "prompt": "A write blocker prevents any modification of the original evidence.",
+      "explanation": "A write blocker intercepts write commands to protect the original storage medium during acquisition."
+    },
+    "df-fund-09": {
+      "prompt": "Which of the following are volatile data?",
+      "choices": [
+        "Running processes in RAM",
+        "CPU registers and cache",
+        "ARP cache",
+        "The file system on a hard disk"
+      ],
+      "explanation": "RAM contents, CPU registers/cache and ARP cache change or disappear with system state; a hard-disk file system is non-volatile."
+    },
+    "df-fund-10": {
+      "prompt": "Which open-source forensics platform is built on The Sleuth Kit (TSK) and provides a graphical interface? ___",
+      "explanation": "Autopsy is built on The Sleuth Kit and adds a graphical interface and additional analysis features."
+    },
+    "df-carve-01": {
+      "prompt": "What is data carving?",
+      "choices": [
+        "Extracting files from raw data using file signatures when the file system is damaged, missing or corrupted",
+        "Reading file names directly from file-system metadata",
+        "Recovering only the most recently deleted files",
+        "Encrypting the entire disk"
+      ],
+      "explanation": "Data carving relies on file signatures such as headers and footers rather than file-system metadata, so it can recover content when the file system is incomplete."
+    },
+    "df-carve-02": {
+      "prompt": "What is the common header signature of a JPEG file?",
+      "choices": [
+        "FF D8 FF E0 or FF D8 FF E1",
+        "89 50 4E 47",
+        "50 4B 03 04",
+        "25 50 44 46"
+      ],
+      "explanation": "JPEG files begin with FF D8 FF E0 or FF D8 FF E1 and end with FF D9."
+    },
+    "df-carve-03": {
+      "prompt": "What is the footer signature of a JPEG file?",
+      "choices": [
+        "FF D9",
+        "FF D8",
+        "49 45 4E 44",
+        "00 3B"
+      ],
+      "explanation": "A JPEG file ends with FF D9; carving uses the header and footer to delimit the file content."
+    },
+    "df-carve-04": {
+      "prompt": "What is the file signature (magic bytes) of a PNG file?",
+      "choices": [
+        "89 50 4E 47 0D 0A 1A 0A",
+        "FF D8 FF",
+        "47 49 46 38",
+        "25 50 44 46"
+      ],
+      "explanation": "The PNG signature is 89 50 4E 47 0D 0A 1A 0A, followed by the IHDR chunk that describes image metadata."
+    },
+    "df-carve-05": {
+      "prompt": "What does `xxd -r -p J_ub_law_hexdump.txt out.jpg` do?",
+      "choices": [
+        "Converts plain hexadecimal text back into a binary file",
+        "Compresses a JPEG into a ZIP file",
+        "Computes an MD5 hash",
+        "Deletes JPEG metadata"
+      ],
+      "explanation": "`xxd -p` produces plain hexadecimal output; `xxd -r -p` converts that hexadecimal text back into a binary file."
+    },
+    "df-carve-06": {
+      "prompt": "Where is Scalpel's default configuration file usually located?",
+      "choices": [
+        "/etc/scalpel/scalpel.conf",
+        "/etc/hosts",
+        "/var/log/scalpel.log",
+        "~/.scalpelrc"
+      ],
+      "explanation": "Scalpel's configuration is usually `/etc/scalpel/scalpel.conf` (or `/etc/scalpel.conf`); it enables the file types to carve."
+    },
+    "df-carve-07": {
+      "prompt": "Which Scalpel option specifies the output directory for carved files?",
+      "choices": [
+        "-o",
+        "-i",
+        "-r",
+        "-p"
+      ],
+      "explanation": "The usual usage is `sudo scalpel imagefile.img -o outputdir`; `-o` sets the output directory."
+    },
+    "df-carve-08": {
+      "prompt": "File carving can usually recover the original file names and full file-system metadata directly.",
+      "explanation": "Carving relies on headers and footers and generally cannot recover original file names, timestamps and other file-system metadata."
+    },
+    "df-carve-09": {
+      "prompt": "Which steps are part of manually carving a JPEG?",
+      "choices": [
+        "Find the header signature",
+        "Find the footer signature",
+        "Select the bytes between them",
+        "Only change the extension to .jpg"
+      ],
+      "explanation": "Manual carving finds the header, finds the footer, selects the bytes in between, saves a new file and verifies it; renaming alone does not create a valid file."
+    },
+    "df-carve-10": {
+      "prompt": "Which `xxd` option produces a plain hexdump? ___",
+      "explanation": "`xxd -p` outputs plain hexadecimal text, often combined with `tr -d \"\\n\"` and `grep` to locate headers and footers."
+    },
+    "df-search-01": {
+      "prompt": "What is the main purpose of `grep`?",
+      "choices": [
+        "Searching file contents for a text pattern",
+        "Listing file names in a directory",
+        "Mounting a disk image",
+        "Computing file hashes"
+      ],
+      "explanation": "grep reads file content line by line and matches a pattern; listing directories and searching file names is handled by tools such as ls and find."
+    },
+    "df-search-02": {
+      "prompt": "What does the `grep -i` option do?",
+      "choices": [
+        "Ignore case",
+        "Print only file names",
+        "Invert the match",
+        "Show line numbers"
+      ],
+      "explanation": "`-i` ignores case, so UNIX, Unix and unix can all match."
+    },
+    "df-search-03": {
+      "prompt": "What does the `grep -v` option do?",
+      "choices": [
+        "Show lines that do not match the pattern",
+        "Show only matching lines",
+        "Ignore case",
+        "Count matching lines"
+      ],
+      "explanation": "`-v` inverts the match and prints lines that do not contain the pattern."
+    },
+    "df-search-04": {
+      "prompt": "What does the `grep -l` option do?",
+      "choices": [
+        "List only the names of files that contain a match",
+        "Show line numbers of matches",
+        "Ignore case",
+        "Show lines after a match"
+      ],
+      "explanation": "`-l` prints only file names and is useful for quickly finding which files contain a hit."
+    },
+    "df-search-05": {
+      "prompt": "In a regular expression, what does `^` represent?",
+      "choices": [
+        "The start of a string or line",
+        "The end of a string or line",
+        "Any single character",
+        "A word boundary"
+      ],
+      "explanation": "`^` matches the start of a string/line, so `^pattern` means lines beginning with pattern."
+    },
+    "df-search-06": {
+      "prompt": "In a regular expression, what does `\\b` represent?",
+      "choices": [
+        "A word boundary",
+        "A digit",
+        "A whitespace character",
+        "The end of a line"
+      ],
+      "explanation": "`\\b` matches a boundary between a word character and a non-word character and is useful for whole-word matching."
+    },
+    "df-search-07": {
+      "prompt": "In `find . -type f`, what does `-type f` mean?",
+      "choices": [
+        "Search only regular files",
+        "Search only directories",
+        "Search only symbolic links",
+        "Search only read-only files"
+      ],
+      "explanation": "`-type f` selects regular files; `-type d` selects directories."
+    },
+    "df-search-08": {
+      "prompt": "What is the main difference between `find -iname` and `-name`?",
+      "choices": [
+        "`-iname` ignores case",
+        "`-iname` searches only directories",
+        "`-name` searches file contents",
+        "`-name` computes hashes"
+      ],
+      "explanation": "`-name` matches the file name case-sensitively; `-iname` is the case-insensitive variant."
+    },
+    "df-search-09": {
+      "prompt": "Which descriptions of regular expressions are correct?",
+      "choices": [
+        "`^` matches the start of a line",
+        "`$` matches the end of a line",
+        "`\\d` matches a digit",
+        "`[^abc]` matches a, b or c"
+      ],
+      "explanation": "`[^abc]` is a negated character class matching anything except a, b or c; the other three descriptions are correct."
+    },
+    "df-search-10": {
+      "prompt": "What is the symbolic representation of Linux permission 755? ___",
+      "explanation": "7 = rwx (owner), 5 = r-x (group), 5 = r-x (others), giving rwxr-xr-x."
+    },
+    "df-usb-01": {
+      "prompt": "In a file system, what is a sector?",
+      "choices": [
+        "The smallest addressable storage unit",
+        "A group of sectors",
+        "Linux file metadata",
+        "The NTFS Master File Table"
+      ],
+      "explanation": "A sector is the smallest addressable storage unit, commonly 512 bytes; a cluster is a group of sectors."
+    },
+    "df-usb-02": {
+      "prompt": "What is a cluster (allocation unit)?",
+      "choices": [
+        "A group of sectors used as the file system allocation unit",
+        "The smallest addressable unit",
+        "A Linux inode",
+        "A directory entry"
+      ],
+      "explanation": "A file system allocates space in clusters, each made of one or more sectors."
+    },
+    "df-usb-03": {
+      "prompt": "What is an inode primarily?",
+      "choices": [
+        "A metadata structure for a file in Linux/UNIX file systems",
+        "A Windows user account",
+        "A network packet",
+        "An image compression format"
+      ],
+      "explanation": "An inode stores metadata such as file type, size, timestamps and data-block pointers, rather than the file name itself."
+    },
+    "df-usb-04": {
+      "prompt": "What is the NTFS MFT?",
+      "choices": [
+        "Master File Table, which stores file metadata",
+        "Memory Forensic Tool",
+        "Multi-File Transfer",
+        "Master File Type"
+      ],
+      "explanation": "The NTFS Master File Table stores metadata for files and directories."
+    },
+    "df-usb-05": {
+      "prompt": "What normally happens when a file is deleted?",
+      "choices": [
+        "The directory entry is flagged as deleted, but the data blocks are usually not erased immediately",
+        "The entire disk is immediately overwritten with random data",
+        "The file is automatically uploaded to the cloud",
+        "The file becomes an inode"
+      ],
+      "explanation": "Deletion usually flags the directory entry as deleted; the data blocks may remain until new files overwrite them."
+    },
+    "df-usb-06": {
+      "prompt": "What does `fls -d` in The Sleuth Kit do?",
+      "choices": [
+        "List only deleted file/directory entries",
+        "List only allocated files",
+        "Compute the MD5 of an image",
+        "Mount an image"
+      ],
+      "explanation": "`fls` lists file and directory entries; `-d` shows only deleted entries."
+    },
+    "df-usb-07": {
+      "prompt": "What is TSK's `icat` command used for?",
+      "choices": [
+        "Reading file content from an inode and outputting it",
+        "Listing inode metadata",
+        "Setting a disk read-only",
+        "Computing a file hash"
+      ],
+      "explanation": "`icat image inode` outputs the content of the file referred to by the inode, often redirected to a file."
+    },
+    "df-usb-08": {
+      "prompt": "What is TSK's `istat` command used for?",
+      "choices": [
+        "Displaying statistics and details of a given inode/metadata structure",
+        "Listing only deleted file names",
+        "Booting from the disk",
+        "Converting the image to ZIP"
+      ],
+      "explanation": "`istat image inode` shows metadata such as size, timestamps and data units for that inode."
+    },
+    "df-usb-09": {
+      "prompt": "Which statements about file deletion are correct?",
+      "choices": [
+        "Deleting a file usually does not erase its data immediately",
+        "New files may overwrite the old data blocks",
+        "A deleted directory entry is flagged",
+        "A deleted file can never be recovered"
+      ],
+      "explanation": "Deletion flags the directory entry and may leave data blocks; new files may reuse and overwrite the space, so recovery is not always impossible."
+    },
+    "df-usb-10": {
+      "prompt": "Slack space is the unused space between the end of a file and the end of its cluster.",
+      "explanation": "Slack space may contain remnants of old or deleted files and is an important forensic area."
+    },
+    "df-reg-01": {
+      "prompt": "Which registry hive mainly stores the settings of the currently logged-in user, usually backed by NTUSER.DAT?",
+      "choices": [
+        "HKEY_CURRENT_USER (HKCU)",
+        "HKEY_LOCAL_MACHINE (HKLM)",
+        "HKEY_CLASSES_ROOT (HKCR)",
+        "HKEY_CURRENT_CONFIG (HKCC)"
+      ],
+      "explanation": "HKCU dynamically links to the active user's subkey in HKU and is usually backed by NTUSER.DAT."
+    },
+    "df-reg-02": {
+      "prompt": "What does the Windows SAM hive mainly contain?",
+      "choices": [
+        "Local user and group account information",
+        "File associations",
+        "Network card drivers",
+        "Hardware profiles"
+      ],
+      "explanation": "SAM (Security Accounts Manager) stores local user and group account data."
+    },
+    "df-reg-03": {
+      "prompt": "Which registry path is commonly used to find programs that start automatically at user logon?",
+      "choices": [
+        "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+        "HKLM\\SAM\\Domains\\Accounts",
+        "HKLM\\SYSTEM\\CurrentControlSet\\Control\\TimeZoneInformation",
+        "HKLM\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Windows"
+      ],
+      "explanation": "The Run key can configure system-wide (HKLM) or per-user (HKCU) auto-start programs and is a common persistence location."
+    },
+    "df-reg-04": {
+      "prompt": "What does UserAssist record, and what is its characteristic?",
+      "choices": [
+        "Programs launched through the Windows GUI; names are often obfuscated with ROT13",
+        "USB device serial numbers; stored in Base64",
+        "Local passwords; stored in plain text",
+        "Network packets; stored as pcap"
+      ],
+      "explanation": "UserAssist is in NTUSER.DAT and records GUI-launched programs and timestamps, with program paths often ROT13-encoded."
+    },
+    "df-reg-05": {
+      "prompt": "What are Amcache and Shimcache (AppCompatCache) mainly used for?",
+      "choices": [
+        "Amcache stores hashes and metadata of executed files; Shimcache in the SYSTEM hive records execution/compatibility information",
+        "Amcache stores passwords; Shimcache stores print jobs",
+        "Both store only USB serial numbers",
+        "Amcache is only on Linux; Shimcache is only on Android"
+      ],
+      "explanation": "Amcache.hve can provide hashes and metadata of executed files; Shimcache in the SYSTEM hive helps indicate whether a program existed or ran."
+    },
+    "df-reg-06": {
+      "prompt": "Where in the registry is the RegisteredOwner value found?",
+      "choices": [
+        "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\RegisteredOwner",
+        "HKLM\\SAM\\Domains\\Accounts\\Users",
+        "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer",
+        "HKLM\\SYSTEM\\CurrentControlSet\\Control\\TimeZoneInformation"
+      ],
+      "explanation": "RegisteredOwner is under SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion in the SOFTWARE hive and can help link the system to an owner."
+    },
+    "df-reg-07": {
+      "prompt": "HKEY_CURRENT_CONFIG (HKCC) does not store data itself; it points to the currently active hardware profile.",
+      "explanation": "HKCC is a pointer to the registry key for the currently active hardware profile."
+    },
+    "df-reg-08": {
+      "prompt": "Which registry locations can provide evidence of program execution?",
+      "choices": [
+        "UserAssist",
+        "Shimcache (AppCompatCache)",
+        "Amcache",
+        "RecentDocs"
+      ],
+      "explanation": "UserAssist, Shimcache and Amcache relate to program execution; RecentDocs mainly records recently opened documents."
+    },
+    "df-reg-09": {
+      "prompt": "In which UTC time format is a registry key's LastWriteTime stored? ___",
+      "explanation": "A registry key's LastWriteTime uses FILETIME, a 64-bit Windows time format in UTC."
+    },
+    "df-reg-10": {
+      "prompt": "Which key in the SYSTEM hive links to the currently active ControlSet?",
+      "choices": [
+        "Select",
+        "Run",
+        "ProfileList",
+        "MountedDevices"
+      ],
+      "explanation": "The Select key in the SYSTEM hive points to the currently active ControlSet, so analysts must confirm which ControlSet is active."
+    },
+    "df-mem-01": {
+      "prompt": "What is Volatility's `imageinfo` plugin used for?",
+      "choices": [
+        "Identifying the OS version and suggested profile of a memory image",
+        "Listing all network connections",
+        "Listing all registry keys",
+        "Converting a phone backup to tar"
+      ],
+      "explanation": "`imageinfo` examines kernel structures in the image to determine the OS version and available profiles before other plugins are used."
+    },
+    "df-mem-02": {
+      "prompt": "Why must the correct profile be selected when analysing a memory image?",
+      "choices": [
+        "Kernel structures differ between OS versions, so a wrong profile leads to incomplete or incorrect parsing",
+        "The profile automatically decrypts all files",
+        "The profile only sets the language",
+        "The profile speeds up networking"
+      ],
+      "explanation": "Volatility relies on OS-specific kernel structures; a mismatched profile prevents plugins from locating data correctly."
+    },
+    "df-mem-03": {
+      "prompt": "What does Volatility's `hivelist` plugin show?",
+      "choices": [
+        "Registry hives in memory with their virtual/physical addresses",
+        "All network packets",
+        "All deleted files",
+        "All plaintext passwords"
+      ],
+      "explanation": "`hivelist` lists registry hives in memory with their virtual and physical addresses and can be used with `printkey`."
+    },
+    "df-mem-04": {
+      "prompt": "What is the main difference between Volatility's `hashdump` and `lsadump`?",
+      "choices": [
+        "`hashdump` extracts account password hashes; `lsadump` obtains LSA secrets and may reveal plaintext passwords",
+        "`hashdump` lists processes; `lsadump` lists network connections",
+        "Both only list registry keys",
+        "`lsadump` works only on Linux"
+      ],
+      "explanation": "`hashdump` outputs account password hashes; `lsadump` targets LSA secrets and may reveal plaintext passwords from the image."
+    },
+    "df-mem-05": {
+      "prompt": "What is the main difference between Volatility's `pslist` and `pstree`?",
+      "choices": [
+        "`pslist` lists processes; `pstree` shows the process tree with parent/child relationships",
+        "`pslist` lists network connections; `pstree` lists registry keys",
+        "`pslist` deletes processes; `pstree` encrypts them",
+        "They are exactly the same"
+      ],
+      "explanation": "`pslist` provides a process list; `pstree` shows parent/child relationships, which helps spot suspicious process chains."
+    },
+    "df-mem-06": {
+      "prompt": "What is Volatility's `netscan` plugin used for?",
+      "choices": [
+        "Listing network connections and endpoints of processes in memory",
+        "Listing registry hives",
+        "Listing loaded DLLs",
+        "Listing browser downloads"
+      ],
+      "explanation": "`netscan` shows TCP/UDP connections, processes and remote endpoints, and is useful for finding suspicious C2 connections."
+    },
+    "df-mem-07": {
+      "prompt": "Which plugins are typically used to find and export file objects from a memory image?",
+      "choices": [
+        "`filescan` and `dumpfiles`",
+        "`pslist` and `pstree`",
+        "`hivelist` and `printkey`",
+        "`hashdump` and `lsadump`"
+      ],
+      "explanation": "`filescan` scans memory for FILE_OBJECTs; once an offset is found, `dumpfiles -Q <offset> -D .` exports it."
+    },
+    "df-mem-08": {
+      "prompt": "What is a common way to search a suspicious process's memory for strings such as ransom messages?",
+      "choices": [
+        "Export the process memory with `memdump -p <PID> -D .`, then search with `strings`",
+        "Use `imageinfo` to display strings directly",
+        "Use `fls -d` to search",
+        "Use `mmls` to split the image"
+      ],
+      "explanation": "`memdump` exports the memory of a specified process, and `strings` extracts printable strings, which can then be searched with grep for words such as pay or Bitcoin."
+    },
+    "df-mem-09": {
+      "prompt": "What is Volatility's `iehistory` plugin mainly used for?",
+      "choices": [
+        "Extracting Internet Explorer browsing history",
+        "Extracting Chrome download records",
+        "Listing all USB devices",
+        "Listing all services"
+      ],
+      "explanation": "`iehistory` extracts Internet Explorer history from memory; no results may indicate the browser was not used."
+    },
+    "df-mem-10": {
+      "prompt": "Using the wrong Volatility profile can lead to incomplete or incorrect memory parsing.",
+      "explanation": "A profile describes kernel structures and addresses; a mismatched profile prevents plugins from reading memory correctly, so results may be missing or wrong."
+    },
+    "df-mem-11": {
+      "prompt": "Which Volatility plugin lists the DLLs loaded by a specified process? ___",
+      "explanation": "`dlllist -p <PID>` lists the DLLs loaded by a process; in the Otter case it helped reveal that a process executed download.exe."
+    },
+    "df-mem-12": {
+      "prompt": "Which Volatility plugin can search memory for a specified string or IP? ___",
+      "explanation": "`yarascan -Y \"192.168.56.5\"` searches memory for a specified string or pattern and is useful for tracing a suspicious IP to a process."
+    },
+    "df-iiot-01": {
+      "prompt": "What are the three broad levels of data sources in IoT forensics?",
+      "choices": [
+        "Cloud, network, and local device memory/storage",
+        "RAM, CPU and BIOS",
+        "HTTP, FTP and SMTP",
+        "Email, SMS and CCTV"
+      ],
+      "explanation": "IoT forensics can collect data from the cloud, network logs and local device memory/storage, with different difficulty and data availability at each level."
+    },
+    "df-iiot-02": {
+      "prompt": "The Eufy HomeBase 2 stores recordings locally; what is its built-in storage medium?",
+      "choices": [
+        "16GB encrypted eMMC",
+        "A 2TB HDD",
+        "A CD-ROM",
+        "A 512MB SD card"
+      ],
+      "explanation": "The course materials state that the HomeBase 2 has 16GB of local encrypted eMMC storage."
+    },
+    "df-iiot-03": {
+      "prompt": "What does Eufy's `p2p_cmd.log` mainly record?",
+      "choices": [
+        "P2P commands and events between the HomeBase and connected client devices",
+        "Windows registry changes",
+        "Phone SMS content",
+        "Browser download history"
+      ],
+      "explanation": "`p2p_cmd.log` records P2P commands between the HomeBase and a client such as an iPhone, and can reconstruct account binding, settings and video viewing."
+    },
+    "df-iiot-04": {
+      "prompt": "What is the Eufy `sec.YYYY-MM-DD.log` file?",
+      "choices": [
+        "A daily activity/security log for the HomeBase on that date",
+        "The device Wi-Fi password file",
+        "A phone backup container",
+        "A Windows event log"
+      ],
+      "explanation": "`sec.YYYY-MM-DD.log` records HomeBase activity for a date, such as account binding, device naming and video creation/encryption."
+    },
+    "df-iiot-05": {
+      "prompt": "What is `mmls` used for in IoT image analysis?",
+      "choices": [
+        "Displaying the partition layout of an image",
+        "Mounting a partition",
+        "Computing MD5",
+        "Listing SQLite tables"
+      ],
+      "explanation": "`mmls` displays the partition table and layout; `losetup` and `mount` are used afterwards."
+    },
+    "df-iiot-06": {
+      "prompt": "In `mount -o ro,noload /dev/loop0p1 /mnt/eufy`, what do `ro,noload` mean?",
+      "choices": [
+        "Mount read-only and prevent the file-system journal from being replayed",
+        "Mount read-write",
+        "Automatically encrypt the partition",
+        "Automatically delete the log"
+      ],
+      "explanation": "`ro` mounts read-only; `noload` prevents the file-system journal from being replayed, avoiding changes to the original image."
+    },
+    "df-iiot-07": {
+      "prompt": "What is special about the `.sqlite` directory in the Eufy image?",
+      "choices": [
+        "It is hidden and requires `ls -a` to see",
+        "It stores only the Windows registry",
+        "It stores only the p2p password",
+        "It is a system kernel file"
+      ],
+      "explanation": "The `.sqlite` directory contains event databases; being hidden, it requires `ls -a`."
+    },
+    "df-iiot-08": {
+      "prompt": "In the Eufy `Camera00` directory, what does a `.dat` file usually represent?",
+      "choices": [
+        "An encrypted event recording",
+        "A plain-text log",
+        "A SQLite database",
+        "A Wi-Fi configuration file"
+      ],
+      "explanation": "Each event in Camera00 usually has a text/JSON file and a `.dat` file; the `.dat` is encrypted video and may require decryption to play."
+    },
+    "df-iiot-09": {
+      "prompt": "On an Android-based Echo Show, what does `/system/build.prop` mainly provide?",
+      "choices": [
+        "OS version and system property information",
+        "Wi-Fi passwords",
+        "User chat history",
+        "Video recordings"
+      ],
+      "explanation": "`build.prop` stores OS version and system properties and usually requires root access to read."
+    },
+    "df-iiot-10": {
+      "prompt": "Which are correct forensic practices when analysing the Eufy eMMC image?",
+      "choices": [
+        "Verify the MD5 first",
+        "Mount read-only (ro,noload)",
+        "Use `ls -a` to view the hidden .sqlite directory",
+        "Write changes back to the original image to test"
+      ],
+      "explanation": "Verifying the image hash, mounting read-only and viewing hidden directories are correct; changes should never be written back to the original evidence."
+    },
+    "df-iiot-11": {
+      "prompt": "In the Eufy case, how many events were simulated in total on 30 April 2024? ___",
+      "explanation": "The course materials state that 18 events were generated on 30 April 2024, including ring, human motion and mode changes."
+    },
+    "df-doc-01": {
+      "prompt": "What is an OOXML document (.docx, .xlsx, .pptx) structurally?",
+      "choices": [
+        "A ZIP container holding XML files and other resources",
+        "A plain text file",
+        "A disk image",
+        "A pcap file"
+      ],
+      "explanation": "An OOXML document is a ZIP container; changing the extension to .zip or using unzip reveals its XML files and resources."
+    },
+    "df-doc-02": {
+      "prompt": "In a Word `.docm` file, where are macros usually stored?",
+      "choices": [
+        "word/vbaProject.bin",
+        "word/document.xml",
+        "xl/workbook.xml",
+        "docProps/core.xml"
+      ],
+      "explanation": "A macro-enabled Word file stores its VBA project in `word/vbaProject.bin`; `word/document.xml` mainly contains the document text."
+    },
+    "df-doc-03": {
+      "prompt": "Which toolset can inspect macros in Office documents?",
+      "choices": [
+        "oletools (`oleid`, `olevba`)",
+        "Volatility (`pslist`, `netscan`)",
+        "Wireshark (`tcpdump`)",
+        "The Sleuth Kit (`fls`, `icat`)"
+      ],
+      "explanation": "oletools provides `oleid` and `olevba`, which inspect OLE/OOXML documents for macros and suspicious content."
+    },
+    "df-doc-04": {
+      "prompt": "Which of the following are legacy Microsoft Office OLE formats?",
+      "choices": [
+        ".doc, .xls, .ppt",
+        ".docx, .xlsx, .pptx",
+        ".pdf, .png, .jpg",
+        ".zip, .rar, .7z"
+      ],
+      "explanation": "OLE is the Office 97–2003 compound-file format, commonly .doc, .xls and .ppt; OOXML uses .docx, .xlsx and .pptx."
+    },
+    "df-doc-05": {
+      "prompt": "What is the basic principle of LSB (Least Significant Bit) image steganography?",
+      "choices": [
+        "Modifying the least significant bits of pixels to embed a message",
+        "Converting the whole image into ZIP",
+        "Deleting the image header",
+        "Converting the image into audio"
+      ],
+      "explanation": "LSB steganography alters the least significant bits of pixels, which has minimal visible impact; tools and formats such as PNG/BMP are commonly involved."
+    },
+    "df-doc-06": {
+      "prompt": "What is the `zsteg` tool mainly used for?",
+      "choices": [
+        "Detecting hidden data in PNG/BMP images",
+        "Analysing the Windows registry",
+        "Mounting an Android backup",
+        "Analysing PE sections"
+      ],
+      "explanation": "zsteg detects steganographic data in PNG and BMP images and is commonly used for LSB analysis."
+    },
+    "df-doc-07": {
+      "prompt": "Which header chunk begins the metadata in a PNG file?",
+      "choices": [
+        "IHDR",
+        "IEND",
+        "IDAT",
+        "PLTE"
+      ],
+      "explanation": "The first chunk after the PNG signature is IHDR, which describes width, height, bit depth and colour type; IEND marks the end."
+    },
+    "df-doc-08": {
+      "prompt": "When analysing hidden audio messages, which Audacity view is often used to spot anomalies?",
+      "choices": [
+        "Spectrum view",
+        "Hex dump",
+        "Table view",
+        "SQLite browser"
+      ],
+      "explanation": "Audacity can switch the waveform to a Spectrum view; MP3Stego or hidden signals are often visible as anomalies in the spectrogram."
+    },
+    "df-doc-09": {
+      "prompt": "When analysing an OOXML document, you can normally unzip a copy and inspect the XML without modifying the original file.",
+      "explanation": "You can copy the document, then unzip it or rename it to .zip to inspect XML, macros and embedded files without altering the evidence."
+    },
+    "df-doc-10": {
+      "prompt": "In an OOXML Word file, which path usually contains the main document text? ___",
+      "explanation": "`word/document.xml` stores the main document text; files such as `word/styles.xml` and `docProps/core.xml` store styles or metadata."
+    },
+    "df-mal-01": {
+      "prompt": "What is the main difference between static and dynamic malware analysis?",
+      "choices": [
+        "Static analysis examines the file without running it; dynamic analysis runs it in an isolated environment and observes behaviour",
+        "Static analysis must run the file; dynamic analysis does not",
+        "Both only do antivirus scanning",
+        "Dynamic analysis only examines disk structures"
+      ],
+      "explanation": "Static analysis inspects the file itself (strings, PE structure, imports); dynamic analysis observes process, file, registry and network behaviour during execution."
+    },
+    "df-mal-02": {
+      "prompt": "What is the main purpose of hashing a malware sample with MD5/SHA-1?",
+      "choices": [
+        "Providing a sample fingerprint for comparison, sharing and known-malware lookup",
+        "Decrypting the malware",
+        "Compressing the sample",
+        "Converting the sample to Python"
+      ],
+      "explanation": "A hash is a stable sample fingerprint used for VirusTotal lookups, sharing with IR teams and checking whether two samples are the same."
+    },
+    "df-mal-03": {
+      "prompt": "What is the `strings` command used for?",
+      "choices": [
+        "Extracting sequences of printable characters from a binary file",
+        "Executing the malware",
+        "Unpacking a PE file",
+        "Removing the PE header"
+      ],
+      "explanation": "`strings` can reveal URLs, IPs, registry keys, commands, file paths, C2 domains and other readable strings."
+    },
+    "df-mal-04": {
+      "prompt": "In a Windows PE file, what does the `.text` section mainly contain?",
+      "choices": [
+        "Executable machine instructions",
+        "Import and export information",
+        "Global and static data",
+        "Icons and resources"
+      ],
+      "explanation": "Common PE sections include `.text` (executable instructions), `.rdata` (imports/exports), `.data` (global/static data) and `.rsrc` (resources)."
+    },
+    "df-mal-05": {
+      "prompt": "Why does malware prefer runtime linking (dynamic loading)?",
+      "choices": [
+        "It avoids obvious API entries in the IAT, making static analysis harder",
+        "It automatically shrinks the file",
+        "It guarantees the sample is harmless",
+        "It replaces antivirus software"
+      ],
+      "explanation": "Runtime linking resolves APIs at execution time with `LoadLibrary`/`GetProcAddress`; the IAT may not show them, which helps evade static analysis."
+    },
+    "df-mal-06": {
+      "prompt": "Which two APIs are most commonly used to implement runtime linking?",
+      "choices": [
+        "LoadLibrary and GetProcAddress",
+        "CreateFile and ReadFile",
+        "WinInet and WinHTTP",
+        "RegSetValue and RegQueryValue"
+      ],
+      "explanation": "Malware commonly uses `LoadLibrary` to load a DLL and `GetProcAddress` to resolve function addresses only when needed."
+    },
+    "df-mal-07": {
+      "prompt": "Which combination of APIs is commonly considered suspicious malware imports?",
+      "choices": [
+        "VirtualAlloc, WriteProcessMemory, CreateRemoteThread",
+        "printf, scanf, strlen",
+        "GetVersion, GetTickCount, Sleep",
+        "CreateFile, ReadFile, CloseHandle"
+      ],
+      "explanation": "These APIs relate to allocating executable memory, writing into another process and remote execution, often used for process injection or hollowing."
+    },
+    "df-mal-08": {
+      "prompt": "What are common indicators of packed or obfuscated malware?",
+      "choices": [
+        "Few readable strings, UPX markers and high entropy",
+        "A large amount of meaningful C source code",
+        "Only a JPEG header",
+        "Only PDF comments"
+      ],
+      "explanation": "Packed or encrypted malware often shows few readable strings, UPX markers and high entropy, and may require unpacking."
+    },
+    "df-mal-09": {
+      "prompt": "A virtual machine itself automatically records and analyses malware behaviour, so a sandbox is just an extra isolation tool.",
+      "explanation": "A VM alone provides isolation; a sandbox adds automated logging, monitoring and reporting. With a VM, observation must be done manually."
+    },
+    "df-mal-10": {
+      "prompt": "Which of the following are host-based signatures?",
+      "choices": [
+        "An unknown auto-start entry in a Run key",
+        "A suspicious .exe dropped in a system folder",
+        "A new scheduled task launched at logon",
+        "Regular HTTP beacons to an unknown server"
+      ],
+      "explanation": "Registry Run entries, dropped files and scheduled tasks are host artifacts; periodic HTTP beacons are a network-based signature."
+    },
+    "df-mal-11": {
+      "prompt": "On Linux, which tool is commonly used to monitor the system calls made by a program at runtime? ___",
+      "explanation": "`strace` traces system calls; `ltrace` traces library calls. Both are dynamic analysis tools."
+    },
+    "df-android-01": {
+      "prompt": "What conditions are usually needed before extracting data from an Android device with ADB?",
+      "choices": [
+        "The device is unlocked, USB debugging is enabled, and proper permissions are available",
+        "The device must be powered off and the battery removed",
+        "Windows 95 must be installed",
+        "The device must be connected to a printer"
+      ],
+      "explanation": "Android acquisition typically requires an unlocked device, USB debugging enabled and appropriate permissions; an emulator or test device is preferred."
+    },
+    "df-android-02": {
+      "prompt": "What is the `adb devices` command used for?",
+      "choices": [
+        "Listing connected Android devices/emulators",
+        "Listing files from all apps",
+        "Downloading /data from the device",
+        "Enabling root on the device"
+      ],
+      "explanation": "`adb devices` lists available devices/emulators; after confirming the connection, commands such as `adb shell` and `adb pull` can be used."
+    },
+    "df-android-03": {
+      "prompt": "What does `adb pull -a /data DESTINATION_PATH` do?",
+      "choices": [
+        "Pull the device /data directory (including data and metadata) to a local destination",
+        "Push an APK to the device",
+        "Delete the /data directory",
+        "Reboot the device"
+      ],
+      "explanation": "`adb pull` copies from device to host; `-a` preserves file attributes/metadata. `adb push` works in the opposite direction."
+    },
+    "df-android-04": {
+      "prompt": "How is data in an Android Backup (.ab) file usually compressed?",
+      "choices": [
+        "Java Deflate algorithm",
+        "ZIP with no compression",
+        "RAR with AES",
+        "Uncompressed raw dump"
+      ],
+      "explanation": "The `.ab` container uses Java Deflate compression and needs a tool such as Android Backup Extractor to convert it to `.tar` for analysis."
+    },
+    "df-android-05": {
+      "prompt": "Which tool is commonly used to extract AndroidManifest.xml and other resources from an APK?",
+      "choices": [
+        "`apktool d -f Keybox.apk -o tmp`",
+        "`adb devices`",
+        "`mmls`",
+        "`zsteg`"
+      ],
+      "explanation": "`apktool` decodes APK resources and the manifest; `dex2jar` plus JD-GUI is used for viewing Java bytecode."
+    },
+    "df-android-06": {
+      "prompt": "What is the purpose of `dex2jar` and JD-GUI in Android APK analysis?",
+      "choices": [
+        "Convert dex to jar and use JD-GUI to view Java source/decompiled code",
+        "Encrypt the APK",
+        "Mount an eMMC image",
+        "Extract SMS from a phone"
+      ],
+      "explanation": "`dex2jar` converts a dex file into a jar, and JD-GUI opens the jar to read decompiled Java classes."
+    },
+    "df-android-07": {
+      "prompt": "Where are Android SMS messages usually stored, and what is their content URI?",
+      "choices": [
+        "SQLite database; content://sms",
+        "Excel file; content://contacts",
+        "Windows registry; content://media",
+        "Text log; content://calls"
+      ],
+      "explanation": "Android SMS messages are stored in a SQLite database and accessed through `content://sms`, with columns such as body."
+    },
+    "df-android-08": {
+      "prompt": "When analysing an Android logical extraction in Autopsy, which data source type should be selected?",
+      "choices": [
+        "Logical Files",
+        "Disk Image",
+        "Memory Image",
+        "Network Capture"
+      ],
+      "explanation": "An Android logical extraction should be added as `Logical Files`, not as a raw disk image."
+    },
+    "df-android-09": {
+      "prompt": "`adb push` sends data from the host to the Android device, while `adb pull` extracts data from the device to the host.",
+      "explanation": "`push` goes host → device; `pull` goes device → host."
+    },
+    "df-android-10": {
+      "prompt": "Which tools/commands are commonly used for Android APK reverse engineering?",
+      "choices": [
+        "apktool",
+        "dex2jar",
+        "JD-GUI",
+        "Volatility"
+      ],
+      "explanation": "apktool decodes resources and the manifest; dex2jar and JD-GUI handle dex-to-jar conversion and decompiled code; Volatility is a memory forensics tool."
+    },
+    "df-net-01": {
+      "prompt": "In Wireshark, which feature quickly shows the protocol types and proportions in a capture?",
+      "choices": [
+        "Statistics → Protocol Hierarchy",
+        "File → Save As",
+        "Edit → Preferences",
+        "Capture → Start"
+      ],
+      "explanation": "Protocol Hierarchy shows layered statistics of protocols in the trace and helps identify the main communication protocols."
+    },
+    "df-net-02": {
+      "prompt": "What is the main characteristic of an SSH brute-force attack?",
+      "choices": [
+        "Many repeated login attempts using different username/password combinations",
+        "A single successful HTTPS download",
+        "Only one DNS query",
+        "Normal SMB file sharing"
+      ],
+      "explanation": "SSH brute force repeatedly tries different credentials; the pcap shows many connection negotiations and authentication failures."
+    },
+    "df-net-03": {
+      "prompt": "Which Wireshark feature can count SSH connection attempts in a pcap?",
+      "choices": [
+        "Statistics → Conversations → TCP",
+        "Statistics → Protocol Hierarchy",
+        "File → Export Objects → HTTP",
+        "Edit → Find Packet"
+      ],
+      "explanation": "TCP conversations list packet and byte counts per TCP connection; with an `ssh` filter, successful connections can be identified and failures counted."
+    },
+    "df-net-04": {
+      "prompt": "Which Wireshark feature extracts files downloaded over HTTP from a pcap?",
+      "choices": [
+        "File → Export Objects → HTTP",
+        "Statistics → Conversations → TCP",
+        "Edit → Preferences",
+        "Analyze → Enabled Protocols"
+      ],
+      "explanation": "Export Objects → HTTP lists objects in HTTP responses and allows them to be exported, such as files downloaded by the attacker."
+    },
+    "df-net-05": {
+      "prompt": "Which evidence in the HTTP stream can show that the attacker used wget to download files?",
+      "choices": [
+        "The HTTP request User-Agent or command traces indicate wget",
+        "The MX record in a DNS query",
+        "The SSH public key",
+        "The TCP three-way handshake"
+      ],
+      "explanation": "Following the HTTP stream reveals HTTP request headers and content; the User-Agent and other fields can indicate wget or another download tool."
+    },
+    "df-net-06": {
+      "prompt": "Which Linux command computes the MD5 hash of a downloaded file?",
+      "choices": [
+        "md5sum <file>",
+        "sha1sum --decode <file>",
+        "md5 --decrypt <file>",
+        "openssl rsa <file>"
+      ],
+      "explanation": "`md5sum` prints the MD5 hash of a file, commonly used to verify a downloaded malware sample."
+    },
+    "df-net-07": {
+      "prompt": "Network forensics can reconstruct part of an attack from the packets captured in a pcap.",
+      "explanation": "A pcap records packet content; Wireshark filters, streams and export features can reveal services, attack types, downloaded files and C2 traffic."
+    },
+    "df-net-08": {
+      "prompt": "In Wireshark's display filter, what can be entered to show only SSH traffic? ___",
+      "explanation": "The `ssh` display filter shows SSH protocol traffic; individual direction packets remain visible and can be analysed with TCP conversations."
+    }
+  }
+}

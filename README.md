@@ -2,10 +2,11 @@
 
 > 一個以題庫為本的多學科練習平台。先刷題，再靠錯題本集中補洞；加入新學科時，只需新增一個 JSON pack，不用重做這個平台。
 
-目前收錄兩個學科：
+目前收錄三個學科：
 
 - **03CIT4062 滲透測試筆試題庫**：823 題，提供端口、CVSS v3.1 與 CWE 弱點專項訓練。
 - **03MSA4002 Engineering Math I**：105 題，涵蓋邏輯、集合、計數、圖論、機率與統計。
+- **Digital Forensics**：112 題，涵蓋證據處理、檔案系統、記憶體、物聯網、文件、惡意程式、Android 與網絡鑑證。
 
 介面支援 **繁體中文／English**，右上角可切換；英文版包含 UI、題目、選項、解析、專練名稱與速查表。切換語言不會中斷進行中的測驗。
 
@@ -13,12 +14,12 @@
 
 ## 功能
 
-- **中英雙語**：繁體中文與 English 即時切換；兩個學科合共 928 題均有英文題幹、選項與解析。
-- **三個難度 + 混合模式**：各學科獨立設定難度（滲透測試 312／299／212 題；工程數學 51／40／14 題）；可選題型、題數與是否洗牌。
+- **中英雙語**：繁體中文與 English 即時切換；三個學科合共 1040 題均有英文題幹、選項與解析。
+- **三個難度 + 混合模式**：各學科獨立設定難度（滲透測試 312／299／212 題；工程數學 51／40／14 題；Digital Forensics 45／50／17 題）；可選題型、題數與是否洗牌。
 - **練習模式 / 考試模式**：練習即時顯示答案與解析；考試模式下，單選可先改答案，按「下一題」後前進，交卷後才看解析。
 - **四種題型**：單選、判斷（T/F）、多選（全對才給分）、填空（大小寫、引號與參數順序可忽略，個別題目可設為順序敏感）。
 - **錯題本**：答錯自動收集，答對自動移出；可複習整本錯題，或只練剛結束那次的錯題。
-- **專項訓練**：由題庫 pack 定義分類與速查表。滲透測試有端口雙向專練、CVSS v3.1 專練與 CWE 弱點專練；工程數學目前直接由首頁進入混合練習，不設子分類。
+- **專項訓練**：由題庫 pack 定義分類與速查表。滲透測試有端口雙向專練、CVSS v3.1 專練與 CWE 弱點專練；工程數學與 Digital Forensics 目前直接由首頁進入混合練習，不設子分類。
 - **鍵盤操作**：`1–9` / `A–I` 選答，`Enter` 下一題或確認填空。
 - **本地保存**：錯題本與最佳分數存在 `localStorage`，依學科分開，不需要帳號。
 - **多學科入口**：首頁自動列出 `src/content/packs/` 內所有學科 pack。
@@ -86,7 +87,8 @@ python -m http.server 8003 --directory dist
 ```
 src/content/packs/
 ├── penetration-testing.json   # 滲透測試題庫
-└── engineering-math.json      # 工程數學 I 題庫
+├── engineering-math.json      # 工程數學 I 題庫
+└── digital-forensics.json     # Digital Forensics 題庫
 ```
 
 每個 JSON 檔代表一個學科，內含：
@@ -97,7 +99,7 @@ src/content/packs/
 - `focusGroups`：專項訓練分類，透過 `skill` / `tags` 篩選題目
 - `references`：專項速查表
 
-介面文字在 `src/i18n/strings.ts`，題庫的英文版本則放在 `src/content/translations/`。目前 `penetration-testing.en.json` 與 `engineering-math.en.json` 分別覆蓋 823 題與 105 題的題幹、選項、解析與所有顯示文字；英文 pack 以 overlay 方式疊在中文原題上，不重複維護題目結構。
+介面文字在 `src/i18n/strings.ts`，題庫的英文版本則放在 `src/content/translations/`。目前 `penetration-testing.en.json`、`engineering-math.en.json` 與 `digital-forensics.en.json` 分別覆蓋 823、105 與 112 題的題幹、選項、解析與所有顯示文字；英文 pack 以 overlay 方式疊在中文原題上，不重複維護題目結構。
 
 Vite 以 `import.meta.glob` 自動發現所有 pack 與翻譯檔；新增檔案就會出現在首頁。詳細欄位見 [docs/CONTENT_SCHEMA.md](docs/CONTENT_SCHEMA.md)，加入流程見 [docs/ADDING_A_SUBJECT.md](docs/ADDING_A_SUBJECT.md)。
 
@@ -153,6 +155,27 @@ Vite 以 `import.meta.glob` 自動發現所有 pack 與翻譯檔；新增檔案�
 - 題目依附件課件、練習題與測驗解答整理；僅供個人學科練習。
 
 ![Engineering Math I](docs/screenshots/engineering-math.png)
+
+## Digital Forensics 題庫
+
+新增 **Digital Forensics** 學科，共 112 題，依 13 份課程 PDF 整理：
+
+- 鑑證基礎與證據取得 10、資料 carving 10、證據搜尋 10
+- 檔案系統與 USB 10、Windows Registry 10
+- 記憶體分析 12（Volatility、memdumpWin7、Otter、MemLabs）
+- 物聯網鑑證（Eufy HomeBase／Doorbell）11
+- 文件分析與隱寫術 10、惡意程式分析 11
+- Android 鑑證 10、網絡鑑證 8
+
+其他資訊：
+
+- 題型：單選 85、判斷 9、多選 8、填空 10。
+- 難度：基礎 45、中等 50、困難 17。
+- 全部題目均有英文翻譯（[digital-forensics.en.json](src/content/translations/digital-forensics.en.json)）。
+- 目前不設專項訓練分類與速查表，直接使用標準練習／考試模式。
+- 內容整理自課程講義與實驗教材；僅供個人學習。
+
+![Digital Forensics](docs/screenshots/digital-forensics.png)
 
 ## 專案結構
 

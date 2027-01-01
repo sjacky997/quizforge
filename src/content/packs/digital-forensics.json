@@ -1,0 +1,2003 @@
+{
+  "schemaVersion": 1,
+  "id": "digital-forensics",
+  "order": 3,
+  "code": "DF",
+  "icon": "DF",
+  "title": "Digital Forensics 題庫",
+  "shortTitle": "Digital Forensics",
+  "tagline": "證據處理 · 檔案系統 · 記憶體 · 物聯網 · 惡意程式 · 流動裝置 · 網絡鑑證",
+  "description": "Digital Forensics 的選擇、判斷、多選與填空練習，涵蓋證據取得與保管鏈、資料 carving、證據搜尋、檔案系統、Windows Registry、記憶體分析、物聯網裝置、文件與隱寫術、惡意程式分析、Android 與網絡鑑證。",
+  "sourceNote": "內容整理自 Digital Forensics 課程講義與實驗教材",
+  "updatedAt": "2027-01-01",
+  "theme": {
+    "from": "#f59e0b",
+    "to": "#dc2626"
+  },
+  "difficulties": {
+    "easy": {
+      "label": "基礎",
+      "tag": "EASY",
+      "description": "定義、工具用途、證據類型與單步判斷"
+    },
+    "medium": {
+      "label": "中等",
+      "tag": "MEDIUM",
+      "description": "工具指令、流程判斷、證據解讀與綜合應用"
+    },
+    "hard": {
+      "label": "困難",
+      "tag": "HARD",
+      "description": "跨工具推理、細節陷阱與綜合鑑證分析"
+    },
+    "mixed": {
+      "label": "混合",
+      "tag": "MIXED",
+      "description": "隨機混合三個難度"
+    }
+  },
+  "questions": [
+    {
+      "id": "df-fund-01",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "依 NIST 的定義，數碼鑑證（digital forensics）的核心流程是？",
+      "choices": [
+        "識別、收集、檢驗與分析，同時保持資料完整性與嚴格保管鏈",
+        "只恢復被刪除的檔案",
+        "安裝防毒軟件並掃描",
+        "只分析惡意程式"
+      ],
+      "answer": 0,
+      "explanation": "NIST 將數碼鑑證描述為科學化地識別、收集、檢驗與分析資料，並保持完整性與 chain of custody。",
+      "tags": [
+        "forensics-fundamentals"
+      ],
+      "skill": "forensics-fundamentals"
+    },
+    {
+      "id": "df-fund-02",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "NIST 數碼鑑證框架的四個階段，正確順序是？",
+      "choices": [
+        "Acquisition → Examination → Analysis → Presentation",
+        "Analysis → Acquisition → Presentation → Examination",
+        "Examination → Acquisition → Analysis → Presentation",
+        "Acquisition → Analysis → Examination → Presentation"
+      ],
+      "answer": 0,
+      "explanation": "NIST 的四個階段是 Acquisition、Examination、Analysis、Presentation。",
+      "tags": [
+        "forensics-fundamentals"
+      ],
+      "skill": "forensics-fundamentals"
+    },
+    {
+      "id": "df-fund-03",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "下列哪一項屬於揮發性（volatile）資料？",
+      "choices": [
+        "RAM 中的執行中程序與網絡連線",
+        "硬碟上的檔案",
+        "USB 快閃磁碟",
+        "封存的備份磁帶"
+      ],
+      "answer": 0,
+      "explanation": "RAM、快取與執行中程序等會隨關機或用戶登出而消失，屬於揮發性資料；硬碟與 USB 屬非揮發性。",
+      "tags": [
+        "forensics-fundamentals"
+      ],
+      "skill": "forensics-fundamentals"
+    },
+    {
+      "id": "df-fund-04",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "依 RFC 3227 的 order of volatility，下列哪一項應最先收集？",
+      "choices": [
+        "CPU registers 和 cache",
+        "硬碟",
+        "備份磁帶",
+        "網絡拓撲文件"
+      ],
+      "answer": 0,
+      "explanation": "order of volatility 由最揮發到最不揮發：registers/cache → routing table/ARP cache/程序/RAM → 暫存檔系統 → swap → disk → 網絡拓撲與封存媒體。",
+      "tags": [
+        "forensics-fundamentals"
+      ],
+      "skill": "forensics-fundamentals"
+    },
+    {
+      "id": "df-fund-05",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "Chain of custody（保管鏈）的主要作用是？",
+      "choices": [
+        "記錄證據由誰、何時、如何處理，並證明其完整性",
+        "加速鑑證工具安裝",
+        "自動破解密碼",
+        "刪除證據中的個人資料"
+      ],
+      "answer": 0,
+      "explanation": "chain of custody 是證據的「logbook」，記錄每次處理、移交與雜湊值，確保法庭上可證明未被篡改。",
+      "tags": [
+        "forensics-fundamentals"
+      ],
+      "skill": "forensics-fundamentals"
+    },
+    {
+      "id": "df-fund-06",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "對磁碟映像計算 MD5 或 SHA-256 的主要用途是？",
+      "choices": [
+        "驗證證據的完整性",
+        "加密映像檔",
+        "壓縮映像檔",
+        "提高讀取速度"
+      ],
+      "answer": 0,
+      "explanation": "雜湊值是證據的數位指紋；比對擷取、傳輸與分析前後的雜湊值，可驗證證據未被改動。",
+      "tags": [
+        "forensics-fundamentals"
+      ],
+      "skill": "forensics-fundamentals"
+    },
+    {
+      "id": "df-fund-07",
+      "type": "single",
+      "difficulty": "hard",
+      "prompt": "關於 EnCase Evidence File（E01）格式，下列哪一項正確？",
+      "choices": [
+        "它在映像中加入調查員、時間等 metadata，並包含每 32 KB 的 checksum 與整張映像的 MD5",
+        "它是未含任何 metadata 的原始 dd 映像",
+        "它只能用於 Linux",
+        "它會自動解密證據"
+      ],
+      "answer": 0,
+      "explanation": "E01 除映像資料外，還會保存 metadata、每 32 KB 的 checksum，以及整張映像的 MD5。",
+      "tags": [
+        "forensics-fundamentals"
+      ],
+      "skill": "forensics-fundamentals"
+    },
+    {
+      "id": "df-fund-08",
+      "type": "tf",
+      "difficulty": "easy",
+      "prompt": "Write blocker 的用途是防止對原始證據作出任何修改。",
+      "answer": true,
+      "explanation": "Write blocker 以攔截寫入指令的方式保護原始儲存媒體，確保擷取時不會改動證據。",
+      "tags": [
+        "forensics-fundamentals"
+      ],
+      "skill": "forensics-fundamentals"
+    },
+    {
+      "id": "df-fund-09",
+      "type": "multi",
+      "difficulty": "medium",
+      "prompt": "下列哪些屬於揮發性資料？",
+      "choices": [
+        "RAM 中的執行中程序",
+        "CPU registers 與 cache",
+        "ARP cache",
+        "硬碟上的檔案系統"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "RAM 內容、CPU registers/cache 與 ARP cache 都會隨系統狀態改變或消失；硬碟檔案系統屬非揮發性。",
+      "tags": [
+        "forensics-fundamentals"
+      ],
+      "skill": "forensics-fundamentals"
+    },
+    {
+      "id": "df-fund-10",
+      "type": "fill",
+      "difficulty": "easy",
+      "prompt": "哪個開源鑑證平台是建立在 The Sleuth Kit（TSK）之上，並提供圖形介面？___",
+      "acceptedAnswers": [
+        "Autopsy",
+        "autopsy"
+      ],
+      "explanation": "Autopsy 建基於 The Sleuth Kit，提供圖形介面與額外分析功能。",
+      "tags": [
+        "forensics-fundamentals"
+      ],
+      "skill": "forensics-fundamentals"
+    },
+    {
+      "id": "df-carve-01",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "Data carving（資料雕刻）的定義是？",
+      "choices": [
+        "在檔案系統損毀、缺失或損壞時，從原始資料中依檔案 signature 抽取檔案",
+        "從檔案系統 metadata 直接讀取檔名",
+        "只恢復最近刪除的檔案",
+        "加密整張磁碟"
+      ],
+      "answer": 0,
+      "explanation": "Data carving 依賴檔案的 header/footer 等 signature，而不是檔案系統 metadata，因此可在檔案系統不完整時恢復內容。",
+      "tags": [
+        "data-carving"
+      ],
+      "skill": "data-carving"
+    },
+    {
+      "id": "df-carve-02",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "JPEG 檔案常見的 header signature 是？",
+      "choices": [
+        "FF D8 FF E0 或 FF D8 FF E1",
+        "89 50 4E 47",
+        "50 4B 03 04",
+        "25 50 44 46"
+      ],
+      "answer": 0,
+      "explanation": "JPEG 的開始標記為 FF D8 FF E0 或 FF D8 FF E1，結束標記為 FF D9。",
+      "tags": [
+        "data-carving"
+      ],
+      "skill": "data-carving"
+    },
+    {
+      "id": "df-carve-03",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "JPEG 檔案的 footer（結尾）signature 是？",
+      "choices": [
+        "FF D9",
+        "FF D8",
+        "49 45 4E 44",
+        "00 3B"
+      ],
+      "answer": 0,
+      "explanation": "JPEG 檔案以 FF D9 結束；carving 時以 header 與 footer 界定檔案內容。",
+      "tags": [
+        "data-carving"
+      ],
+      "skill": "data-carving"
+    },
+    {
+      "id": "df-carve-04",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "PNG 檔案的檔案簽名（magic signature）是？",
+      "choices": [
+        "89 50 4E 47 0D 0A 1A 0A",
+        "FF D8 FF",
+        "47 49 46 38",
+        "25 50 44 46"
+      ],
+      "answer": 0,
+      "explanation": "PNG 的簽名為 89 50 4E 47 0D 0A 1A 0A，接續的 IHDR chunk 描述影像 metadata。",
+      "tags": [
+        "data-carving"
+      ],
+      "skill": "data-carving"
+    },
+    {
+      "id": "df-carve-05",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "命令 `xxd -r -p J_ub_law_hexdump.txt out.jpg` 的作用是？",
+      "choices": [
+        "把純十六進位文字轉回二進位檔案",
+        "把 JPEG 壓縮成 ZIP",
+        "計算 MD5 雜湊",
+        "刪除 JPEG 的 metadata"
+      ],
+      "answer": 0,
+      "explanation": "`xxd -p` 產生純十六進位輸出；`xxd -r -p` 則把這些 hex 文字還原成二進位檔案。",
+      "tags": [
+        "data-carving"
+      ],
+      "skill": "data-carving"
+    },
+    {
+      "id": "df-carve-06",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "Scalpel 的預設設定檔通常位於？",
+      "choices": [
+        "/etc/scalpel/scalpel.conf",
+        "/etc/hosts",
+        "/var/log/scalpel.log",
+        "~/.scalpelrc"
+      ],
+      "answer": 0,
+      "explanation": "Scalpel 的設定檔通常在 `/etc/scalpel/scalpel.conf`（亦可能是 `/etc/scalpel.conf`），用來啟用要 carving 的檔案類型。",
+      "tags": [
+        "data-carving"
+      ],
+      "skill": "data-carving"
+    },
+    {
+      "id": "df-carve-07",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "Scalpel 的哪個參數指定 carved 檔案的輸出目錄？",
+      "choices": [
+        "-o",
+        "-i",
+        "-r",
+        "-p"
+      ],
+      "answer": 0,
+      "explanation": "典型用法是 `sudo scalpel imagefile.img -o outputdir`，`-o` 指定輸出目錄。",
+      "tags": [
+        "data-carving"
+      ],
+      "skill": "data-carving"
+    },
+    {
+      "id": "df-carve-08",
+      "type": "tf",
+      "difficulty": "medium",
+      "prompt": "File carving 通常可以直接恢復原始檔名與完整檔案系統 metadata。",
+      "answer": false,
+      "explanation": "Carving 依賴 header/footer，通常不能恢復原始檔名、時間等檔案系統 metadata。",
+      "tags": [
+        "data-carving"
+      ],
+      "skill": "data-carving"
+    },
+    {
+      "id": "df-carve-09",
+      "type": "multi",
+      "difficulty": "medium",
+      "prompt": "手動 carving 一個 JPEG 的步驟包括哪些？",
+      "choices": [
+        "尋找 header signature",
+        "尋找 footer signature",
+        "選取 header 與 footer 之間的位元組",
+        "只改副檔名為 .jpg"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "手動 carving 的骨架是：找 header、找 footer、選取中間資料、另存為新檔並驗證；只改副檔名不會產生有效檔案。",
+      "tags": [
+        "data-carving"
+      ],
+      "skill": "data-carving"
+    },
+    {
+      "id": "df-carve-10",
+      "type": "fill",
+      "difficulty": "easy",
+      "prompt": "`xxd` 哪個選項可輸出純十六進位（plain hexdump）？___",
+      "acceptedAnswers": [
+        "-p",
+        "p"
+      ],
+      "explanation": "`xxd -p` 輸出純十六進位文字，通常再配合 `tr -d \"\\n\"` 與 `grep` 找 header/footer。",
+      "tags": [
+        "data-carving"
+      ],
+      "skill": "data-carving"
+    },
+    {
+      "id": "df-search-01",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "`grep` 的主要用途是？",
+      "choices": [
+        "在檔案內容中搜尋符合文字模式的資料",
+        "列出目錄中的檔名",
+        "掛載磁碟映像",
+        "計算檔案雜湊"
+      ],
+      "answer": 0,
+      "explanation": "grep 逐行讀取檔案內容並比對 pattern；列出目錄與搜尋檔名主要由 ls、find 等工具負責。",
+      "tags": [
+        "evidence-search"
+      ],
+      "skill": "evidence-search"
+    },
+    {
+      "id": "df-search-02",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "`grep -i` 選項的作用是？",
+      "choices": [
+        "忽略大小寫",
+        "只列出檔名",
+        "反向選取不符合的行",
+        "顯示行號"
+      ],
+      "answer": 0,
+      "explanation": "`-i` 忽略大小寫，例如可同時匹配 UNIX、Unix 與 unix。",
+      "tags": [
+        "evidence-search"
+      ],
+      "skill": "evidence-search"
+    },
+    {
+      "id": "df-search-03",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "`grep -v` 選項的作用是？",
+      "choices": [
+        "顯示不符合 pattern 的行",
+        "只顯示符合的行",
+        "忽略大小寫",
+        "計算符合行數"
+      ],
+      "answer": 0,
+      "explanation": "`-v` 反向選取，輸出不含 pattern 的行。",
+      "tags": [
+        "evidence-search"
+      ],
+      "skill": "evidence-search"
+    },
+    {
+      "id": "df-search-04",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "`grep -l` 選項的作用是？",
+      "choices": [
+        "只列出含有符合內容的檔案名稱",
+        "顯示匹配行的行號",
+        "忽略大小寫",
+        "顯示匹配行後的行"
+      ],
+      "answer": 0,
+      "explanation": "`-l` 只輸出檔名，常用於在大量檔案中快速找出有命中的檔案。",
+      "tags": [
+        "evidence-search"
+      ],
+      "skill": "evidence-search"
+    },
+    {
+      "id": "df-search-05",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "正規表達式中的 `^` 符號代表？",
+      "choices": [
+        "字串或行的開始",
+        "字串或行的結尾",
+        "任何單一字元",
+        "字詞邊界"
+      ],
+      "answer": 0,
+      "explanation": "`^` 匹配字串/行的開頭，例如 `^pattern` 表示以 pattern 開頭的行。",
+      "tags": [
+        "evidence-search"
+      ],
+      "skill": "evidence-search"
+    },
+    {
+      "id": "df-search-06",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "正規表達式中的 `\\b` 代表？",
+      "choices": [
+        "字詞邊界（word boundary）",
+        "數字",
+        "空白字元",
+        "行尾"
+      ],
+      "answer": 0,
+      "explanation": "`\\b` 匹配字詞與非字詞字元之間的邊界，常用於只匹配完整字詞。",
+      "tags": [
+        "evidence-search"
+      ],
+      "skill": "evidence-search"
+    },
+    {
+      "id": "df-search-07",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "`find . -type f` 的 `-type f` 代表？",
+      "choices": [
+        "只搜尋一般檔案",
+        "只搜尋目錄",
+        "只搜尋符號連結",
+        "只搜尋唯讀檔案"
+      ],
+      "answer": 0,
+      "explanation": "`find` 的 `-type f` 表示一般檔案（regular file）；`-type d` 才表示目錄。",
+      "tags": [
+        "evidence-search"
+      ],
+      "skill": "evidence-search"
+    },
+    {
+      "id": "df-search-08",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "`find` 的 `-iname` 與 `-name` 的主要差別是？",
+      "choices": [
+        "`-iname` 忽略大小寫",
+        "`-iname` 只搜尋目錄",
+        "`-name` 只搜尋檔案內容",
+        "`-name` 會計算雜湊"
+      ],
+      "answer": 0,
+      "explanation": "`-name` 以大小寫敏感方式比對檔名；`-iname` 是忽略大小寫的版本。",
+      "tags": [
+        "evidence-search"
+      ],
+      "skill": "evidence-search"
+    },
+    {
+      "id": "df-search-09",
+      "type": "multi",
+      "difficulty": "medium",
+      "prompt": "下列哪些正規表達式描述正確？",
+      "choices": [
+        "`^` 匹配行的開始",
+        "`$` 匹配行的結束",
+        "`\\d` 匹配數字",
+        "`[^abc]` 匹配 a、b 或 c"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "`[^abc]` 是否定字元集，匹配任何不是 a、b、c 的字元；其餘三項描述正確。",
+      "tags": [
+        "evidence-search"
+      ],
+      "skill": "evidence-search"
+    },
+    {
+      "id": "df-search-10",
+      "type": "fill",
+      "difficulty": "easy",
+      "prompt": "Linux 權限數字 755 的符號表示是？___",
+      "acceptedAnswers": [
+        "rwxr-xr-x",
+        "-rwxr-xr-x"
+      ],
+      "explanation": "7 = rwx（owner）、5 = r-x（group）、5 = r-x（others），合起來是 rwxr-xr-x。",
+      "tags": [
+        "evidence-search"
+      ],
+      "skill": "evidence-search"
+    },
+    {
+      "id": "df-usb-01",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "File system 中的 sector 是？",
+      "choices": [
+        "儲存裝置上最基本的可定址單位",
+        "一組 sector 的集合",
+        "Linux 的檔案 metadata",
+        "NTFS 的主檔案表"
+      ],
+      "answer": 0,
+      "explanation": "Sector 是最小的可定址儲存單位，常見大小為 512 bytes；cluster 才是一組 sector。",
+      "tags": [
+        "file-system-usb"
+      ],
+      "skill": "file-system-usb"
+    },
+    {
+      "id": "df-usb-02",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "Cluster（allocation unit）是？",
+      "choices": [
+        "一組 sector 的集合，是檔案系統的配置單位",
+        "最小的可定址單位",
+        "Linux 的 inode",
+        "一個目錄項目"
+      ],
+      "answer": 0,
+      "explanation": "檔案系統以 cluster 為配置單位，一個 cluster 包含一個或多個 sector。",
+      "tags": [
+        "file-system-usb"
+      ],
+      "skill": "file-system-usb"
+    },
+    {
+      "id": "df-usb-03",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "Inode 主要是？",
+      "choices": [
+        "Linux/UNIX 檔案系統中描述檔案 metadata 的結構",
+        "Windows 的使用者帳戶",
+        "網路封包",
+        "影像壓縮格式"
+      ],
+      "answer": 0,
+      "explanation": "Inode 儲存檔案類型、大小、時間戳與資料區塊指標等 metadata，而不是檔名本身。",
+      "tags": [
+        "file-system-usb"
+      ],
+      "skill": "file-system-usb"
+    },
+    {
+      "id": "df-usb-04",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "NTFS 的 MFT 是指？",
+      "choices": [
+        "Master File Table，儲存檔案 metadata",
+        "Memory Forensic Tool",
+        "Multi-File Transfer",
+        "Master File Type"
+      ],
+      "answer": 0,
+      "explanation": "NTFS 的 MFT（Master File Table）保存檔案與目錄的 metadata。",
+      "tags": [
+        "file-system-usb"
+      ],
+      "skill": "file-system-usb"
+    },
+    {
+      "id": "df-usb-05",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "一般情況下，刪除檔案時系統會做什麼？",
+      "choices": [
+        "把目錄項目標記為 deleted，但通常不會即時清除資料區塊內容",
+        "立即以隨機資料覆寫整個磁碟",
+        "自動把檔案上傳到雲端",
+        "把檔案轉換成 inode"
+      ],
+      "answer": 0,
+      "explanation": "刪除通常只把目錄項目標記為已刪除，資料區塊可能仍在；之後的新檔案才可能覆寫。",
+      "tags": [
+        "file-system-usb"
+      ],
+      "skill": "file-system-usb"
+    },
+    {
+      "id": "df-usb-06",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "The Sleuth Kit 的 `fls -d` 指令用來？",
+      "choices": [
+        "只列出已刪除的檔案/目錄項目",
+        "只列出已配置的檔案",
+        "計算磁碟映像的 MD5",
+        "掛載映像"
+      ],
+      "answer": 0,
+      "explanation": "`fls` 列出檔案與目錄；加上 `-d` 只顯示 deleted entries。",
+      "tags": [
+        "file-system-usb"
+      ],
+      "skill": "file-system-usb"
+    },
+    {
+      "id": "df-usb-07",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "TSK 的 `icat` 指令用途是？",
+      "choices": [
+        "依 inode 讀取檔案內容並輸出",
+        "列出 inode 的 metadata",
+        "設定磁碟唯讀",
+        "計算檔案雜湊"
+      ],
+      "answer": 0,
+      "explanation": "`icat image inode` 依 inode 取出檔案內容，常配合 `>` 保存為檔案。",
+      "tags": [
+        "file-system-usb"
+      ],
+      "skill": "file-system-usb"
+    },
+    {
+      "id": "df-usb-08",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "TSK 的 `istat` 指令用途是？",
+      "choices": [
+        "顯示指定 inode／metadata 結構的統計與細節",
+        "只列出已刪除檔名",
+        "從磁碟開機",
+        "把映像轉成 ZIP"
+      ],
+      "answer": 0,
+      "explanation": "`istat image inode` 顯示該 inode 的大小、時間、區塊等 metadata。",
+      "tags": [
+        "file-system-usb"
+      ],
+      "skill": "file-system-usb"
+    },
+    {
+      "id": "df-usb-09",
+      "type": "multi",
+      "difficulty": "medium",
+      "prompt": "下列哪些關於檔案刪除的敘述正確？",
+      "choices": [
+        "刪除後資料通常不會立即被清除",
+        "新檔案可能覆寫舊檔案空間",
+        "被刪除的目錄項目會被標記",
+        "刪除後檔案永遠無法恢復"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "刪除只標記目錄項目，資料可能保留；新檔案可能重用並覆寫空間，故並非永遠不可恢復。",
+      "tags": [
+        "file-system-usb"
+      ],
+      "skill": "file-system-usb"
+    },
+    {
+      "id": "df-usb-10",
+      "type": "tf",
+      "difficulty": "medium",
+      "prompt": "Slack space 是指檔案結束位置與其所在 cluster 邊界之間未使用的空間。",
+      "answer": true,
+      "explanation": "Slack space 可能保留舊檔案或已刪檔案的部分資料，是鑑證分析的重要區域。",
+      "tags": [
+        "file-system-usb"
+      ],
+      "skill": "file-system-usb"
+    },
+    {
+      "id": "df-reg-01",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "哪個 registry hive 主要儲存目前登入使用者的設定，實體檔案通常是 NTUSER.DAT？",
+      "choices": [
+        "HKEY_CURRENT_USER（HKCU）",
+        "HKEY_LOCAL_MACHINE（HKLM）",
+        "HKEY_CLASSES_ROOT（HKCR）",
+        "HKEY_CURRENT_CONFIG（HKCC）"
+      ],
+      "answer": 0,
+      "explanation": "HKCU 動態連結到目前使用者的 HKU 子鍵，對應的實體檔案通常是 NTUSER.DAT。",
+      "tags": [
+        "windows-registry"
+      ],
+      "skill": "windows-registry"
+    },
+    {
+      "id": "df-reg-02",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "Windows 的 SAM hive 主要包含？",
+      "choices": [
+        "本機使用者帳戶與群組資訊",
+        "檔案關聯",
+        "網路卡驅動程式",
+        "硬體設定檔"
+      ],
+      "answer": 0,
+      "explanation": "SAM（Security Accounts Manager）儲存本機使用者與群組帳戶資料。",
+      "tags": [
+        "windows-registry"
+      ],
+      "skill": "windows-registry"
+    },
+    {
+      "id": "df-reg-03",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "下列哪個 registry 路徑常用來找出使用者登入時自動啟動的程式？",
+      "choices": [
+        "HKLM\\Software\\Microsoft\\Windows\\CurrentVersion\\Run",
+        "HKLM\\SAM\\Domains\\Accounts",
+        "HKLM\\SYSTEM\\CurrentControlSet\\Control\\TimeZoneInformation",
+        "HKLM\\Software\\Microsoft\\Windows NT\\CurrentVersion\\Windows"
+      ],
+      "answer": 0,
+      "explanation": "Run key 可設定系統範圍（HKLM）或每使用者（HKCU）的登入自動啟動程式，是常見的 persistence 位置。",
+      "tags": [
+        "windows-registry"
+      ],
+      "skill": "windows-registry"
+    },
+    {
+      "id": "df-reg-04",
+      "type": "single",
+      "difficulty": "hard",
+      "prompt": "UserAssist 記錄了什麼？它有何特徵？",
+      "choices": [
+        "透過 Windows GUI 啟動的程式；程式名稱常以 ROT13 混淆",
+        "USB 裝置的序號；以 Base64 儲存",
+        "本機密碼；以明文儲存",
+        "網路封包；以 pcap 格式儲存"
+      ],
+      "answer": 0,
+      "explanation": "UserAssist 位於 NTUSER.DAT，會記錄 GUI 啟動的程式與時間，程式路徑常以 ROT13 編碼。",
+      "tags": [
+        "windows-registry"
+      ],
+      "skill": "windows-registry"
+    },
+    {
+      "id": "df-reg-05",
+      "type": "single",
+      "difficulty": "hard",
+      "prompt": "Amcache 與 Shimcache（AppCompatCache）的主要用途分別是？",
+      "choices": [
+        "Amcache 儲存已執行程式的雜湊與 metadata；Shimcache 位於 SYSTEM hive，記錄執行與相容性資訊",
+        "Amcache 儲存密碼；Shimcache 儲存列印工作",
+        "兩者都只儲存 USB 序號",
+        "Amcache 只在 Linux 使用；Shimcache 只用於 Android"
+      ],
+      "answer": 0,
+      "explanation": "Amcache.hve 可提供已執行檔案的雜湊與 metadata；Shimcache 位於 SYSTEM hive，可協助判斷程式是否曾存在或被執行。",
+      "tags": [
+        "windows-registry"
+      ],
+      "skill": "windows-registry"
+    },
+    {
+      "id": "df-reg-06",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "在 registry 的哪個位置可以找到系統註冊擁有者（RegisteredOwner）？",
+      "choices": [
+        "HKLM\\SOFTWARE\\Microsoft\\Windows NT\\CurrentVersion\\RegisteredOwner",
+        "HKLM\\SAM\\Domains\\Accounts\\Users",
+        "HKCU\\Software\\Microsoft\\Windows\\CurrentVersion\\Explorer",
+        "HKLM\\SYSTEM\\CurrentControlSet\\Control\\TimeZoneInformation"
+      ],
+      "answer": 0,
+      "explanation": "RegisteredOwner 位於 SOFTWARE hive 的 Microsoft\\Windows NT\\CurrentVersion 之下，可協助連結系統擁有者。",
+      "tags": [
+        "windows-registry"
+      ],
+      "skill": "windows-registry"
+    },
+    {
+      "id": "df-reg-07",
+      "type": "tf",
+      "difficulty": "easy",
+      "prompt": "HKEY_CURRENT_CONFIG（HKCC）本身不儲存資料，而是指向目前使用中的硬體設定檔。",
+      "answer": true,
+      "explanation": "HKCC 是一個指標，連到目前使用中的 hardware profile 相關 registry key。",
+      "tags": [
+        "windows-registry"
+      ],
+      "skill": "windows-registry"
+    },
+    {
+      "id": "df-reg-08",
+      "type": "multi",
+      "difficulty": "hard",
+      "prompt": "下列哪些 registry 位置可提供程式執行相關證據？",
+      "choices": [
+        "UserAssist",
+        "Shimcache（AppCompatCache）",
+        "Amcache",
+        "RecentDocs"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "UserAssist、Shimcache 與 Amcache 都與程式執行有關；RecentDocs 主要記錄最近開啟的文件。",
+      "tags": [
+        "windows-registry"
+      ],
+      "skill": "windows-registry"
+    },
+    {
+      "id": "df-reg-09",
+      "type": "fill",
+      "difficulty": "medium",
+      "prompt": "Registry key 的 LastWriteTime 以哪種 UTC 時間格式儲存？___",
+      "acceptedAnswers": [
+        "FILETIME",
+        "FileTime",
+        "filetime"
+      ],
+      "explanation": "Registry key 的 LastWriteTime 使用 FILETIME（Windows 的 64-bit 時間格式，UTC）。",
+      "tags": [
+        "windows-registry"
+      ],
+      "skill": "windows-registry"
+    },
+    {
+      "id": "df-reg-10",
+      "type": "single",
+      "difficulty": "hard",
+      "prompt": "SYSTEM hive 中哪個 key 會連結到目前使用中的 ControlSet？",
+      "choices": [
+        "Select",
+        "Run",
+        "ProfileList",
+        "MountedDevices"
+      ],
+      "answer": 0,
+      "explanation": "SYSTEM hive 的 Select key 會指向目前使用中的 ControlSet，因此分析時要先確認哪個 ControlSet 是 active。",
+      "tags": [
+        "windows-registry"
+      ],
+      "skill": "windows-registry"
+    },
+    {
+      "id": "df-mem-01",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "Volatility 的 `imageinfo` plugin 用途是？",
+      "choices": [
+        "辨識記憶體映像的作業系統版本與建議 profile",
+        "列出所有網路連線",
+        "列出所有 registry key",
+        "把手機備份轉成 tar"
+      ],
+      "answer": 0,
+      "explanation": "`imageinfo` 會根據映像中的 kernel 結構判斷 OS 版本與可用 profile，之後才能正確使用其他 plugin。",
+      "tags": [
+        "memory-analysis"
+      ],
+      "skill": "memory-analysis"
+    },
+    {
+      "id": "df-mem-02",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "分析記憶體映像時，為什麼必須選擇正確的 profile？",
+      "choices": [
+        "不同 OS 版本的 kernel 結構不同，錯誤 profile 會導致解析不完整或錯誤",
+        "profile 會自動解密所有檔案",
+        "profile 只用來設定語言",
+        "profile 可以加快網路速度"
+      ],
+      "answer": 0,
+      "explanation": "Volatility 依賴 OS-specific kernel structures；profile 不符合會讓 plugin 無法正確定位資料。",
+      "tags": [
+        "memory-analysis"
+      ],
+      "skill": "memory-analysis"
+    },
+    {
+      "id": "df-mem-03",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "Volatility 的 `hivelist` plugin 顯示什麼？",
+      "choices": [
+        "記憶體中的 registry hive 及其 virtual/physical 位址",
+        "所有網路封包",
+        "所有已刪除檔案",
+        "所有密碼明文"
+      ],
+      "answer": 0,
+      "explanation": "`hivelist` 會列出記憶體中的 registry hives，包括 virtual 與 physical 位址，可配合 `printkey` 深入查看。",
+      "tags": [
+        "memory-analysis"
+      ],
+      "skill": "memory-analysis"
+    },
+    {
+      "id": "df-mem-04",
+      "type": "single",
+      "difficulty": "hard",
+      "prompt": "Volatility 的 `hashdump` 與 `lsadump` 主要差別是？",
+      "choices": [
+        "`hashdump` 擷取帳戶密碼雜湊；`lsadump` 可取得 LSA secrets，有時包含明文密碼",
+        "`hashdump` 列出程序；`lsadump` 列出網路連線",
+        "兩者都只列出 registry key",
+        "`lsadump` 只用於 Linux"
+      ],
+      "answer": 0,
+      "explanation": "`hashdump` 輸出帳戶的密碼雜湊；`lsadump` 針對 LSA secrets，可能在映像中取得明文密碼。",
+      "tags": [
+        "memory-analysis"
+      ],
+      "skill": "memory-analysis"
+    },
+    {
+      "id": "df-mem-05",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "Volatility 的 `pslist` 與 `pstree` 主要差別是？",
+      "choices": [
+        "`pslist` 列出程序；`pstree` 以父子關係顯示程序樹",
+        "`pslist` 列出網路連線；`pstree` 列出 registry",
+        "`pslist` 會刪除程序；`pstree` 會加密程序",
+        "兩者完全相同"
+      ],
+      "answer": 0,
+      "explanation": "`pslist` 提供程序清單；`pstree` 則顯示 parent/child 關係，有助發現可疑的程式啟動鏈。",
+      "tags": [
+        "memory-analysis"
+      ],
+      "skill": "memory-analysis"
+    },
+    {
+      "id": "df-mem-06",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "Volatility 的 `netscan` plugin 用途是？",
+      "choices": [
+        "列出記憶體中程序的網路連線與端點",
+        "列出 registry hive",
+        "列出已載入的 DLL",
+        "列出瀏覽器下載"
+      ],
+      "answer": 0,
+      "explanation": "`netscan` 可顯示 TCP/UDP 連線、程序與遠端位址，常用來找可疑 C2 連線。",
+      "tags": [
+        "memory-analysis"
+      ],
+      "skill": "memory-analysis"
+    },
+    {
+      "id": "df-mem-07",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "若要從記憶體映像找出並匯出檔案物件，通常使用哪些 plugin？",
+      "choices": [
+        "`filescan` 與 `dumpfiles`",
+        "`pslist` 與 `pstree`",
+        "`hivelist` 與 `printkey`",
+        "`hashdump` 與 `lsadump`"
+      ],
+      "answer": 0,
+      "explanation": "`filescan` 掃描記憶體中的 FILE_OBJECT；找到 offset 後可用 `dumpfiles -Q <offset> -D .` 匯出。",
+      "tags": [
+        "memory-analysis"
+      ],
+      "skill": "memory-analysis"
+    },
+    {
+      "id": "df-mem-08",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "要從可疑程序記憶體中找贖金訊息等字串，常見做法是？",
+      "choices": [
+        "用 `memdump -p <PID> -D .` 匯出程序記憶體，再用 `strings` 搜尋",
+        "用 `imageinfo` 直接顯示字串",
+        "用 `fls -d` 搜尋",
+        "用 `mmls` 切割"
+      ],
+      "answer": 0,
+      "explanation": "`memdump` 匯出指定程序的記憶體；`strings` 抽出可列印字串，可再用 grep 找 pay、Bitcoin 等字眼。",
+      "tags": [
+        "memory-analysis"
+      ],
+      "skill": "memory-analysis"
+    },
+    {
+      "id": "df-mem-09",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "Volatility 的 `iehistory` plugin 主要用來？",
+      "choices": [
+        "擷取 Internet Explorer 的瀏覽歷史",
+        "擷取 Chrome 的下載記錄",
+        "列出所有 USB 裝置",
+        "列出所有服務"
+      ],
+      "answer": 0,
+      "explanation": "`iehistory` 可從記憶體擷取 Internet Explorer 的歷史記錄；若沒有結果，可能表示該瀏覽器未被使用。",
+      "tags": [
+        "memory-analysis"
+      ],
+      "skill": "memory-analysis"
+    },
+    {
+      "id": "df-mem-10",
+      "type": "tf",
+      "difficulty": "easy",
+      "prompt": "使用錯誤的 Volatility profile 可能導致記憶體解析不完整或錯誤。",
+      "answer": true,
+      "explanation": "profile 描述 kernel 資料結構與位址；不符的 profile 會讓 plugin 無法正確讀取，結果可能缺漏或錯誤。",
+      "tags": [
+        "memory-analysis"
+      ],
+      "skill": "memory-analysis"
+    },
+    {
+      "id": "df-mem-11",
+      "type": "fill",
+      "difficulty": "medium",
+      "prompt": "Volatility 中哪個 plugin 可列出指定程序已載入的 DLL？___",
+      "acceptedAnswers": [
+        "dlllist"
+      ],
+      "explanation": "`dlllist -p <PID>` 會列出程序載入的 DLL；在 Otter 案例中可用來發現程序執行了 download.exe。",
+      "tags": [
+        "memory-analysis"
+      ],
+      "skill": "memory-analysis"
+    },
+    {
+      "id": "df-mem-12",
+      "type": "fill",
+      "difficulty": "hard",
+      "prompt": "Volatility 中哪個 plugin 可在記憶體中搜尋指定字串或 IP？___",
+      "acceptedAnswers": [
+        "yarascan"
+      ],
+      "explanation": "`yarascan -Y \"192.168.56.5\"` 可在記憶體中搜尋指定字串或 pattern，常用於追查可疑 IP 所屬程序。",
+      "tags": [
+        "memory-analysis"
+      ],
+      "skill": "memory-analysis"
+    },
+    {
+      "id": "df-iiot-01",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "IoT forensics 的資料來源大致分為哪三個層次？",
+      "choices": [
+        "Cloud、Network、Local device memory/storage",
+        "RAM、CPU、BIOS",
+        "HTTP、FTP、SMTP",
+        "Email、SMS、CCTV"
+      ],
+      "answer": 0,
+      "explanation": "IoT 鑑證可從雲端、網路日誌與本機裝置記憶體/儲存三個層次取得資料；難度與可取得的資料量各不相同。",
+      "tags": [
+        "iot-forensics"
+      ],
+      "skill": "iot-forensics"
+    },
+    {
+      "id": "df-iiot-02",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "Eufy HomeBase 2 是本機儲存影片的裝置，其內建儲存媒體是？",
+      "choices": [
+        "16GB 加密 eMMC",
+        "2TB HDD",
+        "CD-ROM",
+        "SD card 512MB"
+      ],
+      "answer": 0,
+      "explanation": "課程文件說明 HomeBase 2 具有 16GB 本機加密 eMMC 儲存。",
+      "tags": [
+        "iot-forensics"
+      ],
+      "skill": "iot-forensics"
+    },
+    {
+      "id": "df-iiot-03",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "Eufy 的 `p2p_cmd.log` 主要記錄什麼？",
+      "choices": [
+        "HomeBase 與已連接客戶端裝置之間的 P2P 指令與事件",
+        "Windows registry 的變更",
+        "手機 SMS 內容",
+        "瀏覽器的下載記錄"
+      ],
+      "answer": 0,
+      "explanation": "`p2p_cmd.log` 記錄 HomeBase 與客戶端（例如 iPhone）之間的 P2P 指令，可用來重建帳戶綁定、設定與觀看錄影等活動。",
+      "tags": [
+        "iot-forensics"
+      ],
+      "skill": "iot-forensics"
+    },
+    {
+      "id": "df-iiot-04",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "Eufy 的 `sec.YYYY-MM-DD.log` 檔案是什麼？",
+      "choices": [
+        "該日 HomeBase 的每日活動／安全日誌",
+        "裝置的 Wi-Fi 密碼檔",
+        "手機備份容器",
+        "Windows 事件記錄"
+      ],
+      "answer": 0,
+      "explanation": "`sec.YYYY-MM-DD.log` 記錄某日 HomeBase 上的活動，例如帳戶綁定、裝置命名、影片建立與加密。",
+      "tags": [
+        "iot-forensics"
+      ],
+      "skill": "iot-forensics"
+    },
+    {
+      "id": "df-iiot-05",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "`mmls` 指令在 IoT 映像分析中的用途是？",
+      "choices": [
+        "顯示映像的分割區（partition）配置",
+        "掛載分割區",
+        "計算 MD5",
+        "列出 SQLite 資料表"
+      ],
+      "answer": 0,
+      "explanation": "`mmls` 顯示 partition table 與分割區配置；之後才用 `losetup` 設定 loop device 並掛載。",
+      "tags": [
+        "iot-forensics"
+      ],
+      "skill": "iot-forensics"
+    },
+    {
+      "id": "df-iiot-06",
+      "type": "single",
+      "difficulty": "hard",
+      "prompt": "`mount -o ro,noload /dev/loop0p1 /mnt/eufy` 中的 `ro,noload` 代表？",
+      "choices": [
+        "唯讀掛載，並防止系統重播檔案系統日誌",
+        "可讀可寫掛載",
+        "自動加密分割區",
+        "自動刪除日誌"
+      ],
+      "answer": 0,
+      "explanation": "`ro` 使掛載唯讀；`noload` 防止系統 replay filesystem journal，避免改動原映像。",
+      "tags": [
+        "iot-forensics"
+      ],
+      "skill": "iot-forensics"
+    },
+    {
+      "id": "df-iiot-07",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "Eufy 映像中的 `.sqlite` 目錄有什麼特性？",
+      "choices": [
+        "它是隱藏目錄，需使用 `ls -a` 才能看到",
+        "它只儲存 Windows registry",
+        "它只儲存 p2p 密碼",
+        "它是系統核心檔案"
+      ],
+      "answer": 0,
+      "explanation": "`.sqlite` 目錄包含事件資料庫；因為是隱藏目錄，`ls` 要加 `-a`。",
+      "tags": [
+        "iot-forensics"
+      ],
+      "skill": "iot-forensics"
+    },
+    {
+      "id": "df-iiot-08",
+      "type": "single",
+      "difficulty": "hard",
+      "prompt": "Eufy 的 `Camera00` 目錄中，`.dat` 檔案通常代表什麼？",
+      "choices": [
+        "加密的事件錄影",
+        "純文字日誌",
+        "SQLite 資料庫",
+        "Wi-Fi 設定檔"
+      ],
+      "answer": 0,
+      "explanation": "`Camera00` 中每個事件通常有文字/JSON 檔與 `.dat` 檔；`.dat` 是加密的錄影資料，可能需要解密才能播放。",
+      "tags": [
+        "iot-forensics"
+      ],
+      "skill": "iot-forensics"
+    },
+    {
+      "id": "df-iiot-09",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "在 Android-Based 的 Echo Show 中，`/system/build.prop` 主要提供什麼？",
+      "choices": [
+        "作業系統版本與系統屬性資訊",
+        "Wi-Fi 密碼",
+        "使用者聊天記錄",
+        "影片錄影"
+      ],
+      "answer": 0,
+      "explanation": "`build.prop` 儲存 OS 版本與系統屬性；通常需要 root 權限讀取。",
+      "tags": [
+        "iot-forensics"
+      ],
+      "skill": "iot-forensics"
+    },
+    {
+      "id": "df-iiot-10",
+      "type": "multi",
+      "difficulty": "medium",
+      "prompt": "分析 Eufy eMMC 映像時，哪些是正確的鑑證做法？",
+      "choices": [
+        "先驗證 MD5",
+        "以唯讀方式掛載（ro,noload）",
+        "用 `ls -a` 查看隱藏的 .sqlite 目錄",
+        "直接把變更寫回原始映像以測試"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "先驗證映像完整性、唯讀掛載、查看隱藏目錄都是正確做法；不應把變更寫回原始證據。",
+      "tags": [
+        "iot-forensics"
+      ],
+      "skill": "iot-forensics"
+    },
+    {
+      "id": "df-iiot-11",
+      "type": "fill",
+      "difficulty": "medium",
+      "prompt": "Eufy 案例中，2024 年 4 月 30 日總共模擬了多少個事件？___",
+      "acceptedAnswers": [
+        "18"
+      ],
+      "explanation": "課程文件記載 2024 年 4 月 30 日共產生 18 個事件，包括 ring、human motion 與 mode change。",
+      "tags": [
+        "iot-forensics"
+      ],
+      "skill": "iot-forensics"
+    },
+    {
+      "id": "df-doc-01",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "OOXML 文件（.docx、.xlsx、.pptx）在檔案結構上是什麼？",
+      "choices": [
+        "一個 ZIP 容器，內含 XML 與其他資源",
+        "一個單純的文字檔",
+        "一個 disk image",
+        "一個 pcap 檔"
+      ],
+      "answer": 0,
+      "explanation": "OOXML 文件本質上是 ZIP 容器；把副檔名改成 .zip 或用 unzip 即可檢查內部 XML 與資源。",
+      "tags": [
+        "document-stegano"
+      ],
+      "skill": "document-stegano"
+    },
+    {
+      "id": "df-doc-02",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "在 Word 的 `.docm` 文件中，巨集通常儲存在哪裡？",
+      "choices": [
+        "word/vbaProject.bin",
+        "word/document.xml",
+        "xl/workbook.xml",
+        "docProps/core.xml"
+      ],
+      "answer": 0,
+      "explanation": "含巨集的 Word 文件會在 `word/vbaProject.bin` 儲存 VBA 專案；`word/document.xml` 主要是文件本文。",
+      "tags": [
+        "document-stegano"
+      ],
+      "skill": "document-stegano"
+    },
+    {
+      "id": "df-doc-03",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "哪組工具可用來檢查 Office 文件中的巨集？",
+      "choices": [
+        "oletools（oleid、olevba）",
+        "Volatility（pslist、netscan）",
+        "Wireshark（tcpdump）",
+        "The Sleuth Kit（fls、icat）"
+      ],
+      "answer": 0,
+      "explanation": "oletools 提供 `oleid`、`olevba` 等工具，可檢查 OLE/OOXML 文件中的巨集與可疑內容。",
+      "tags": [
+        "document-stegano"
+      ],
+      "skill": "document-stegano"
+    },
+    {
+      "id": "df-doc-04",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "下列哪些屬於 Microsoft Office 的 OLE 舊格式？",
+      "choices": [
+        ".doc、.xls、.ppt",
+        ".docx、.xlsx、.pptx",
+        ".pdf、.png、.jpg",
+        ".zip、.rar、.7z"
+      ],
+      "answer": 0,
+      "explanation": "OLE 是 Office 97–2003 的複合檔案格式，常見副檔名包括 .doc、.xls、.ppt；OOXML 才是 .docx、.xlsx、.pptx。",
+      "tags": [
+        "document-stegano"
+      ],
+      "skill": "document-stegano"
+    },
+    {
+      "id": "df-doc-05",
+      "type": "single",
+      "difficulty": "hard",
+      "prompt": "LSB（Least Significant Bit）影像隱寫術的基本原理是？",
+      "choices": [
+        "修改像素最不明顯的低位元來嵌入訊息",
+        "把整個影像轉成 ZIP",
+        "刪除影像的 header",
+        "把影像轉成音訊"
+      ],
+      "answer": 0,
+      "explanation": "LSB 隱寫術修改像素最不明顯的位元，對視覺影響很小；PNG/BMP 等格式常有相關檢測工具。",
+      "tags": [
+        "document-stegano"
+      ],
+      "skill": "document-stegano"
+    },
+    {
+      "id": "df-doc-06",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "`zsteg` 工具主要用來？",
+      "choices": [
+        "偵測 PNG/BMP 影像中的隱藏資料",
+        "分析 Windows registry",
+        "掛載 Android 備份",
+        "分析 PE section"
+      ],
+      "answer": 0,
+      "explanation": "zsteg 可偵測 PNG 與 BMP 中的 steganographic data，常用於 LSB 隱寫分析。",
+      "tags": [
+        "document-stegano"
+      ],
+      "skill": "document-stegano"
+    },
+    {
+      "id": "df-doc-07",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "PNG 檔案以哪個 header chunk 開始描述影像 metadata？",
+      "choices": [
+        "IHDR",
+        "IEND",
+        "IDAT",
+        "PLTE"
+      ],
+      "answer": 0,
+      "explanation": "PNG 簽名後的第一個 chunk 是 IHDR，描述寬、高、位元深度與色彩類型；IEND 是結尾。",
+      "tags": [
+        "document-stegano"
+      ],
+      "skill": "document-stegano"
+    },
+    {
+      "id": "df-doc-08",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "分析音訊中隱藏訊息時，Audacity 常用哪種檢視方式找出異常訊號？",
+      "choices": [
+        "Spectrum（頻譜）檢視",
+        "Hex dump",
+        "Table view",
+        "SQLite browser"
+      ],
+      "answer": 0,
+      "explanation": "Audacity 可將 waveform 切換成 Spectrum；MP3Stego 或隱藏訊號常在頻譜中異常顯示。",
+      "tags": [
+        "document-stegano"
+      ],
+      "skill": "document-stegano"
+    },
+    {
+      "id": "df-doc-09",
+      "type": "tf",
+      "difficulty": "easy",
+      "prompt": "在分析 OOXML 文件時，通常可以先解壓縮副本再檢查 XML，不用修改原始檔案。",
+      "answer": true,
+      "explanation": "可先複製文件再 `unzip`/改副檔名成 .zip，檢查 XML、巨集與嵌入檔案，避免改動原始證據。",
+      "tags": [
+        "document-stegano"
+      ],
+      "skill": "document-stegano"
+    },
+    {
+      "id": "df-doc-10",
+      "type": "fill",
+      "difficulty": "medium",
+      "prompt": "在 OOXML Word 文件中，主要文件本文通常位於哪個路徑？___",
+      "acceptedAnswers": [
+        "word/document.xml",
+        "document.xml"
+      ],
+      "explanation": "`word/document.xml` 儲存文件本文；其他如 `word/styles.xml`、`docProps/core.xml` 則存放樣式或 metadata。",
+      "tags": [
+        "document-stegano"
+      ],
+      "skill": "document-stegano"
+    },
+    {
+      "id": "df-mal-01",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "Static analysis 與 dynamic analysis 的主要差別是？",
+      "choices": [
+        "Static analysis 在不執行程式下分析；dynamic analysis 在隔離環境中執行程式並觀察行為",
+        "Static analysis 一定要執行程式；dynamic analysis 不執行程式",
+        "兩者都只做防毒掃描",
+        "Dynamic analysis 只用來分析硬碟結構"
+      ],
+      "answer": 0,
+      "explanation": "Static analysis 檢視檔案本身（字串、PE 結構、imports）；dynamic analysis 透過執行觀察程序、檔案、registry 與網路行為。",
+      "tags": [
+        "malware-analysis"
+      ],
+      "skill": "malware-analysis"
+    },
+    {
+      "id": "df-mal-02",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "對 malware 計算 MD5/SHA-1 的主要用途是？",
+      "choices": [
+        "作為樣本指紋，用於比對、分享與查詢已知惡意程式",
+        "解密惡意程式",
+        "壓縮樣本",
+        "將樣本轉成 Python"
+      ],
+      "answer": 0,
+      "explanation": "雜湊可作為樣本的固定指紋，用於 VirusTotal 查詢、IR 團隊分享，以及判斷兩個樣本是否相同。",
+      "tags": [
+        "malware-analysis"
+      ],
+      "skill": "malware-analysis"
+    },
+    {
+      "id": "df-mal-03",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "`strings` 指令的用途是？",
+      "choices": [
+        "從二進位檔中抽出可列印的字元序列",
+        "執行惡意程式",
+        "解壓縮 PE 檔案",
+        "移除 PE header"
+      ],
+      "answer": 0,
+      "explanation": "`strings` 可找出 URL、IP、registry key、命令、檔案路徑、C2 域名等可讀字串。",
+      "tags": [
+        "malware-analysis"
+      ],
+      "skill": "malware-analysis"
+    },
+    {
+      "id": "df-mal-04",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "Windows PE 檔案中，`.text` section 主要包含？",
+      "choices": [
+        "可執行的機器指令",
+        "匯入與匯出資訊",
+        "全域與靜態資料",
+        "圖示與資源"
+      ],
+      "answer": 0,
+      "explanation": "PE 常見 sections：`.text`（執行指令）、`.rdata`（imports/exports）、`.data`（全域/靜態資料）、`.rsrc`（資源）。",
+      "tags": [
+        "malware-analysis"
+      ],
+      "skill": "malware-analysis"
+    },
+    {
+      "id": "df-mal-05",
+      "type": "single",
+      "difficulty": "hard",
+      "prompt": "Malware 偏好 runtime linking（動態載入）的主要原因之一是？",
+      "choices": [
+        "可避免在 IAT 留下明顯的 API 記錄，增加靜態分析難度",
+        "可讓檔案自動變小",
+        "可保證樣本永遠無害",
+        "可取代防毒軟件"
+      ],
+      "answer": 0,
+      "explanation": "Runtime linking 透過 `LoadLibrary`/`GetProcAddress` 在執行時才解析 API，IAT 不會直接列出，常用於逃避靜態分析。",
+      "tags": [
+        "malware-analysis"
+      ],
+      "skill": "malware-analysis"
+    },
+    {
+      "id": "df-mal-06",
+      "type": "single",
+      "difficulty": "hard",
+      "prompt": "哪兩個 API 最常用來實作 runtime linking？",
+      "choices": [
+        "LoadLibrary 與 GetProcAddress",
+        "CreateFile 與 ReadFile",
+        "WinInet 與 WinHTTP",
+        "RegSetValue 與 RegQueryValue"
+      ],
+      "answer": 0,
+      "explanation": "Malware 常用 `LoadLibrary` 載入 DLL，再用 `GetProcAddress` 解析函數位址，只在需要時呼叫。",
+      "tags": [
+        "malware-analysis"
+      ],
+      "skill": "malware-analysis"
+    },
+    {
+      "id": "df-mal-07",
+      "type": "single",
+      "difficulty": "hard",
+      "prompt": "下列哪些 API 組合常被視為可疑的 malware imports？",
+      "choices": [
+        "VirtualAlloc、WriteProcessMemory、CreateRemoteThread",
+        "printf、scanf、strlen",
+        "GetVersion、GetTickCount、Sleep",
+        "CreateFile、ReadFile、CloseHandle"
+      ],
+      "answer": 0,
+      "explanation": "這些 API 與配置可執行記憶體、寫入其他程序、遠端執行有關，常用於 process injection、process hollowing 等行為。",
+      "tags": [
+        "malware-analysis"
+      ],
+      "skill": "malware-analysis"
+    },
+    {
+      "id": "df-mal-08",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "Packed 或 obfuscated malware 的常見指標是？",
+      "choices": [
+        "可讀字串很少、出現 UPX 標記、熵值偏高",
+        "檔案含大量有意義的 C 原始碼",
+        "檔案只有 JPEG header",
+        "檔案只有 PDF 註解"
+      ],
+      "answer": 0,
+      "explanation": "壓縮/加密的 malware 常呈現少量可讀字串、UPX marker、高 entropy 等特徵，可能需要 unpacking。",
+      "tags": [
+        "malware-analysis"
+      ],
+      "skill": "malware-analysis"
+    },
+    {
+      "id": "df-mal-09",
+      "type": "tf",
+      "difficulty": "easy",
+      "prompt": "Virtual machine 本身會自動記錄並分析 malware 行為，因此 sandbox 只是額外的隔離工具。",
+      "answer": false,
+      "explanation": "VM 本身只提供隔離；sandbox 才加入自動記錄、監控與報告功能。VM 需要手動觀察與比較。",
+      "tags": [
+        "malware-analysis"
+      ],
+      "skill": "malware-analysis"
+    },
+    {
+      "id": "df-mal-10",
+      "type": "multi",
+      "difficulty": "hard",
+      "prompt": "下列哪些屬於 host-based signatures？",
+      "choices": [
+        "Run key 出現未知的自啟動項目",
+        "系統資料夾出現可疑的 .exe",
+        "新增登入時啟動的排程工作",
+        "固定間隔向未知伺服器發出的 HTTP beacon"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "Registry Run key、丟落的檔案與 scheduled task 都是主機上的痕跡；週期性 HTTP beacon 屬於 network-based signature。",
+      "tags": [
+        "malware-analysis"
+      ],
+      "skill": "malware-analysis"
+    },
+    {
+      "id": "df-mal-11",
+      "type": "fill",
+      "difficulty": "medium",
+      "prompt": "在 Linux 上，哪個工具常被用來監看程式執行的 system calls？___",
+      "acceptedAnswers": [
+        "strace"
+      ],
+      "explanation": "`strace` 追蹤 system calls；`ltrace` 則追蹤 library calls，兩者都屬 dynamic analysis 工具。",
+      "tags": [
+        "malware-analysis"
+      ],
+      "skill": "malware-analysis"
+    },
+    {
+      "id": "df-android-01",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "使用 ADB 從 Android 裝置擷取資料前，通常需要先滿足哪些條件？",
+      "choices": [
+        "裝置解鎖、開啟 USB debugging，並具備適當權限",
+        "裝置必須關機並拆下電池",
+        "必須安裝 Windows 95",
+        "必須把裝置連上打印機"
+      ],
+      "answer": 0,
+      "explanation": "Android 資料擷取通常要求裝置解鎖、啟用 USB debugging、具備權限；建議使用模擬器或測試機。",
+      "tags": [
+        "android-forensics"
+      ],
+      "skill": "android-forensics"
+    },
+    {
+      "id": "df-android-02",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "`adb devices` 指令的用途是？",
+      "choices": [
+        "列出已連接的 Android 裝置/模擬器",
+        "列出所有 APP 的檔案",
+        "從裝置下載 /data",
+        "開啟 Android 的 root 權限"
+      ],
+      "answer": 0,
+      "explanation": "`adb devices` 會顯示可用的 device/emulator，確認連線後才能進行 `adb shell`、`adb pull` 等操作。",
+      "tags": [
+        "android-forensics"
+      ],
+      "skill": "android-forensics"
+    },
+    {
+      "id": "df-android-03",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "`adb pull -a /data DESTINATION_PATH` 的作用是？",
+      "choices": [
+        "把裝置 /data 目錄（含資料與 metadata）拉到本機指定路徑",
+        "把 APK push 到裝置",
+        "刪除 /data 目錄",
+        "把裝置重新啟動"
+      ],
+      "answer": 0,
+      "explanation": "`adb pull` 從裝置複製到本機；`-a` 保留檔案屬性/metadata。`adb push` 才是反方向。",
+      "tags": [
+        "android-forensics"
+      ],
+      "skill": "android-forensics"
+    },
+    {
+      "id": "df-android-04",
+      "type": "single",
+      "difficulty": "hard",
+      "prompt": "Android Backup (.ab) 檔案的資料通常以哪種方式壓縮？",
+      "choices": [
+        "Java Deflate algorithm",
+        "ZIP with no compression",
+        "RAR with AES",
+        "Uncompressed raw dump"
+      ],
+      "answer": 0,
+      "explanation": "`.ab` 容器以 Java Deflate 壓縮，需要工具（如 Android Backup Extractor）轉成 `.tar` 才能分析。",
+      "tags": [
+        "android-forensics"
+      ],
+      "skill": "android-forensics"
+    },
+    {
+      "id": "df-android-05",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "若要從 APK 取出 AndroidManifest.xml 等資源，常用哪個工具？",
+      "choices": [
+        "`apktool d -f Keybox.apk -o tmp`",
+        "`adb devices`",
+        "`mmls`",
+        "`zsteg`"
+      ],
+      "answer": 0,
+      "explanation": "`apktool` 可反編譯 APK 的資源與 manifest；`dex2jar` + JD-GUI 則用於查看 Java bytecode。",
+      "tags": [
+        "android-forensics"
+      ],
+      "skill": "android-forensics"
+    },
+    {
+      "id": "df-android-06",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "`dex2jar` 與 JD-GUI 在 Android APK 分析中的用途是？",
+      "choices": [
+        "把 dex 轉成 jar，再用 JD-GUI 查看 Java 原始碼/反編譯結果",
+        "加密 APK",
+        "掛載 eMMC 映像",
+        "從手機擷取 SMS"
+      ],
+      "answer": 0,
+      "explanation": "`dex2jar` 將 APK 內的 dex 轉成 jar，JD-GUI 可開啟 jar 並閱讀反編譯的 Java 類別。",
+      "tags": [
+        "android-forensics"
+      ],
+      "skill": "android-forensics"
+    },
+    {
+      "id": "df-android-07",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "Android 的 SMS 通常儲存在哪個資料庫？其 content URI 是？",
+      "choices": [
+        "SQLite 資料庫；content://sms",
+        "Excel 檔案；content://contacts",
+        "Windows registry；content://media",
+        "Text log；content://calls"
+      ],
+      "answer": 0,
+      "explanation": "Android SMS 存在 SQLite 資料庫，應用程式透過 `content://sms` 存取，常見欄位包括 body 等。",
+      "tags": [
+        "android-forensics"
+      ],
+      "skill": "android-forensics"
+    },
+    {
+      "id": "df-android-08",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "用 Autopsy 分析 Android 匯出的 logical image 時，應選擇哪種 data source type？",
+      "choices": [
+        "Logical Files",
+        "Disk Image",
+        "Memory Image",
+        "Network Capture"
+      ],
+      "answer": 0,
+      "explanation": "Android logical image 應以 `Logical Files` 作為 data source type，而不是 raw disk image。",
+      "tags": [
+        "android-forensics"
+      ],
+      "skill": "android-forensics"
+    },
+    {
+      "id": "df-android-09",
+      "type": "tf",
+      "difficulty": "easy",
+      "prompt": "`adb push` 用於把本機資料傳送到 Android 裝置，而 `adb pull` 用於從裝置擷取資料到本機。",
+      "answer": true,
+      "explanation": "`push` 方向是 host → device；`pull` 是 device → host。",
+      "tags": [
+        "android-forensics"
+      ],
+      "skill": "android-forensics"
+    },
+    {
+      "id": "df-android-10",
+      "type": "multi",
+      "difficulty": "medium",
+      "prompt": "下列哪些工具／指令常用於 Android APK 的反向工程？",
+      "choices": [
+        "apktool",
+        "dex2jar",
+        "JD-GUI",
+        "Volatility"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "apktool 可解資源與 manifest；dex2jar 與 JD-GUI 用於 dex → jar 及反編譯查看；Volatility 是記憶體鑑證工具。",
+      "tags": [
+        "android-forensics"
+      ],
+      "skill": "android-forensics"
+    },
+    {
+      "id": "df-net-01",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "在 Wireshark 中，哪個功能可用來快速查看封包中出現過的協定種類與比例？",
+      "choices": [
+        "Statistics → Protocol Hierarchy",
+        "File → Save As",
+        "Edit → Preferences",
+        "Capture → Start"
+      ],
+      "answer": 0,
+      "explanation": "Protocol Hierarchy 可顯示 trace 中各協定的分層統計，協助辨識主要通訊協定。",
+      "tags": [
+        "network-forensics"
+      ],
+      "skill": "network-forensics"
+    },
+    {
+      "id": "df-net-02",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "SSH 暴力破解攻擊（brute force）的主要特徵是？",
+      "choices": [
+        "大量重複的登入嘗試，使用不同帳號/密碼組合",
+        "一次成功的 HTTPS 下載",
+        "只有一個 DNS 查詢",
+        "正常的 SMB 檔案共享"
+      ],
+      "answer": 0,
+      "explanation": "SSH brute force 會反覆嘗試不同帳密；在 pcap 中可見大量連線協商與認證失敗記錄。",
+      "tags": [
+        "network-forensics"
+      ],
+      "skill": "network-forensics"
+    },
+    {
+      "id": "df-net-03",
+      "type": "single",
+      "difficulty": "hard",
+      "prompt": "要統計 pcap 中有多少次 SSH 連線嘗試，可使用 Wireshark 的哪個功能？",
+      "choices": [
+        "Statistics → Conversations → TCP",
+        "Statistics → Protocol Hierarchy",
+        "File → Export Objects → HTTP",
+        "Edit → Find Packet"
+      ],
+      "answer": 0,
+      "explanation": "TCP conversations 可列出各 TCP 連線的封包與位元組數；配合 `ssh` filter 可判斷成功的連線並計算失敗次數。",
+      "tags": [
+        "network-forensics"
+      ],
+      "skill": "network-forensics"
+    },
+    {
+      "id": "df-net-04",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "要從 pcap 中取出攻擊者透過 HTTP 下載的檔案，可用 Wireshark 的哪個功能？",
+      "choices": [
+        "File → Export Objects → HTTP",
+        "Statistics → Conversations → TCP",
+        "Edit → Preferences",
+        "Analyze → Enabled Protocols"
+      ],
+      "answer": 0,
+      "explanation": "Export Objects → HTTP 可列出 HTTP 回應中的物件並匯出，例如攻擊者下載的檔案。",
+      "tags": [
+        "network-forensics"
+      ],
+      "skill": "network-forensics"
+    },
+    {
+      "id": "df-net-05",
+      "type": "single",
+      "difficulty": "hard",
+      "prompt": "下列哪項證據可從 HTTP stream 中看出攻擊者使用了 wget 下載檔案？",
+      "choices": [
+        "HTTP 請求中的 User-Agent 或命令痕跡顯示 wget",
+        "DNS 查詢中的 MX 記錄",
+        "SSH 的 public key",
+        "TCP 的三向交握"
+      ],
+      "answer": 0,
+      "explanation": "Follow HTTP stream 可看到 HTTP 請求標頭與內容；User-Agent 等欄位可指向 wget 等下載工具。",
+      "tags": [
+        "network-forensics"
+      ],
+      "skill": "network-forensics"
+    },
+    {
+      "id": "df-net-06",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "在 Linux 上計算下載檔案 MD5 的指令是？",
+      "choices": [
+        "md5sum <file>",
+        "sha1sum --decode <file>",
+        "md5 --decrypt <file>",
+        "openssl rsa <file>"
+      ],
+      "answer": 0,
+      "explanation": "`md5sum` 會輸出檔案的 MD5 雜湊，常用於驗證下載的惡意程式樣本。",
+      "tags": [
+        "network-forensics"
+      ],
+      "skill": "network-forensics"
+    },
+    {
+      "id": "df-net-07",
+      "type": "tf",
+      "difficulty": "easy",
+      "prompt": "Network forensics 可以直接從 pcap 中的網路封包重建部分攻擊過程。",
+      "answer": true,
+      "explanation": "pcap 記錄封包內容；配合 Wireshark 的篩選、stream 與匯出功能，可分析服務、攻擊類型、下載檔案與 C2 通訊。",
+      "tags": [
+        "network-forensics"
+      ],
+      "skill": "network-forensics"
+    },
+    {
+      "id": "df-net-08",
+      "type": "fill",
+      "difficulty": "medium",
+      "prompt": "在 Wireshark 的顯示器篩選器（display filter）中，輸入什麼可只顯示 SSH 流量？___",
+      "acceptedAnswers": [
+        "ssh"
+      ],
+      "explanation": "`ssh` 顯示器篩選器會顯示 SSH 協定流量；畫面仍顯示各方向的封包，可再配合 TCP conversations 分析連線。",
+      "tags": [
+        "network-forensics"
+      ],
+      "skill": "network-forensics"
+    }
+  ],
+  "focusGroups": [],
+  "references": []
+}
