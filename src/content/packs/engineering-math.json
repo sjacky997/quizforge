@@ -1,0 +1,1853 @@
+{
+  "schemaVersion": 1,
+  "id": "engineering-math",
+  "order": 2,
+  "code": "03MSA4002",
+  "icon": "EM",
+  "title": "工程數學 I 題庫",
+  "shortTitle": "工程數學 I",
+  "tagline": "命題邏輯 · 集合與計數 · 圖論 · 機率與統計",
+  "description": "03MSA4002 Engineering Math I 的選擇、判斷、多選與填空練習，涵蓋邏輯、集合、計數、圖論、機率、隨機變數、假設檢定與迴歸。",
+  "sourceNote": "內容整理自 03MSA4002 Engineering Math I 課件、練習題與測驗解答",
+  "updatedAt": "2027-01-01",
+  "theme": {
+    "from": "#22c55e",
+    "to": "#0ea5e9"
+  },
+  "difficulties": {
+    "easy": {
+      "label": "基礎",
+      "tag": "EASY",
+      "description": "定義、公式套用與單步計算"
+    },
+    "medium": {
+      "label": "中等",
+      "tag": "MEDIUM",
+      "description": "多步推理、條件機率、計數與圖論判斷"
+    },
+    "hard": {
+      "label": "困難",
+      "tag": "HARD",
+      "description": "綜合計算、證明式推理與容易混淆的陷阱"
+    },
+    "mixed": {
+      "label": "混合",
+      "tag": "MIXED",
+      "description": "隨機混合三個難度"
+    }
+  },
+  "questions": [
+    {
+      "id": "em-logic1-01",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "下列哪一項是命題（proposition）？",
+      "choices": [
+        "請坐下來。",
+        "x > 1。",
+        "2 + 2 = 4。",
+        "現在是幾點？"
+      ],
+      "answer": 2,
+      "explanation": "命題是客觀上只有真或假的陳述句。命令、提問和含未指定變數的語句都不是命題。",
+      "tags": [
+        "logic-proposition"
+      ],
+      "skill": "logic-proposition"
+    },
+    {
+      "id": "em-logic1-02",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "下列哪一項不是命題？",
+      "choices": [
+        "巴黎在法國。",
+        "5 是奇數。",
+        "x 是偶數。",
+        "2 + 2 = 4。"
+      ],
+      "answer": 2,
+      "explanation": "「x 是偶數」的真值取決於 x 的值；在未指定 x 前不是命題。",
+      "tags": [
+        "logic-proposition"
+      ],
+      "skill": "logic-proposition"
+    },
+    {
+      "id": "em-logic1-03",
+      "type": "tf",
+      "difficulty": "easy",
+      "prompt": "`5 + 2 = 8` 這個命題的真值是 True。",
+      "answer": false,
+      "explanation": "5 + 2 = 7，所以命題「5 + 2 = 8」為假；它仍然是一個命題。",
+      "tags": [
+        "logic-proposition"
+      ],
+      "skill": "logic-proposition"
+    },
+    {
+      "id": "em-logic1-04",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "設 p 為真、q 為假，`p ⊕ q` 的真值是？",
+      "choices": [
+        "真",
+        "假",
+        "p 和 q 都為真",
+        "無法判定"
+      ],
+      "answer": 0,
+      "explanation": "互斥或（XOR）在恰有一個運算元為真時為真。",
+      "tags": [
+        "logic-proposition"
+      ],
+      "skill": "logic-proposition"
+    },
+    {
+      "id": "em-logic1-05",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "設 p 和 q 都為真，`¬(p ∧ ¬q)` 的真值是？",
+      "choices": [
+        "真",
+        "假",
+        "p 和 q 都為真",
+        "無法判定"
+      ],
+      "answer": 0,
+      "explanation": "¬q 為假，所以 p ∧ ¬q 為假；其否定為真。",
+      "tags": [
+        "logic-proposition"
+      ],
+      "skill": "logic-proposition"
+    },
+    {
+      "id": "em-logic1-06",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "哪個聯結詞只有在兩個命題都為真時才為真？",
+      "choices": [
+        "合取（AND）",
+        "析取（OR）",
+        "互斥或（XOR）",
+        "蘊含（→）"
+      ],
+      "answer": 0,
+      "explanation": "合取 p ∧ q 只有在 p 和 q 同時為真時才為真。",
+      "tags": [
+        "logic-proposition"
+      ],
+      "skill": "logic-proposition"
+    },
+    {
+      "id": "em-logic1-07",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "「湯或沙律隨意選一」在日常語言中通常是哪一種「或」？",
+      "choices": [
+        "包含性或（inclusive OR）",
+        "互斥或（exclusive OR）",
+        "合取（AND）",
+        "雙條件（↔）"
+      ],
+      "answer": 1,
+      "explanation": "不能同時拿到湯和沙律，只能選其中一個，因此是互斥或。",
+      "tags": [
+        "logic-proposition"
+      ],
+      "skill": "logic-proposition"
+    },
+    {
+      "id": "em-logic1-08",
+      "type": "multi",
+      "difficulty": "easy",
+      "prompt": "下列哪些是命題？",
+      "choices": [
+        "2 是質數。",
+        "請做功課。",
+        "x + y = 5。",
+        "巴黎在法國。"
+      ],
+      "answer": [
+        0,
+        3
+      ],
+      "explanation": "「2 是質數」和「巴黎在法國」都有客觀真值；命令與含未指定變數的句子不是命題。",
+      "tags": [
+        "logic-proposition"
+      ],
+      "skill": "logic-proposition"
+    },
+    {
+      "id": "em-logic2-01",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "蘊含 `p → q` 只有在下列哪種情況為假？",
+      "choices": [
+        "p 為真、q 為真",
+        "p 為真、q 為假",
+        "p 為假、q 為真",
+        "p 為假、q 為假"
+      ],
+      "answer": 1,
+      "explanation": "蘊含只有在前提真而結論假時為假（T → F）。",
+      "tags": [
+        "logic-implication"
+      ],
+      "skill": "logic-implication"
+    },
+    {
+      "id": "em-logic2-02",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "`p → q` 的逆命題（converse）是？",
+      "choices": [
+        "q → p",
+        "¬q → ¬p",
+        "¬p → ¬q",
+        "p ↔ q"
+      ],
+      "answer": 0,
+      "explanation": "把前提與結論對調即得逆命題 q → p。",
+      "tags": [
+        "logic-implication"
+      ],
+      "skill": "logic-implication"
+    },
+    {
+      "id": "em-logic2-03",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "`p → q` 的逆否命題（contrapositive）是？",
+      "choices": [
+        "q → p",
+        "¬q → ¬p",
+        "¬p → ¬q",
+        "p ↔ q"
+      ],
+      "answer": 1,
+      "explanation": "逆否命題是 ¬q → ¬p，與原蘊含邏輯等價。",
+      "tags": [
+        "logic-implication"
+      ],
+      "skill": "logic-implication"
+    },
+    {
+      "id": "em-logic2-04",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "根據 De Morgan 定律，`¬(p ∧ q)` 等價於？",
+      "choices": [
+        "¬p ∨ ¬q",
+        "¬p ∧ ¬q",
+        "p ∨ q",
+        "p ∧ ¬q"
+      ],
+      "answer": 0,
+      "explanation": "De Morgan 定律：¬(p ∧ q) ≡ ¬p ∨ ¬q。",
+      "tags": [
+        "logic-implication"
+      ],
+      "skill": "logic-implication"
+    },
+    {
+      "id": "em-logic2-05",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "下列哪一個是恆真式（tautology）？",
+      "choices": [
+        "p ∨ ¬p",
+        "p ∧ ¬p",
+        "p → ¬p",
+        "p ↔ ¬p"
+      ],
+      "answer": 0,
+      "explanation": "p ∨ ¬p 無論 p 的真值如何都為真；p ∧ ¬p 則是矛盾。",
+      "tags": [
+        "logic-implication"
+      ],
+      "skill": "logic-implication"
+    },
+    {
+      "id": "em-logic2-06",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "雙條件 `p ↔ q` 在什麼時候為真？",
+      "choices": [
+        "p 和 q 有相同真值",
+        "p 和 q 都為真",
+        "p 或 q 至少一個為真",
+        "p 為假而 q 為真"
+      ],
+      "answer": 0,
+      "explanation": "p ↔ q 等價於 (p → q) ∧ (q → p)，因此 p 與 q 真值相同時為真。",
+      "tags": [
+        "logic-implication"
+      ],
+      "skill": "logic-implication"
+    },
+    {
+      "id": "em-logic2-07",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "已知 `P → Q` 為真且 `¬Q` 為真，可以推出？",
+      "choices": [
+        "¬P",
+        "P",
+        "Q",
+        "¬P → Q"
+      ],
+      "answer": 0,
+      "explanation": "這是逆否推理：P → Q 與 ¬Q 可推出 ¬P。",
+      "tags": [
+        "logic-implication"
+      ],
+      "skill": "logic-implication"
+    },
+    {
+      "id": "em-logic2-08",
+      "type": "multi",
+      "difficulty": "hard",
+      "prompt": "下列哪些與 `p → q` 邏輯等價？",
+      "choices": [
+        "¬q → ¬p",
+        "¬p ∨ q",
+        "q → p",
+        "p ∨ ¬q"
+      ],
+      "answer": [
+        0,
+        1
+      ],
+      "explanation": "逆否命題與原蘊含等價；且 p → q ≡ ¬p ∨ q。",
+      "tags": [
+        "logic-implication"
+      ],
+      "skill": "logic-implication"
+    },
+    {
+      "id": "em-pred-01",
+      "type": "tf",
+      "difficulty": "easy",
+      "prompt": "設 P(x) 表示「x > 1」，x 的定義域為整數。P(3) 為真。",
+      "answer": true,
+      "explanation": "代入 x = 3 得 3 > 1，為真。",
+      "tags": [
+        "predicate-logic"
+      ],
+      "skill": "predicate-logic"
+    },
+    {
+      "id": "em-pred-02",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "哪個量詞表示「至少有一個」？",
+      "choices": [
+        "∀",
+        "∃",
+        "¬",
+        "→"
+      ],
+      "answer": 1,
+      "explanation": "存在量詞 ∃ 表示「存在至少一個」元素滿足述詞。",
+      "tags": [
+        "predicate-logic"
+      ],
+      "skill": "predicate-logic"
+    },
+    {
+      "id": "em-pred-03",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "設 B(x) 表示「x 是鳥」，A(x) 表示「x 生氣」。句子「有些鳥是生氣的」可寫成？",
+      "choices": [
+        "∃x (B(x) ∧ A(x))",
+        "∀x (B(x) → A(x))",
+        "∃x (B(x) → A(x))",
+        "∀x (B(x) ∧ A(x))"
+      ],
+      "answer": 0,
+      "explanation": "「有些」用 ∃；描述該對象同時是鳥且生氣，用合取 ∧。",
+      "tags": [
+        "predicate-logic"
+      ],
+      "skill": "predicate-logic"
+    },
+    {
+      "id": "em-pred-04",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "設 S(x) 表示「x 是學生」，M(x) 表示「x 修讀數學」。句子「所有學生都修讀數學」可寫成？",
+      "choices": [
+        "∀x (S(x) → M(x))",
+        "∀x (S(x) ∧ M(x))",
+        "∃x (S(x) → M(x))",
+        "∃x (S(x) ∧ M(x))"
+      ],
+      "answer": 0,
+      "explanation": "「所有」用 ∀；在限制域時，以蘊含表示「若是學生，則修讀數學」。",
+      "tags": [
+        "predicate-logic"
+      ],
+      "skill": "predicate-logic"
+    },
+    {
+      "id": "em-pred-05",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "`∀x P(x)` 的否定是？",
+      "choices": [
+        "∃x ¬P(x)",
+        "∀x ¬P(x)",
+        "∃x P(x)",
+        "¬∃x P(x)"
+      ],
+      "answer": 0,
+      "explanation": "全稱命題的否定是存在一個反例：∃x ¬P(x)。",
+      "tags": [
+        "predicate-logic"
+      ],
+      "skill": "predicate-logic"
+    },
+    {
+      "id": "em-pred-06",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "`∃x P(x)` 的否定是？",
+      "choices": [
+        "∀x ¬P(x)",
+        "∃x ¬P(x)",
+        "∀x P(x)",
+        "¬∀x P(x)"
+      ],
+      "answer": 0,
+      "explanation": "存在命題的否定是所有元素都不滿足：∀x ¬P(x)。",
+      "tags": [
+        "predicate-logic"
+      ],
+      "skill": "predicate-logic"
+    },
+    {
+      "id": "em-pred-07",
+      "type": "single",
+      "difficulty": "hard",
+      "prompt": "設 Love(x, y) 表示「x 愛 y」。句子「某人愛所有人」可寫成？",
+      "choices": [
+        "∃x ∀y Love(x, y)",
+        "∀x ∃y Love(x, y)",
+        "∃y ∀x Love(x, y)",
+        "∀y ∃x Love(x, y)"
+      ],
+      "answer": 0,
+      "explanation": "先存在一個人 x，再對所有 y 都有 Love(x, y)。",
+      "tags": [
+        "predicate-logic"
+      ],
+      "skill": "predicate-logic"
+    },
+    {
+      "id": "em-pred-08",
+      "type": "fill",
+      "difficulty": "easy",
+      "prompt": "設 P(x) 表示「x² > x」，x 的定義域為整數。P(1) 的真值是？（True / False）",
+      "acceptedAnswers": [
+        "False",
+        "F",
+        "false",
+        "假"
+      ],
+      "explanation": "1² = 1，1 > 1 不成立，所以 P(1) 為 False。",
+      "tags": [
+        "predicate-logic"
+      ],
+      "skill": "predicate-logic"
+    },
+    {
+      "id": "em-sets-01",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "H = {0,1,2,3,4,5,6,7,8,9,a,b,c,d,e,f} 為十六進位數字集合。下列哪一項正確？",
+      "choices": [
+        "6 ∈ H",
+        "h ∈ H",
+        "a70e ∈ H",
+        "|H| = 15"
+      ],
+      "answer": 0,
+      "explanation": "H 包含 0–9 與 a–f；6 是其中一個元素。h 不在集合內，a70e 是多字元數字串，且 |H| = 16。",
+      "tags": [
+        "sets"
+      ],
+      "skill": "sets"
+    },
+    {
+      "id": "em-sets-02",
+      "type": "fill",
+      "difficulty": "easy",
+      "prompt": "十六進位數字集合 H = {0,1,2,3,4,5,6,7,8,9,a,b,c,d,e,f} 的基數 |H| = ___。",
+      "acceptedAnswers": [
+        "16"
+      ],
+      "explanation": "H 有 10 個數字（0–9）和 6 個字母（a–f），共 16 個元素。",
+      "tags": [
+        "sets"
+      ],
+      "skill": "sets"
+    },
+    {
+      "id": "em-sets-03",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "若 |A| = 4，則 A 的子集（power set）共有多少個？",
+      "choices": [
+        "8",
+        "12",
+        "16",
+        "32"
+      ],
+      "answer": 2,
+      "explanation": "n 個元素的集合有 2ⁿ 個子集，因此 2⁴ = 16。",
+      "tags": [
+        "sets"
+      ],
+      "skill": "sets"
+    },
+    {
+      "id": "em-sets-04",
+      "type": "single",
+      "difficulty": "hard",
+      "prompt": "若集合 A 有 127 個真子集（proper subsets），則 |A| = ?",
+      "choices": [
+        "6",
+        "7",
+        "8",
+        "127"
+      ],
+      "answer": 1,
+      "explanation": "真子集數 = 2ⁿ − 1。2⁷ − 1 = 127，所以 |A| = 7。",
+      "tags": [
+        "sets"
+      ],
+      "skill": "sets"
+    },
+    {
+      "id": "em-sets-05",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "設 A = {1,3,5,7}，B = {2,4,6,8}，C = {1,2,3,4,5}。A ∪ C = ?",
+      "choices": [
+        "{1,2,3,4,5,7}",
+        "{1,2,3,4,5}",
+        "{2,4,6,8}",
+        "{1,3,5,7}"
+      ],
+      "answer": 0,
+      "explanation": "聯集包含 A 或 C 的所有元素：{1,2,3,4,5,7}。",
+      "tags": [
+        "sets"
+      ],
+      "skill": "sets"
+    },
+    {
+      "id": "em-sets-06",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "設 A = {1,3,5,7}，B = {2,4,6,8}，C = {1,2,3,4,5}。A − C = ?",
+      "choices": [
+        "{7}",
+        "{1,3,5}",
+        "{2,4,6,8}",
+        "∅"
+      ],
+      "answer": 0,
+      "explanation": "A − C 是屬於 A 但不屬於 C 的元素，只有 7。",
+      "tags": [
+        "sets"
+      ],
+      "skill": "sets"
+    },
+    {
+      "id": "em-sets-07",
+      "type": "tf",
+      "difficulty": "easy",
+      "prompt": "對任何集合 A 而言，∅ ⊆ A 恆為真。",
+      "answer": true,
+      "explanation": "空集合是任何集合的子集，因為它沒有任何元素需要檢查。",
+      "tags": [
+        "sets"
+      ],
+      "skill": "sets"
+    },
+    {
+      "id": "em-sets-08",
+      "type": "multi",
+      "difficulty": "hard",
+      "prompt": "下列哪些敘述為真？",
+      "choices": [
+        "{1,2} ∈ {1,{1,2}}",
+        "{1,2} ⊆ {1,{1,2}}",
+        "∅ ∈ ∅",
+        "∅ ⊆ {∅}"
+      ],
+      "answer": [
+        0,
+        3
+      ],
+      "explanation": "{1,2} 是外層集合的一個元素，但不是子集（2 不屬於外層集合）；∅ 不是 ∅ 的元素，但 ∅ 是任何集合的子集。",
+      "tags": [
+        "sets"
+      ],
+      "skill": "sets"
+    },
+    {
+      "id": "em-count-01",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "有 14 種冬甩和 16 種熱狗。若只能選一種食物，共有多少個選擇？",
+      "choices": [
+        "14",
+        "16",
+        "30",
+        "224"
+      ],
+      "answer": 2,
+      "explanation": "加法原理：14 + 16 = 30。",
+      "tags": [
+        "counting"
+      ],
+      "skill": "counting"
+    },
+    {
+      "id": "em-count-02",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "一個車牌由 2 個字母後接 3 個數字組成，字母與數字都可以重複。共有多少個不同車牌？",
+      "choices": [
+        "26² × 10³ = 676,000",
+        "26 × 10³ = 26,000",
+        "26² × 9 × 10² = 608,400",
+        "26³ × 10³ = 17,576,000"
+      ],
+      "answer": 0,
+      "explanation": "2 個字母各有 26 種選擇，3 個數字各有 10 種選擇，乘法原理得 26² × 10³ = 676,000。",
+      "tags": [
+        "counting"
+      ],
+      "skill": "counting"
+    },
+    {
+      "id": "em-count-03",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "在 100 到 999 的三位數整數中，有多少個能被 5 整除？",
+      "choices": [
+        "90",
+        "180",
+        "200",
+        "450"
+      ],
+      "answer": 1,
+      "explanation": "能被 5 整除的個位數是 0 或 5。每位百位有 10 個十位數與 2 個個位數選擇，9 個百位共 9 × 10 × 2 = 180。",
+      "tags": [
+        "counting"
+      ],
+      "skill": "counting"
+    },
+    {
+      "id": "em-count-04",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "有多少個三位數整數不包含數字 4？",
+      "choices": [
+        "648",
+        "729",
+        "800",
+        "900"
+      ],
+      "answer": 0,
+      "explanation": "百位不能是 0 或 4，有 8 種；十位和個位不能是 4，各有 9 種。8 × 9 × 9 = 648。",
+      "tags": [
+        "counting"
+      ],
+      "skill": "counting"
+    },
+    {
+      "id": "em-count-05",
+      "type": "fill",
+      "difficulty": "medium",
+      "prompt": "字母 COMPUTER 的所有字母排列數（letters are distinct）是 ___。",
+      "acceptedAnswers": [
+        "40320",
+        "40,320"
+      ],
+      "explanation": "COMPUTER 有 8 個不同字母，排列數為 8! = 40,320。",
+      "tags": [
+        "counting"
+      ],
+      "skill": "counting"
+    },
+    {
+      "id": "em-count-06",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "將 COMPUTER 的字母排列，若字母 C 和 O 必須相鄰且保持 CO 的順序，共有多少種排列？",
+      "choices": [
+        "7! = 5,040",
+        "8! = 40,320",
+        "2 × 7! = 10,080",
+        "6! = 720"
+      ],
+      "answer": 0,
+      "explanation": "把 CO 視為一個單位，與其餘 6 個字母共 7 個單位：7! = 5,040。",
+      "tags": [
+        "counting"
+      ],
+      "skill": "counting"
+    },
+    {
+      "id": "em-count-07",
+      "type": "single",
+      "difficulty": "hard",
+      "prompt": "從 8 人（A、B 及另外 6 人）中選 4 人組隊，若 A 和 B 必須同時被選或同時不被選，共有多少種隊伍？",
+      "choices": [
+        "15",
+        "30",
+        "55",
+        "70"
+      ],
+      "answer": 1,
+      "explanation": "包含 A、B 時，從其餘 6 人選 2 人：C(6,2)=15；都不包含時，從其餘 6 人選 4 人：C(6,4)=15。合計 30。",
+      "tags": [
+        "counting"
+      ],
+      "skill": "counting"
+    },
+    {
+      "id": "em-count-08",
+      "type": "tf",
+      "difficulty": "easy",
+      "prompt": "有 8 個人在 7 個星期幾中出生，必至少有 2 人在同一天出生。",
+      "answer": true,
+      "explanation": "鴿巢原理：8 個人放入 7 天，至少有一天有 2 人或以上。",
+      "tags": [
+        "counting"
+      ],
+      "skill": "counting"
+    },
+    {
+      "id": "em-graph-01",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "圖（graph）的 order 是指？",
+      "choices": [
+        "頂點（vertices）的數量",
+        "邊（edges）的數量",
+        "最大頂點的度數",
+        "連通分量的數量"
+      ],
+      "answer": 0,
+      "explanation": "圖的 order 是頂點數 |V|；邊數通常記作 |E|。",
+      "tags": [
+        "graph-theory"
+      ],
+      "skill": "graph-theory"
+    },
+    {
+      "id": "em-graph-02",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "完全圖 Kₙ 有多少條邊？",
+      "choices": [
+        "n²",
+        "n(n−1)/2",
+        "n(n+1)/2",
+        "n−1"
+      ],
+      "answer": 1,
+      "explanation": "Kₙ 的每一對頂點之間都有一條邊，共有 C(n,2) = n(n−1)/2 條。",
+      "tags": [
+        "graph-theory"
+      ],
+      "skill": "graph-theory"
+    },
+    {
+      "id": "em-graph-03",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "完全圖 K₅ 有多少條邊？",
+      "choices": [
+        "5",
+        "8",
+        "10",
+        "20"
+      ],
+      "answer": 2,
+      "explanation": "K₅ 的邊數為 5×4/2 = 10。",
+      "tags": [
+        "graph-theory"
+      ],
+      "skill": "graph-theory"
+    },
+    {
+      "id": "em-graph-04",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "若一個圖有 7 條邊，則所有頂點的度數之和是多少？",
+      "choices": [
+        "7",
+        "14",
+        "21",
+        "49"
+      ],
+      "answer": 1,
+      "explanation": "握手定理：度數之和等於邊數的兩倍，即 2 × 7 = 14。",
+      "tags": [
+        "graph-theory"
+      ],
+      "skill": "graph-theory"
+    },
+    {
+      "id": "em-graph-05",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "完全二分圖 K₃,₄ 有多少條邊？",
+      "choices": [
+        "7",
+        "10",
+        "12",
+        "24"
+      ],
+      "answer": 2,
+      "explanation": "K₃,₄ 的每一邊連接一邊的 3 個頂點與另一邊的 4 個頂點，共 3 × 4 = 12 條邊。",
+      "tags": [
+        "graph-theory"
+      ],
+      "skill": "graph-theory"
+    },
+    {
+      "id": "em-graph-06",
+      "type": "tf",
+      "difficulty": "medium",
+      "prompt": "四邊形循環圖 C₄ 是二分圖（bipartite graph）。",
+      "answer": true,
+      "explanation": "C₄ 可以分成兩組，每條邊都連接不同組，且沒有奇數長度的循環，因此是二分圖。",
+      "tags": [
+        "graph-theory"
+      ],
+      "skill": "graph-theory"
+    },
+    {
+      "id": "em-graph-07",
+      "type": "tf",
+      "difficulty": "medium",
+      "prompt": "三角形 K₃ 是二分圖。",
+      "answer": false,
+      "explanation": "K₃ 含有長度 3 的循環（奇數循環），因此不是二分圖。",
+      "tags": [
+        "graph-theory"
+      ],
+      "skill": "graph-theory"
+    },
+    {
+      "id": "em-graph-08",
+      "type": "single",
+      "difficulty": "hard",
+      "prompt": "對無向圖而言，其鄰接矩陣（adjacency matrix）具有什麼性質？",
+      "choices": [
+        "是對稱矩陣",
+        "對角線全為 1",
+        "一定不是方陣",
+        "每一列的和都為 0"
+      ],
+      "answer": 0,
+      "explanation": "無向圖中 u 與 v 相鄰等價於 v 與 u 相鄰，所以 Aᵢⱼ = Aⱼᵢ，矩陣對稱。",
+      "tags": [
+        "graph-theory"
+      ],
+      "skill": "graph-theory"
+    },
+    {
+      "id": "em-prob-01",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "投擲兩枚公平硬幣，樣本空間（sample space）是？",
+      "choices": [
+        "{H, T}",
+        "{HH, HT, TH, TT}",
+        "{HH, TT}",
+        "{H, T, HH, TT}"
+      ],
+      "answer": 1,
+      "explanation": "每枚硬幣有 H 或 T，兩枚共有 2 × 2 = 4 個有序結果。",
+      "tags": [
+        "probability-basics"
+      ],
+      "skill": "probability-basics"
+    },
+    {
+      "id": "em-prob-02",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "若事件 A 的機率為 P(A)，則其補集 Aᶜ 的機率是？",
+      "choices": [
+        "1 − P(A)",
+        "P(A)",
+        "1 + P(A)",
+        "P(A) − 1"
+      ],
+      "answer": 0,
+      "explanation": "A 與 Aᶜ 互斥且聯集為整個樣本空間，因此 P(Aᶜ) = 1 − P(A)。",
+      "tags": [
+        "probability-basics"
+      ],
+      "skill": "probability-basics"
+    },
+    {
+      "id": "em-prob-03",
+      "type": "fill",
+      "difficulty": "easy",
+      "prompt": "投擲一枚公平六面骰子，點數為奇數的機率 P(奇數) = ___。",
+      "acceptedAnswers": [
+        "1/2",
+        "0.5",
+        "0.50"
+      ],
+      "explanation": "奇數結果為 {1,3,5}，共 3 個，總結果 6 個，所以 3/6 = 1/2。",
+      "tags": [
+        "probability-basics"
+      ],
+      "skill": "probability-basics"
+    },
+    {
+      "id": "em-prob-04",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "投擲一枚公平六面骰子。設 A = 點數為偶數 = {2,4,6}，B = 點數大於 3 = {4,5,6}。P(A ∪ B) = ?",
+      "choices": [
+        "1/3",
+        "1/2",
+        "2/3",
+        "5/6"
+      ],
+      "answer": 2,
+      "explanation": "A ∪ B = {2,4,5,6}，共 4 個結果，所以 P(A ∪ B) = 4/6 = 2/3。",
+      "tags": [
+        "probability-basics"
+      ],
+      "skill": "probability-basics"
+    },
+    {
+      "id": "em-prob-05",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "承上題，P(A ∩ B) = ?",
+      "choices": [
+        "1/3",
+        "1/2",
+        "2/3",
+        "5/6"
+      ],
+      "answer": 0,
+      "explanation": "A ∩ B = {4,6}，共 2 個結果，所以 2/6 = 1/3。",
+      "tags": [
+        "probability-basics"
+      ],
+      "skill": "probability-basics"
+    },
+    {
+      "id": "em-prob-06",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "已知 P(A) = 0.4、P(B) = 0.5、P(A ∩ B) = 0.2，則 P(A ∪ B) = ?",
+      "choices": [
+        "0.5",
+        "0.6",
+        "0.7",
+        "0.9"
+      ],
+      "answer": 2,
+      "explanation": "加法公式：P(A ∪ B) = P(A) + P(B) − P(A ∩ B) = 0.4 + 0.5 − 0.2 = 0.7。",
+      "tags": [
+        "probability-basics"
+      ],
+      "skill": "probability-basics"
+    },
+    {
+      "id": "em-prob-07",
+      "type": "single",
+      "difficulty": "hard",
+      "prompt": "某學生修讀 Python 的機率為 0.28，修讀 C++ 的機率為 0.07，兩者都修讀的機率為 0.05。該學生兩者都不修讀的機率是？",
+      "choices": [
+        "0.30",
+        "0.65",
+        "0.70",
+        "0.75"
+      ],
+      "answer": 2,
+      "explanation": "先求 P(Python 或 C++) = 0.28 + 0.07 − 0.05 = 0.30；再取補集：1 − 0.30 = 0.70。",
+      "tags": [
+        "probability-basics"
+      ],
+      "skill": "probability-basics"
+    },
+    {
+      "id": "em-prob-08",
+      "type": "tf",
+      "difficulty": "medium",
+      "prompt": "若事件 A 和 B 互斥（mutually exclusive），則 P(A ∪ B) = P(A) + P(B)。",
+      "answer": true,
+      "explanation": "互斥表示 A ∩ B = ∅，所以 P(A ∩ B) = 0；由加法公式得 P(A ∪ B) = P(A) + P(B)。",
+      "tags": [
+        "probability-basics"
+      ],
+      "skill": "probability-basics"
+    },
+    {
+      "id": "em-cond-01",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "條件機率 P(E | F) 的定義是？",
+      "choices": [
+        "P(E ∩ F) / P(F)",
+        "P(E ∩ F) / P(E)",
+        "P(F) / P(E ∩ F)",
+        "P(E)P(F)"
+      ],
+      "answer": 0,
+      "explanation": "在已知 F 發生的條件下，樣本空間縮小到 F，因此 P(E | F) = P(E ∩ F) / P(F)。",
+      "tags": [
+        "conditional-probability"
+      ],
+      "skill": "conditional-probability"
+    },
+    {
+      "id": "em-cond-02",
+      "type": "fill",
+      "difficulty": "medium",
+      "prompt": "投擲一枚公平六面骰子。已知點數為奇數，P(點數為 5 | 奇數) = ___。",
+      "acceptedAnswers": [
+        "1/3",
+        "0.333",
+        "0.3333"
+      ],
+      "explanation": "在奇數 {1,3,5} 中，只有 5 符合，所以 P(5 | 奇數) = 1/3。",
+      "tags": [
+        "conditional-probability"
+      ],
+      "skill": "conditional-probability"
+    },
+    {
+      "id": "em-cond-03",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "投擲兩枚公平六面骰子，已知第一枚是 2，兩枚點數和為 4 的機率是？",
+      "choices": [
+        "1/6",
+        "1/11",
+        "1/12",
+        "1/36"
+      ],
+      "answer": 0,
+      "explanation": "已知 D₁=2，只需 D₂=2 一項，因此 P(D₁+D₂=4 | D₁=2) = 1/6。",
+      "tags": [
+        "conditional-probability"
+      ],
+      "skill": "conditional-probability"
+    },
+    {
+      "id": "em-cond-04",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "事件 A 與 B 相互獨立（independent）的條件是？",
+      "choices": [
+        "P(A ∩ B) = P(A)P(B)",
+        "P(A ∩ B) = 0",
+        "P(A | B) = P(B)",
+        "P(A ∪ B) = P(A) + P(B)"
+      ],
+      "answer": 0,
+      "explanation": "獨立表示 B 的發生不改變 A 的機率，等價於 P(A ∩ B) = P(A)P(B)（且 P(B) > 0 時 P(A | B) = P(A)）。",
+      "tags": [
+        "conditional-probability"
+      ],
+      "skill": "conditional-probability"
+    },
+    {
+      "id": "em-cond-05",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "貝葉斯定理（Bayes' theorem）可寫成？",
+      "choices": [
+        "P(A | B) = P(B | A)P(A) / P(B)",
+        "P(A | B) = P(A)P(B) / P(B | A)",
+        "P(A | B) = P(A ∩ B) / P(A)",
+        "P(A | B) = P(B) / P(A)"
+      ],
+      "answer": 0,
+      "explanation": "貝葉斯定理：P(A | B) = P(B | A)P(A) / P(B)，其中 P(B) > 0。",
+      "tags": [
+        "conditional-probability"
+      ],
+      "skill": "conditional-probability"
+    },
+    {
+      "id": "em-cond-06",
+      "type": "single",
+      "difficulty": "hard",
+      "prompt": "某疾病在人群中的患病率為 1%。檢測對患者的敏感度為 99%，對健康者的特異度為 99%。若某人檢測為陽性，他患病的機率最接近？",
+      "choices": [
+        "0.50",
+        "0.01",
+        "0.99",
+        "0.90"
+      ],
+      "answer": 0,
+      "explanation": "P(患病|陽性) = 0.01×0.99 / (0.01×0.99 + 0.99×0.01) = 0.0099 / 0.0198 = 0.5。低患病率使陽性預測值大幅下降。",
+      "tags": [
+        "conditional-probability"
+      ],
+      "skill": "conditional-probability"
+    },
+    {
+      "id": "em-cond-07",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "全機率公式（law of total probability）可寫成？",
+      "choices": [
+        "P(B) = P(B | A)P(A) + P(B | Aᶜ)P(Aᶜ)",
+        "P(B) = P(A | B)P(B) + P(A | Bᶜ)P(Bᶜ)",
+        "P(B) = P(A ∩ B) / P(A)",
+        "P(B) = P(A) + P(B) − P(A ∩ B)"
+      ],
+      "answer": 0,
+      "explanation": "以 A 和 Aᶜ 分割樣本空間：P(B) = P(B | A)P(A) + P(B | Aᶜ)P(Aᶜ)。",
+      "tags": [
+        "conditional-probability"
+      ],
+      "skill": "conditional-probability"
+    },
+    {
+      "id": "em-cond-08",
+      "type": "tf",
+      "difficulty": "hard",
+      "prompt": "若 A 和 B 互斥且 P(A) > 0、P(B) > 0，則 A 和 B 也相互獨立。",
+      "answer": false,
+      "explanation": "互斥時 P(A ∩ B) = 0，但獨立要求 P(A ∩ B) = P(A)P(B) > 0；兩者不可能同時成立。",
+      "tags": [
+        "conditional-probability"
+      ],
+      "skill": "conditional-probability"
+    },
+    {
+      "id": "em-dist-01",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "二項分佈（binomial distribution）中，n 次試驗成功 k 次的機率是？",
+      "choices": [
+        "C(n,k) pᵏ (1−p)ⁿ⁻ᵏ",
+        "C(n,k) (1−p)ᵏ pⁿ⁻ᵏ",
+        "e⁻λ λᵏ/k!",
+        "pᵏ (1−p)ⁿ"
+      ],
+      "answer": 0,
+      "explanation": "二項分佈的機率質量函數為 P(X=k) = C(n,k)pᵏ(1−p)ⁿ⁻ᵏ。",
+      "tags": [
+        "probability-distributions"
+      ],
+      "skill": "probability-distributions"
+    },
+    {
+      "id": "em-dist-02",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "若 X ~ Bin(n, p)，則 E[X] = ?",
+      "choices": [
+        "np",
+        "np(1−p)",
+        "p",
+        "n/p"
+      ],
+      "answer": 0,
+      "explanation": "二項分佈的期望值為 np。",
+      "tags": [
+        "probability-distributions"
+      ],
+      "skill": "probability-distributions"
+    },
+    {
+      "id": "em-dist-03",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "若 X ~ Bin(n, p)，則 Var(X) = ?",
+      "choices": [
+        "np",
+        "np(1−p)",
+        "p(1−p)",
+        "n²p(1−p)"
+      ],
+      "answer": 1,
+      "explanation": "二項分佈的變異數為 np(1−p)。",
+      "tags": [
+        "probability-distributions"
+      ],
+      "skill": "probability-distributions"
+    },
+    {
+      "id": "em-dist-04",
+      "type": "multi",
+      "difficulty": "easy",
+      "prompt": "下列哪些是泊松分佈（Poisson distribution）的正確性質？",
+      "choices": [
+        "平均數與變異數都等於 λ",
+        "P(X=k) = e⁻λ λᵏ/k!",
+        "它是連續型分佈",
+        "它描述固定時間或空間區間內的事件數"
+      ],
+      "answer": [
+        0,
+        1,
+        3
+      ],
+      "explanation": "泊松分佈描述固定區間內的事件數，是離散型，平均數與變異數皆為 λ，PMF 為 e⁻λ λᵏ/k!。",
+      "tags": [
+        "probability-distributions"
+      ],
+      "skill": "probability-distributions"
+    },
+    {
+      "id": "em-dist-05",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "二項分佈何時可用泊松分佈近似？",
+      "choices": [
+        "n 很大而 p 很小，且 λ = np",
+        "n 很小而 p 很大",
+        "p = 0.5 且 n 很小",
+        "只有 n = 1 時"
+      ],
+      "answer": 0,
+      "explanation": "當 n 很大、p 很小且 np 適中時，Bin(n,p) 可用 Poisson(λ=np) 近似。",
+      "tags": [
+        "probability-distributions"
+      ],
+      "skill": "probability-distributions"
+    },
+    {
+      "id": "em-dist-06",
+      "type": "tf",
+      "difficulty": "easy",
+      "prompt": "對任何連續型隨機變數 X 及任何實數 x，P(X = x) = 0。",
+      "answer": true,
+      "explanation": "連續型隨機變數在單點的機率為零，機率由區間上的面積（積分）計算。",
+      "tags": [
+        "probability-distributions"
+      ],
+      "skill": "probability-distributions"
+    },
+    {
+      "id": "em-dist-07",
+      "type": "fill",
+      "difficulty": "easy",
+      "prompt": "若 X ~ Uniform(0, 10)，則 E[X] = ___。",
+      "acceptedAnswers": [
+        "5",
+        "5.0"
+      ],
+      "explanation": "均勻分佈 [a,b] 的平均數為 (a+b)/2 = (0+10)/2 = 5。",
+      "tags": [
+        "probability-distributions"
+      ],
+      "skill": "probability-distributions"
+    },
+    {
+      "id": "em-dist-08",
+      "type": "tf",
+      "difficulty": "easy",
+      "prompt": "在常態分佈中，約 95% 的數值落在平均數 ± 2 個標準差之內。",
+      "answer": true,
+      "explanation": "常態分佈的 68–95–99.7 法則：約 95% 落在 μ ± 2σ。",
+      "tags": [
+        "probability-distributions"
+      ],
+      "skill": "probability-distributions"
+    },
+    {
+      "id": "em-dist-09",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "若 X 服從平均數 μ、標準差 σ 的常態分佈，標準化 z 分數為？",
+      "choices": [
+        "z = (x − μ) / σ",
+        "z = (μ − x) / σ",
+        "z = (x − σ) / μ",
+        "z = xσ − μ"
+      ],
+      "answer": 0,
+      "explanation": "標準化公式為 z = (x − μ)/σ，將 X 轉成標準常態分佈。",
+      "tags": [
+        "probability-distributions"
+      ],
+      "skill": "probability-distributions"
+    },
+    {
+      "id": "em-dist-10",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "若 T 服從速率參數為 λ 的指數分佈（exponential distribution），則 E[T] = ?",
+      "choices": [
+        "1/λ",
+        "λ",
+        "λ²",
+        "1/λ²"
+      ],
+      "answer": 0,
+      "explanation": "指數分佈的平均數為 1/λ，變異數為 1/λ²。",
+      "tags": [
+        "probability-distributions"
+      ],
+      "skill": "probability-distributions"
+    },
+    {
+      "id": "em-dist-11",
+      "type": "single",
+      "difficulty": "hard",
+      "prompt": "若 T 服從速率參數為 λ 的指數分佈，則 P(T > t) = ?",
+      "choices": [
+        "e⁻λᵗ",
+        "1 − e⁻λᵗ",
+        "λe⁻λᵗ",
+        "e⁻ᵗ/λ"
+      ],
+      "answer": 0,
+      "explanation": "指數分佈的存活函數（tail probability）為 P(T > t) = e⁻λᵗ。",
+      "tags": [
+        "probability-distributions"
+      ],
+      "skill": "probability-distributions"
+    },
+    {
+      "id": "em-rv-01",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "隨機變數（random variable）的定義是？",
+      "choices": [
+        "從樣本空間的每個結果對應到一個實數的函數",
+        "一個固定不變的常數",
+        "樣本空間中的一個事件",
+        "一組資料的平均數"
+      ],
+      "answer": 0,
+      "explanation": "隨機變數 X: Ω → ℝ 是把每個樣本結果映射到實數的函數。",
+      "tags": [
+        "random-variables"
+      ],
+      "skill": "random-variables"
+    },
+    {
+      "id": "em-rv-02",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "下列哪一項是連續型隨機變數的例子？",
+      "choices": [
+        "網路連線請求之間的時間（秒）",
+        "擲硬幣出現正面的次數",
+        "擲骰子的點數",
+        "網站每小時的訪客人數"
+      ],
+      "answer": 0,
+      "explanation": "時間可以取區間內任何實數，是連續型；其他選項都是可數的離散型。",
+      "tags": [
+        "random-variables"
+      ],
+      "skill": "random-variables"
+    },
+    {
+      "id": "em-rv-03",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "離散型隨機變數的機率質量函數（PMF）必須滿足？",
+      "choices": [
+        "p(x) ≥ 0 且 Σ p(x) = 1",
+        "p(x) ≥ 0 且 Σ p(x) = 0",
+        "p(x) 可以為負數",
+        "Σ p(x) 可以大於 1"
+      ],
+      "answer": 0,
+      "explanation": "PMF 的每個機率非負，且所有可能值的機率總和為 1。",
+      "tags": [
+        "random-variables"
+      ],
+      "skill": "random-variables"
+    },
+    {
+      "id": "em-rv-04",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "離散型隨機變數 X 的期望值 E[X] 定義為？",
+      "choices": [
+        "Σ x P(X = x)",
+        "Σ P(X = x)",
+        "Σ x² P(X = x)",
+        "1 / Σ P(X = x)"
+      ],
+      "answer": 0,
+      "explanation": "期望值是加權平均：E[X] = Σ x P(X = x)。",
+      "tags": [
+        "random-variables"
+      ],
+      "skill": "random-variables"
+    },
+    {
+      "id": "em-rv-05",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "變異數 Var(X) 的定義可寫成？",
+      "choices": [
+        "E[(X − μ)²] = E[X²] − μ²",
+        "E[X] − μ",
+        "E[X²] + μ²",
+        "sqrt(E[X²] − μ²)"
+      ],
+      "answer": 0,
+      "explanation": "Var(X) = E[(X − μ)²] = E[X²] − (E[X])²；標準差才是其平方根。",
+      "tags": [
+        "random-variables"
+      ],
+      "skill": "random-variables"
+    },
+    {
+      "id": "em-rv-06",
+      "type": "fill",
+      "difficulty": "medium",
+      "prompt": "設離散型隨機變數 X 的機率為 P(X=0)=0.6、P(X=1)=0.2、P(X=2)=0.1、P(X=3)=0.1。E[X] = ___。",
+      "acceptedAnswers": [
+        "0.7",
+        "7/10"
+      ],
+      "explanation": "E[X] = 0×0.6 + 1×0.2 + 2×0.1 + 3×0.1 = 0.7。",
+      "tags": [
+        "random-variables"
+      ],
+      "skill": "random-variables"
+    },
+    {
+      "id": "em-rv-07",
+      "type": "single",
+      "difficulty": "hard",
+      "prompt": "承上題，Var(X) = ?",
+      "choices": [
+        "1.01",
+        "0.7",
+        "1.5",
+        "0.49"
+      ],
+      "answer": 0,
+      "explanation": "E[X²] = 0×0.6 + 1×0.2 + 4×0.1 + 9×0.1 = 1.5；Var(X) = 1.5 − 0.7² = 1.5 − 0.49 = 1.01。",
+      "tags": [
+        "random-variables"
+      ],
+      "skill": "random-variables"
+    },
+    {
+      "id": "em-rv-08",
+      "type": "multi",
+      "difficulty": "easy",
+      "prompt": "關於累積分佈函數 CDF F(x) = P(X ≤ x)，下列哪些正確？",
+      "choices": [
+        "F 是非遞減函數",
+        "0 ≤ F(x) ≤ 1",
+        "F(∞) = 1",
+        "F(−∞) = 1"
+      ],
+      "answer": [
+        0,
+        1,
+        2
+      ],
+      "explanation": "CDF 的值在 0 與 1 之間、隨 x 增加而不下降，且 F(−∞)=0、F(∞)=1。",
+      "tags": [
+        "random-variables"
+      ],
+      "skill": "random-variables"
+    },
+    {
+      "id": "em-rv-09",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "若 Cov(X, Y) > 0，最合理的解讀是？",
+      "choices": [
+        "X 與 Y 傾向同時增加",
+        "X 與 Y 一定互斥",
+        "X 與 Y 沒有關係",
+        "Y 增加時 X 一定減少"
+      ],
+      "answer": 0,
+      "explanation": "協方差為正表示兩個變數傾向同向變動；但協方差的量級不易單獨解讀，相關性才是標準化版本。",
+      "tags": [
+        "random-variables"
+      ],
+      "skill": "random-variables"
+    },
+    {
+      "id": "em-rv-10",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "X 與 Y 的相關係數（correlation）比協方差（covariance）更易解讀，原因是？",
+      "choices": [
+        "相關性把協方差標準化到 −1 與 1 之間",
+        "相關性只適用於離散變數",
+        "相關性等於變異數",
+        "相關性永遠為正"
+      ],
+      "answer": 0,
+      "explanation": "相關係數 r = Cov(X,Y)/(σ_X σ_Y)，是協方差的標準化版本，範圍為 [−1,1]。",
+      "tags": [
+        "random-variables"
+      ],
+      "skill": "random-variables"
+    },
+    {
+      "id": "em-hyp-01",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "在假設檢定中，虛無假設 H₀ 通常代表？",
+      "choices": [
+        "沒有差異、沒有關聯或沒有效果",
+        "研究者最想證明的效果",
+        "樣本平均數本身",
+        "顯著水準 α"
+      ],
+      "answer": 0,
+      "explanation": "H₀ 通常表述「無差異／無效果」，而 H₁ 是研究者希望建立證據的假設。",
+      "tags": [
+        "hypothesis-testing"
+      ],
+      "skill": "hypothesis-testing"
+    },
+    {
+      "id": "em-hyp-02",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "p 值的正確意義是？",
+      "choices": [
+        "在 H₀ 為真的假設下，得到至少與觀察數據同等極端的結果的機率",
+        "H₀ 為真的機率",
+        "H₁ 為真的機率",
+        "樣本平均數等於 H₀ 的機率"
+      ],
+      "answer": 0,
+      "explanation": "p 值是在 H₀ 成立時，觀察到與樣本同等或更極端結果的機率，不是 H₀ 為真的機率。",
+      "tags": [
+        "hypothesis-testing"
+      ],
+      "skill": "hypothesis-testing"
+    },
+    {
+      "id": "em-hyp-03",
+      "type": "tf",
+      "difficulty": "easy",
+      "prompt": "使用 p 值法時，若 p 值 ≤ 顯著水準 α，則拒絕 H₀。",
+      "answer": true,
+      "explanation": "p 值法：p ≤ α 時拒絕 H₀；p > α 時不拒絕 H₀。",
+      "tags": [
+        "hypothesis-testing"
+      ],
+      "skill": "hypothesis-testing"
+    },
+    {
+      "id": "em-hyp-04",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "第一型錯誤（Type I error）是指？",
+      "choices": [
+        "拒絕了一個實際上為真的 H₀",
+        "沒有拒絕一個實際上為假的 H₀",
+        "接受了一個為真的 H₀",
+        "樣本量太小"
+      ],
+      "answer": 0,
+      "explanation": "第一型錯誤是「拒絕真 H₀」，其機率記為 α（假陽性）。",
+      "tags": [
+        "hypothesis-testing"
+      ],
+      "skill": "hypothesis-testing"
+    },
+    {
+      "id": "em-hyp-05",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "第二型錯誤（Type II error）是指？",
+      "choices": [
+        "沒有拒絕一個實際上為假的 H₀",
+        "拒絕了一個實際上為真的 H₀",
+        "接受了一個為假的 H₀",
+        "顯著水準設得太高"
+      ],
+      "answer": 0,
+      "explanation": "第二型錯誤是「未拒絕假 H₀」，其機率記為 β（假陰性）。",
+      "tags": [
+        "hypothesis-testing"
+      ],
+      "skill": "hypothesis-testing"
+    },
+    {
+      "id": "em-hyp-06",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "檢定力（power）與第二型錯誤機率 β 的關係是？",
+      "choices": [
+        "power = 1 − β",
+        "power = β",
+        "power = α + β",
+        "power = 1 − α"
+      ],
+      "answer": 0,
+      "explanation": "檢定力是正確拒絕假 H₀ 的機率，等於 1 − β。",
+      "tags": [
+        "hypothesis-testing"
+      ],
+      "skill": "hypothesis-testing"
+    },
+    {
+      "id": "em-hyp-07",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "當母體標準差 σ 已知時，檢定母體平均數的 z 統計量為？",
+      "choices": [
+        "(x̄ − μ₀) / (σ / √n)",
+        "(x̄ − μ₀) / σ",
+        "(μ₀ − x̄) / (σ / √n)",
+        "(x̄ − σ) / √n"
+      ],
+      "answer": 0,
+      "explanation": "樣本平均數的標準誤為 σ/√n，因此 z = (x̄ − μ₀)/(σ/√n)。",
+      "tags": [
+        "hypothesis-testing"
+      ],
+      "skill": "hypothesis-testing"
+    },
+    {
+      "id": "em-hyp-08",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "信賴區間（confidence interval）的一般形式是？",
+      "choices": [
+        "點估計 ± 誤差界限",
+        "點估計 × 誤差界限",
+        "點估計 / 顯著水準",
+        "母體參數 ± 標準差"
+      ],
+      "answer": 0,
+      "explanation": "信賴區間 = 點估計 ± 誤差界限，其中誤差界限 = 臨界值 × 標準誤。",
+      "tags": [
+        "hypothesis-testing"
+      ],
+      "skill": "hypothesis-testing"
+    },
+    {
+      "id": "em-hyp-09",
+      "type": "single",
+      "difficulty": "hard",
+      "prompt": "關於 95% 信賴區間，下列哪一項解釋正確？",
+      "choices": [
+        "若重複抽樣很多次，約 95% 的區間會包含真實參數",
+        "有 95% 機率該參數落在這個特定區間內",
+        "有 95% 資料落在這個區間內",
+        "檢定力為 95%"
+      ],
+      "answer": 0,
+      "explanation": "95% 是長期覆蓋率：重複抽樣並以相同方法建構區間，約 95% 的區間會涵蓋真實參數；不是針對單一區間的事後機率。",
+      "tags": [
+        "hypothesis-testing"
+      ],
+      "skill": "hypothesis-testing"
+    },
+    {
+      "id": "em-hyp-10",
+      "type": "fill",
+      "difficulty": "hard",
+      "prompt": "IQ 分數服從 N(100, 15)。抽取 n = 9 的樣本，樣本平均數 x̄ = 112.8。檢定 H₀: μ = 100 的 z 統計量 = ___。",
+      "acceptedAnswers": [
+        "2.56"
+      ],
+      "explanation": "z = (112.8 − 100) / (15/√9) = 12.8 / 5 = 2.56。",
+      "tags": [
+        "hypothesis-testing"
+      ],
+      "skill": "hypothesis-testing"
+    },
+    {
+      "id": "em-reg-01",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "最小平方法（least squares）選出的迴歸線，最小化的是？",
+      "choices": [
+        "殘差平方和 Σ(yᵢ − ŷᵢ)²",
+        "殘差的絕對值之和",
+        "所有 y 的總和",
+        "斜率的平方"
+      ],
+      "answer": 0,
+      "explanation": "最小平方迴歸線使所有觀察點到直線的垂直距離平方和最小。",
+      "tags": [
+        "regression"
+      ],
+      "skill": "regression"
+    },
+    {
+      "id": "em-reg-02",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "觀察值 yᵢ 與預測值 ŷᵢ 的殘差（residual）是？",
+      "choices": [
+        "yᵢ − ŷᵢ",
+        "ŷᵢ − yᵢ",
+        "yᵢ × ŷᵢ",
+        "yᵢ / ŷᵢ"
+      ],
+      "answer": 0,
+      "explanation": "殘差定義為觀察值減去預測值：yᵢ − ŷᵢ。",
+      "tags": [
+        "regression"
+      ],
+      "skill": "regression"
+    },
+    {
+      "id": "em-reg-03",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "在簡單線性迴歸 ŷ = a + bx 中，斜率 b 的意義是？",
+      "choices": [
+        "x 每增加 1 單位，平均而言 y 的預測值會增加 b",
+        "x = 0 時的 y 值",
+        "y 的平均值",
+        "相關係數"
+      ],
+      "answer": 0,
+      "explanation": "斜率 b 表示 x 增加一個單位時，預測 y 的平均變化量；截距 a 才是 x = 0 時的預測值。",
+      "tags": [
+        "regression"
+      ],
+      "skill": "regression"
+    },
+    {
+      "id": "em-reg-04",
+      "type": "single",
+      "difficulty": "easy",
+      "prompt": "皮爾森相關係數 r 的取值範圍是？",
+      "choices": [
+        "−1 ≤ r ≤ 1",
+        "0 ≤ r ≤ 1",
+        "−∞ < r < ∞",
+        "r > 0"
+      ],
+      "answer": 0,
+      "explanation": "相關係數標準化後介於 −1 與 1 之間；正負號表示方向，絕對值表示強度。",
+      "tags": [
+        "regression"
+      ],
+      "skill": "regression"
+    },
+    {
+      "id": "em-reg-05",
+      "type": "tf",
+      "difficulty": "easy",
+      "prompt": "把迴歸模型外推到訓練資料範圍以外（extrapolation）通常是有風險的。",
+      "answer": true,
+      "explanation": "外推時模型關係可能已改變，預測可能非常不可靠。",
+      "tags": [
+        "regression"
+      ],
+      "skill": "regression"
+    },
+    {
+      "id": "em-reg-06",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "下列哪一項可能對迴歸係數造成不成比例的影響？",
+      "choices": [
+        "極端離群值（outlier／high-leverage point）",
+        "把 y 變數改名",
+        "增加更多相同的數據點",
+        "使用較小的座標軸字體"
+      ],
+      "answer": 0,
+      "explanation": "離群值或高槓桿點可能強烈拉扯最小平方迴歸線，改變係數。",
+      "tags": [
+        "regression"
+      ],
+      "skill": "regression"
+    },
+    {
+      "id": "em-reg-07",
+      "type": "fill",
+      "difficulty": "medium",
+      "prompt": "若迴歸方程式為 ŷ = 16.9 + 8.3x，當 x = 7 時，ŷ = ___。",
+      "acceptedAnswers": [
+        "75",
+        "75.0"
+      ],
+      "explanation": "ŷ = 16.9 + 8.3 × 7 = 16.9 + 58.1 = 75.0。",
+      "tags": [
+        "regression"
+      ],
+      "skill": "regression"
+    },
+    {
+      "id": "em-reg-08",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "某模型訓練時間的迴歸式為 ŷ = 44.84 + 0.0568x，其中 x 是參數數量。當 x = 400 時，預測時間約為？",
+      "choices": [
+        "67.56 秒",
+        "60.00 秒",
+        "90.28 秒",
+        "400.00 秒"
+      ],
+      "answer": 0,
+      "explanation": "ŷ = 44.84 + 0.0568 × 400 = 44.84 + 22.72 = 67.56。",
+      "tags": [
+        "regression"
+      ],
+      "skill": "regression"
+    },
+    {
+      "id": "em-reg-09",
+      "type": "single",
+      "difficulty": "hard",
+      "prompt": "多元迴歸中，若預測變數之間存在高度相關（multicollinearity），可能造成什麼問題？",
+      "choices": [
+        "係數的解釋變得不穩定、難以單獨解讀",
+        "模型一定變成非線性",
+        "相關係數變成負數",
+        "殘差一定為零"
+      ],
+      "answer": 0,
+      "explanation": "共線性使個別係數的估計不穩定，難以判斷單一變數的效果；通常需要檢查 VIF 或移除高度相關的變數。",
+      "tags": [
+        "regression"
+      ],
+      "skill": "regression"
+    },
+    {
+      "id": "em-reg-10",
+      "type": "single",
+      "difficulty": "medium",
+      "prompt": "「迴歸」與「相關」的主要差別是？",
+      "choices": [
+        "迴歸用來預測或建模一個變數如何隨另一個變數變化；相關只用來衡量關係的強度與方向",
+        "相關可以用來預測，迴歸不能",
+        "迴歸的係數範圍是 −1 到 1，相關不是",
+        "兩者完全相同"
+      ],
+      "answer": 0,
+      "explanation": "相關衡量兩個變數的線性關係強度與方向；迴歸建立方程，用於預測與解釋變數的影響。",
+      "tags": [
+        "regression"
+      ],
+      "skill": "regression"
+    }
+  ],
+  "focusGroups": [],
+  "references": []
+}

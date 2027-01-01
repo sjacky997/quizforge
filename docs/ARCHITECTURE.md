@@ -252,10 +252,10 @@ const packModules = import.meta.glob<{ default: unknown }>('./packs/*.json', {
 所有 base pack 與 translation overlay 目前都以 `eager: true` 打包，因為：
 
 - 首頁卡片需要每科的題數、題型與 focus 標籤。
-- 現階段只有一個學科、一個英文翻譯。
+- 目前有兩個學科（滲透測試與工程數學），各有英文翻譯。
 - 設定簡單，不會出現載入時的閃爍或 Suspense 邊界。
 
-代價是 JS 約 798 KB（gzip 250 KB），其中大多數是 823 題的中文 base pack 與英文 overlay。若未來有更多大型學科或語言，應改成：
+代價是 JS 約 864 KB（gzip 271 KB），其中大多數是滲透測試 823 題與工程數學 105 題的中文 base pack 與英文 overlay。若未來有更多大型學科或語言，應改成：
 
 - 首頁只讀小型的 `subject-summary.json` / metadata；
 - 進入 `#/<id>` 時才動態 import 該 pack 與目前語言的 translation；

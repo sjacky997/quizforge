@@ -1,0 +1,960 @@
+{
+  "schemaVersion": 1,
+  "locale": "en",
+  "subjectId": "engineering-math",
+  "title": "Engineering Math I Quiz Bank",
+  "shortTitle": "Engineering Math I",
+  "tagline": "Propositional logic · Sets and counting · Graph theory · Probability and statistics",
+  "description": "Multiple-choice, true/false, multi-select and fill-in practice for 03MSA4002 Engineering Math I: logic, sets, counting, graph theory, probability, random variables, hypothesis testing and regression.",
+  "sourceNote": "Compiled from lecture slides, exercises and quiz solutions for 03MSA4002 Engineering Math I",
+  "difficulties": {
+    "easy": {
+      "label": "Easy",
+      "tag": "EASY",
+      "description": "Definitions, formula application and one-step calculations"
+    },
+    "medium": {
+      "label": "Medium",
+      "tag": "MEDIUM",
+      "description": "Multi-step reasoning, conditional probability, counting and graph judgements"
+    },
+    "hard": {
+      "label": "Hard",
+      "tag": "HARD",
+      "description": "Combined calculations, proof-style reasoning and common traps"
+    },
+    "mixed": {
+      "label": "Mixed",
+      "tag": "MIXED",
+      "description": "Random mixture of all three difficulties"
+    }
+  },
+  "focusGroups": {},
+  "references": {},
+  "questions": {
+    "em-logic1-01": {
+      "prompt": "Which of the following is a proposition?",
+      "choices": [
+        "Sit down.",
+        "x > 1.",
+        "2 + 2 = 4.",
+        "What time is it?"
+      ],
+      "explanation": "A proposition is a declarative statement that is objectively true or false. Commands, questions, and statements with unspecified variables are not propositions."
+    },
+    "em-logic1-02": {
+      "prompt": "Which of the following is NOT a proposition?",
+      "choices": [
+        "Paris is in France.",
+        "5 is odd.",
+        "x is even.",
+        "2 + 2 = 4."
+      ],
+      "explanation": "\"x is even\" depends on the value of x, so it is not a proposition until x is specified."
+    },
+    "em-logic1-03": {
+      "prompt": "The truth value of the proposition `5 + 2 = 8` is True.",
+      "explanation": "Since 5 + 2 = 7, the proposition \"5 + 2 = 8\" is false; it is still a proposition."
+    },
+    "em-logic1-04": {
+      "prompt": "Let p be true and q be false. What is the truth value of `p ⊕ q`?",
+      "choices": [
+        "True",
+        "False",
+        "Both p and q are true",
+        "Cannot be determined"
+      ],
+      "explanation": "Exclusive OR (XOR) is true exactly when one operand is true and the other is false."
+    },
+    "em-logic1-05": {
+      "prompt": "Let p and q both be true. What is the truth value of `¬(p ∧ ¬q)`?",
+      "choices": [
+        "True",
+        "False",
+        "Both p and q are true",
+        "Cannot be determined"
+      ],
+      "explanation": "¬q is false, so p ∧ ¬q is false; its negation is true."
+    },
+    "em-logic1-06": {
+      "prompt": "Which connective is true exactly when both propositions are true?",
+      "choices": [
+        "Conjunction (AND)",
+        "Disjunction (OR)",
+        "Exclusive disjunction (XOR)",
+        "Implication (→)"
+      ],
+      "explanation": "The conjunction p ∧ q is true only when both p and q are true."
+    },
+    "em-logic1-07": {
+      "prompt": "In ordinary language, \"soup or salad comes with the pasta\" usually means which kind of OR?",
+      "choices": [
+        "Inclusive OR",
+        "Exclusive OR",
+        "AND",
+        "Biconditional (↔)"
+      ],
+      "explanation": "You cannot receive both soup and salad, so only one can be chosen; this is exclusive OR."
+    },
+    "em-logic1-08": {
+      "prompt": "Which of the following are propositions?",
+      "choices": [
+        "2 is prime.",
+        "Do your homework.",
+        "x + y = 5.",
+        "Paris is in France."
+      ],
+      "explanation": "\"2 is prime\" and \"Paris is in France\" have objective truth values; commands and statements with unspecified variables are not propositions."
+    },
+    "em-logic2-01": {
+      "prompt": "The implication `p → q` is false only in which case?",
+      "choices": [
+        "p true, q true",
+        "p true, q false",
+        "p false, q true",
+        "p false, q false"
+      ],
+      "explanation": "An implication is false only when the premise is true and the conclusion is false (T → F)."
+    },
+    "em-logic2-02": {
+      "prompt": "What is the converse of `p → q`?",
+      "choices": [
+        "q → p",
+        "¬q → ¬p",
+        "¬p → ¬q",
+        "p ↔ q"
+      ],
+      "explanation": "Swapping the hypothesis and conclusion gives the converse q → p."
+    },
+    "em-logic2-03": {
+      "prompt": "What is the contrapositive of `p → q`?",
+      "choices": [
+        "q → p",
+        "¬q → ¬p",
+        "¬p → ¬q",
+        "p ↔ q"
+      ],
+      "explanation": "The contrapositive is ¬q → ¬p, which is logically equivalent to the original implication."
+    },
+    "em-logic2-04": {
+      "prompt": "By De Morgan's law, `¬(p ∧ q)` is equivalent to?",
+      "choices": [
+        "¬p ∨ ¬q",
+        "¬p ∧ ¬q",
+        "p ∨ q",
+        "p ∧ ¬q"
+      ],
+      "explanation": "De Morgan's law: ¬(p ∧ q) ≡ ¬p ∨ ¬q."
+    },
+    "em-logic2-05": {
+      "prompt": "Which of the following is a tautology?",
+      "choices": [
+        "p ∨ ¬p",
+        "p ∧ ¬p",
+        "p → ¬p",
+        "p ↔ ¬p"
+      ],
+      "explanation": "p ∨ ¬p is true for every truth value of p; p ∧ ¬p is a contradiction."
+    },
+    "em-logic2-06": {
+      "prompt": "When is the biconditional `p ↔ q` true?",
+      "choices": [
+        "p and q have the same truth value",
+        "Both p and q are true",
+        "At least one of p or q is true",
+        "p is false and q is true"
+      ],
+      "explanation": "p ↔ q is equivalent to (p → q) ∧ (q → p), so it is true when p and q have the same truth value."
+    },
+    "em-logic2-07": {
+      "prompt": "Given that `P → Q` is true and `¬Q` is true, what can be concluded?",
+      "choices": [
+        "¬P",
+        "P",
+        "Q",
+        "¬P → Q"
+      ],
+      "explanation": "This is modus tollens: P → Q and ¬Q imply ¬P."
+    },
+    "em-logic2-08": {
+      "prompt": "Which of the following are logically equivalent to `p → q`?",
+      "choices": [
+        "¬q → ¬p",
+        "¬p ∨ q",
+        "q → p",
+        "p ∨ ¬q"
+      ],
+      "explanation": "The contrapositive is equivalent to the original implication, and p → q ≡ ¬p ∨ q."
+    },
+    "em-pred-01": {
+      "prompt": "Let P(x) be \"x > 1\" over the integers. P(3) is true.",
+      "explanation": "Substituting x = 3 gives 3 > 1, which is true."
+    },
+    "em-pred-02": {
+      "prompt": "Which quantifier means \"at least one\"?",
+      "choices": [
+        "∀",
+        "∃",
+        "¬",
+        "→"
+      ],
+      "explanation": "The existential quantifier ∃ means there exists at least one element satisfying the predicate."
+    },
+    "em-pred-03": {
+      "prompt": "Let B(x) mean \"x is a bird\" and A(x) mean \"x is angry\". \"Some birds are angry\" can be written as?",
+      "choices": [
+        "∃x (B(x) ∧ A(x))",
+        "∀x (B(x) → A(x))",
+        "∃x (B(x) → A(x))",
+        "∀x (B(x) ∧ A(x))"
+      ],
+      "explanation": "\"Some\" uses ∃, and the object must be both a bird and angry, so use conjunction ∧."
+    },
+    "em-pred-04": {
+      "prompt": "Let S(x) mean \"x is a student\" and M(x) mean \"x studies mathematics\". \"All students study mathematics\" can be written as?",
+      "choices": [
+        "∀x (S(x) → M(x))",
+        "∀x (S(x) ∧ M(x))",
+        "∃x (S(x) → M(x))",
+        "∃x (S(x) ∧ M(x))"
+      ],
+      "explanation": "\"All\" uses ∀; with a restricted domain, use implication to mean \"if a person is a student, then they study mathematics\"."
+    },
+    "em-pred-05": {
+      "prompt": "What is the negation of `∀x P(x)`?",
+      "choices": [
+        "∃x ¬P(x)",
+        "∀x ¬P(x)",
+        "∃x P(x)",
+        "¬∃x P(x)"
+      ],
+      "explanation": "The negation of a universal statement is that a counterexample exists: ∃x ¬P(x)."
+    },
+    "em-pred-06": {
+      "prompt": "What is the negation of `∃x P(x)`?",
+      "choices": [
+        "∀x ¬P(x)",
+        "∃x ¬P(x)",
+        "∀x P(x)",
+        "¬∀x P(x)"
+      ],
+      "explanation": "The negation of an existential statement is that no element satisfies it: ∀x ¬P(x)."
+    },
+    "em-pred-07": {
+      "prompt": "Let Love(x, y) mean \"x loves y\". \"Someone loves everyone\" can be written as?",
+      "choices": [
+        "∃x ∀y Love(x, y)",
+        "∀x ∃y Love(x, y)",
+        "∃y ∀x Love(x, y)",
+        "∀y ∃x Love(x, y)"
+      ],
+      "explanation": "There exists a person x such that for every y, Love(x, y) holds."
+    },
+    "em-pred-08": {
+      "prompt": "Let P(x) be \"x² > x\" over the integers. What is the truth value of P(1)? (True / False)",
+      "explanation": "1² = 1, and 1 > 1 is false, so P(1) is False."
+    },
+    "em-sets-01": {
+      "prompt": "Let H = {0,1,2,3,4,5,6,7,8,9,a,b,c,d,e,f} be the set of hexadecimal digits. Which statement is correct?",
+      "choices": [
+        "6 ∈ H",
+        "h ∈ H",
+        "a70e ∈ H",
+        "|H| = 15"
+      ],
+      "explanation": "H contains 0–9 and a–f; 6 is an element. h is not in the set, a70e is a multi-character number rather than a digit, and |H| = 16."
+    },
+    "em-sets-02": {
+      "prompt": "For the hexadecimal digit set H = {0,1,2,3,4,5,6,7,8,9,a,b,c,d,e,f}, the cardinality |H| = ___.",
+      "explanation": "H has 10 digits (0–9) and 6 letters (a–f), so it has 16 elements."
+    },
+    "em-sets-03": {
+      "prompt": "If |A| = 4, how many subsets (the power set) does A have?",
+      "choices": [
+        "8",
+        "12",
+        "16",
+        "32"
+      ],
+      "explanation": "A set with n elements has 2ⁿ subsets, so 2⁴ = 16."
+    },
+    "em-sets-04": {
+      "prompt": "If set A has 127 proper subsets, what is |A|?",
+      "choices": [
+        "6",
+        "7",
+        "8",
+        "127"
+      ],
+      "explanation": "The number of proper subsets is 2ⁿ − 1. Since 2⁷ − 1 = 127, |A| = 7."
+    },
+    "em-sets-05": {
+      "prompt": "Let A = {1,3,5,7}, B = {2,4,6,8}, C = {1,2,3,4,5}. A ∪ C = ?",
+      "choices": [
+        "{1,2,3,4,5,7}",
+        "{1,2,3,4,5}",
+        "{2,4,6,8}",
+        "{1,3,5,7}"
+      ],
+      "explanation": "The union contains every element in A or C: {1,2,3,4,5,7}."
+    },
+    "em-sets-06": {
+      "prompt": "Let A = {1,3,5,7}, B = {2,4,6,8}, C = {1,2,3,4,5}. A − C = ?",
+      "choices": [
+        "{7}",
+        "{1,3,5}",
+        "{2,4,6,8}",
+        "∅"
+      ],
+      "explanation": "A − C contains elements in A but not in C; only 7 remains."
+    },
+    "em-sets-07": {
+      "prompt": "For every set A, ∅ ⊆ A is true.",
+      "explanation": "The empty set is a subset of every set because it has no elements to check."
+    },
+    "em-sets-08": {
+      "prompt": "Which of the following statements are true?",
+      "choices": [
+        "{1,2} ∈ {1,{1,2}}",
+        "{1,2} ⊆ {1,{1,2}}",
+        "∅ ∈ ∅",
+        "∅ ⊆ {∅}"
+      ],
+      "explanation": "{1,2} is an element of the outer set but not a subset (2 is not an element of the outer set); ∅ is not an element of ∅, but ∅ is a subset of every set."
+    },
+    "em-count-01": {
+      "prompt": "There are 14 kinds of donuts and 16 kinds of hot dogs. If you may choose only one kind of food, how many options are there?",
+      "choices": [
+        "14",
+        "16",
+        "30",
+        "224"
+      ],
+      "explanation": "Addition principle: 14 + 16 = 30."
+    },
+    "em-count-02": {
+      "prompt": "A license plate consists of 2 letters followed by 3 digits; letters and digits may repeat. How many different plates are possible?",
+      "choices": [
+        "26² × 10³ = 676,000",
+        "26 × 10³ = 26,000",
+        "26² × 9 × 10² = 608,400",
+        "26³ × 10³ = 17,576,000"
+      ],
+      "explanation": "There are 26 choices for each letter and 10 choices for each digit, so 26² × 10³ = 676,000 by the multiplication principle."
+    },
+    "em-count-03": {
+      "prompt": "How many three-digit integers from 100 to 999 are divisible by 5?",
+      "choices": [
+        "90",
+        "180",
+        "200",
+        "450"
+      ],
+      "explanation": "A number divisible by 5 ends in 0 or 5. For each hundred there are 10 tens and 2 units choices, giving 9 × 10 × 2 = 180."
+    },
+    "em-count-04": {
+      "prompt": "How many three-digit integers do not contain the digit 4?",
+      "choices": [
+        "648",
+        "729",
+        "800",
+        "900"
+      ],
+      "explanation": "The hundreds digit can be 1–9 except 4: 8 choices; tens and units can each be 0–9 except 4: 9 choices each. 8 × 9 × 9 = 648."
+    },
+    "em-count-05": {
+      "prompt": "How many arrangements are there of all letters in the word COMPUTER (all letters are distinct)? ___",
+      "explanation": "COMPUTER has 8 distinct letters, so the number of arrangements is 8! = 40,320."
+    },
+    "em-count-06": {
+      "prompt": "How many arrangements of COMPUTER have C and O adjacent and in the order CO?",
+      "choices": [
+        "7! = 5,040",
+        "8! = 40,320",
+        "2 × 7! = 10,080",
+        "6! = 720"
+      ],
+      "explanation": "Treat CO as one block, giving 7 units in total: 7! = 5,040."
+    },
+    "em-count-07": {
+      "prompt": "A 4-person team is chosen from 8 people (A, B, and 6 others). If A and B must be chosen together or not at all, how many teams are possible?",
+      "choices": [
+        "15",
+        "30",
+        "55",
+        "70"
+      ],
+      "explanation": "If A and B are included, choose 2 of the other 6: C(6,2)=15. If excluded, choose 4 of the other 6: C(6,4)=15. Total 30."
+    },
+    "em-count-08": {
+      "prompt": "With 8 people and 7 days of the week, at least 2 people must share a birthday weekday.",
+      "explanation": "By the pigeonhole principle, 8 people assigned to 7 days means some day has at least 2 people."
+    },
+    "em-graph-01": {
+      "prompt": "What does the order of a graph refer to?",
+      "choices": [
+        "The number of vertices",
+        "The number of edges",
+        "The maximum degree",
+        "The number of connected components"
+      ],
+      "explanation": "The order of a graph is its number of vertices |V|; the number of edges is |E|."
+    },
+    "em-graph-02": {
+      "prompt": "How many edges does the complete graph Kₙ have?",
+      "choices": [
+        "n²",
+        "n(n−1)/2",
+        "n(n+1)/2",
+        "n−1"
+      ],
+      "explanation": "Every pair of vertices in Kₙ is joined by an edge, giving C(n,2) = n(n−1)/2 edges."
+    },
+    "em-graph-03": {
+      "prompt": "How many edges does the complete graph K₅ have?",
+      "choices": [
+        "5",
+        "8",
+        "10",
+        "20"
+      ],
+      "explanation": "K₅ has 5×4/2 = 10 edges."
+    },
+    "em-graph-04": {
+      "prompt": "If a graph has 7 edges, what is the sum of the degrees of all its vertices?",
+      "choices": [
+        "7",
+        "14",
+        "21",
+        "49"
+      ],
+      "explanation": "The handshaking lemma says the sum of degrees is twice the number of edges: 2 × 7 = 14."
+    },
+    "em-graph-05": {
+      "prompt": "How many edges does the complete bipartite graph K₃,₄ have?",
+      "choices": [
+        "7",
+        "10",
+        "12",
+        "24"
+      ],
+      "explanation": "Every edge connects one of the 3 vertices on one side to one of the 4 on the other: 3 × 4 = 12 edges."
+    },
+    "em-graph-06": {
+      "prompt": "The 4-cycle C₄ is a bipartite graph.",
+      "explanation": "C₄ can be partitioned into two sides with every edge crossing between them; it has no odd cycle, so it is bipartite."
+    },
+    "em-graph-07": {
+      "prompt": "The triangle K₃ is bipartite.",
+      "explanation": "K₃ contains a 3-cycle (an odd cycle), so it is not bipartite."
+    },
+    "em-graph-08": {
+      "prompt": "Which property does the adjacency matrix of an undirected graph have?",
+      "choices": [
+        "It is symmetric",
+        "Its diagonal is all 1s",
+        "It is not necessarily square",
+        "Every row sums to 0"
+      ],
+      "explanation": "In an undirected graph, u is adjacent to v iff v is adjacent to u, so Aᵢⱼ = Aⱼᵢ and the matrix is symmetric."
+    },
+    "em-prob-01": {
+      "prompt": "The sample space for tossing two fair coins is?",
+      "choices": [
+        "{H, T}",
+        "{HH, HT, TH, TT}",
+        "{HH, TT}",
+        "{H, T, HH, TT}"
+      ],
+      "explanation": "Each coin has H or T, giving 2 × 2 = 4 ordered outcomes."
+    },
+    "em-prob-02": {
+      "prompt": "If event A has probability P(A), what is the probability of its complement Aᶜ?",
+      "choices": [
+        "1 − P(A)",
+        "P(A)",
+        "1 + P(A)",
+        "P(A) − 1"
+      ],
+      "explanation": "A and Aᶜ are disjoint and together cover the sample space, so P(Aᶜ) = 1 − P(A)."
+    },
+    "em-prob-03": {
+      "prompt": "A fair six-sided die is rolled. P(odd) = ___.",
+      "explanation": "The odd outcomes are {1,3,5}, 3 out of 6, so P(odd) = 3/6 = 1/2."
+    },
+    "em-prob-04": {
+      "prompt": "A fair six-sided die is rolled. Let A = even = {2,4,6} and B = greater than 3 = {4,5,6}. P(A ∪ B) = ?",
+      "choices": [
+        "1/3",
+        "1/2",
+        "2/3",
+        "5/6"
+      ],
+      "explanation": "A ∪ B = {2,4,5,6}, which has 4 outcomes, so P(A ∪ B) = 4/6 = 2/3."
+    },
+    "em-prob-05": {
+      "prompt": "Using the same events A = {2,4,6} and B = {4,5,6}, P(A ∩ B) = ?",
+      "choices": [
+        "1/3",
+        "1/2",
+        "2/3",
+        "5/6"
+      ],
+      "explanation": "A ∩ B = {4,6}, so P(A ∩ B) = 2/6 = 1/3."
+    },
+    "em-prob-06": {
+      "prompt": "Given P(A) = 0.4, P(B) = 0.5, P(A ∩ B) = 0.2, P(A ∪ B) = ?",
+      "choices": [
+        "0.5",
+        "0.6",
+        "0.7",
+        "0.9"
+      ],
+      "explanation": "Addition rule: P(A ∪ B) = P(A) + P(B) − P(A ∩ B) = 0.4 + 0.5 − 0.2 = 0.7."
+    },
+    "em-prob-07": {
+      "prompt": "A student takes Python with probability 0.28, C++ with probability 0.07, and both with probability 0.05. The probability of taking neither is?",
+      "choices": [
+        "0.30",
+        "0.65",
+        "0.70",
+        "0.75"
+      ],
+      "explanation": "First P(Python or C++) = 0.28 + 0.07 − 0.05 = 0.30; then take the complement: 1 − 0.30 = 0.70."
+    },
+    "em-prob-08": {
+      "prompt": "If events A and B are mutually exclusive, then P(A ∪ B) = P(A) + P(B).",
+      "explanation": "Mutually exclusive means A ∩ B = ∅, so P(A ∩ B) = 0; the addition rule gives P(A ∪ B) = P(A) + P(B)."
+    },
+    "em-cond-01": {
+      "prompt": "What is the definition of conditional probability P(E | F)?",
+      "choices": [
+        "P(E ∩ F) / P(F)",
+        "P(E ∩ F) / P(E)",
+        "P(F) / P(E ∩ F)",
+        "P(E)P(F)"
+      ],
+      "explanation": "Given that F occurred, the sample space shrinks to F, so P(E | F) = P(E ∩ F) / P(F)."
+    },
+    "em-cond-02": {
+      "prompt": "A fair six-sided die is rolled. Given that the result is odd, P(5 | odd) = ___.",
+      "explanation": "Among the odd outcomes {1,3,5}, only 5 qualifies, so P(5 | odd) = 1/3."
+    },
+    "em-cond-03": {
+      "prompt": "Two fair six-sided dice are rolled. Given that the first die is 2, the probability that the sum is 4 is?",
+      "choices": [
+        "1/6",
+        "1/11",
+        "1/12",
+        "1/36"
+      ],
+      "explanation": "Given D₁=2, only D₂=2 gives a sum of 4, so the probability is 1/6."
+    },
+    "em-cond-04": {
+      "prompt": "Events A and B are independent if?",
+      "choices": [
+        "P(A ∩ B) = P(A)P(B)",
+        "P(A ∩ B) = 0",
+        "P(A | B) = P(B)",
+        "P(A ∪ B) = P(A) + P(B)"
+      ],
+      "explanation": "Independence means B does not change the probability of A, equivalently P(A ∩ B) = P(A)P(B) (and P(A | B) = P(A) when P(B) > 0)."
+    },
+    "em-cond-05": {
+      "prompt": "Bayes' theorem can be written as?",
+      "choices": [
+        "P(A | B) = P(B | A)P(A) / P(B)",
+        "P(A | B) = P(A)P(B) / P(B | A)",
+        "P(A | B) = P(A ∩ B) / P(A)",
+        "P(A | B) = P(B) / P(A)"
+      ],
+      "explanation": "Bayes' theorem: P(A | B) = P(B | A)P(A) / P(B), for P(B) > 0."
+    },
+    "em-cond-06": {
+      "prompt": "A disease has a 1% prevalence. A test has 99% sensitivity and 99% specificity. Given a positive result, the probability of disease is closest to?",
+      "choices": [
+        "0.50",
+        "0.01",
+        "0.99",
+        "0.90"
+      ],
+      "explanation": "P(disease | positive) = 0.01×0.99 / (0.01×0.99 + 0.99×0.01) = 0.0099 / 0.0198 = 0.5. The low prevalence greatly lowers the positive predictive value."
+    },
+    "em-cond-07": {
+      "prompt": "The law of total probability states that?",
+      "choices": [
+        "P(B) = P(B | A)P(A) + P(B | Aᶜ)P(Aᶜ)",
+        "P(B) = P(A | B)P(B) + P(A | Bᶜ)P(Bᶜ)",
+        "P(B) = P(A ∩ B) / P(A)",
+        "P(B) = P(A) + P(B) − P(A ∩ B)"
+      ],
+      "explanation": "Partitioning the sample space by A and Aᶜ gives P(B) = P(B | A)P(A) + P(B | Aᶜ)P(Aᶜ)."
+    },
+    "em-cond-08": {
+      "prompt": "If A and B are mutually exclusive with P(A) > 0 and P(B) > 0, then A and B are also independent.",
+      "explanation": "Mutually exclusive means P(A ∩ B) = 0, but independence requires P(A ∩ B) = P(A)P(B) > 0; both cannot hold at once."
+    },
+    "em-dist-01": {
+      "prompt": "In a binomial distribution, the probability of k successes in n trials is?",
+      "choices": [
+        "C(n,k) pᵏ (1−p)ⁿ⁻ᵏ",
+        "C(n,k) (1−p)ᵏ pⁿ⁻ᵏ",
+        "e⁻λ λᵏ/k!",
+        "pᵏ (1−p)ⁿ"
+      ],
+      "explanation": "The binomial probability mass function is P(X=k) = C(n,k)pᵏ(1−p)ⁿ⁻ᵏ."
+    },
+    "em-dist-02": {
+      "prompt": "If X ~ Bin(n, p), then E[X] = ?",
+      "choices": [
+        "np",
+        "np(1−p)",
+        "p",
+        "n/p"
+      ],
+      "explanation": "The expected value of a binomial distribution is np."
+    },
+    "em-dist-03": {
+      "prompt": "If X ~ Bin(n, p), then Var(X) = ?",
+      "choices": [
+        "np",
+        "np(1−p)",
+        "p(1−p)",
+        "n²p(1−p)"
+      ],
+      "explanation": "The variance of a binomial distribution is np(1−p)."
+    },
+    "em-dist-04": {
+      "prompt": "Which of the following are correct properties of the Poisson distribution?",
+      "choices": [
+        "Mean and variance both equal λ",
+        "P(X=k) = e⁻λ λᵏ/k!",
+        "It is a continuous distribution",
+        "It models the number of events in a fixed interval"
+      ],
+      "explanation": "A Poisson distribution models event counts in a fixed interval, is discrete, has mean and variance both λ, and PMF e⁻λ λᵏ/k!."
+    },
+    "em-dist-05": {
+      "prompt": "When can a binomial distribution be approximated by a Poisson distribution?",
+      "choices": [
+        "n is large, p is small, and λ = np",
+        "n is small and p is large",
+        "p = 0.5 and n is small",
+        "Only when n = 1"
+      ],
+      "explanation": "When n is large and p is small with a moderate np, Bin(n,p) is approximated by Poisson(λ=np)."
+    },
+    "em-dist-06": {
+      "prompt": "For any continuous random variable X and any real number x, P(X = x) = 0.",
+      "explanation": "A continuous random variable has probability zero at any single point; probabilities are areas (integrals) over intervals."
+    },
+    "em-dist-07": {
+      "prompt": "If X ~ Uniform(0, 10), then E[X] = ___.",
+      "explanation": "For Uniform[a,b], the mean is (a+b)/2 = (0+10)/2 = 5."
+    },
+    "em-dist-08": {
+      "prompt": "In a normal distribution, about 95% of values lie within 2 standard deviations of the mean.",
+      "explanation": "The 68–95–99.7 rule for normal distributions puts about 95% of values within μ ± 2σ."
+    },
+    "em-dist-09": {
+      "prompt": "If X follows a normal distribution with mean μ and standard deviation σ, the standardized z-score is?",
+      "choices": [
+        "z = (x − μ) / σ",
+        "z = (μ − x) / σ",
+        "z = (x − σ) / μ",
+        "z = xσ − μ"
+      ],
+      "explanation": "The standardization formula is z = (x − μ)/σ, converting X to the standard normal distribution."
+    },
+    "em-dist-10": {
+      "prompt": "If T follows an exponential distribution with rate parameter λ, then E[T] = ?",
+      "choices": [
+        "1/λ",
+        "λ",
+        "λ²",
+        "1/λ²"
+      ],
+      "explanation": "The mean of an exponential distribution is 1/λ, and its variance is 1/λ²."
+    },
+    "em-dist-11": {
+      "prompt": "If T follows an exponential distribution with rate parameter λ, then P(T > t) = ?",
+      "choices": [
+        "e⁻λᵗ",
+        "1 − e⁻λᵗ",
+        "λe⁻λᵗ",
+        "e⁻ᵗ/λ"
+      ],
+      "explanation": "The survival function of the exponential distribution is P(T > t) = e⁻λᵗ."
+    },
+    "em-rv-01": {
+      "prompt": "What is a random variable?",
+      "choices": [
+        "A function mapping each outcome in the sample space to a real number",
+        "A fixed constant",
+        "An event in the sample space",
+        "The mean of a data set"
+      ],
+      "explanation": "A random variable X: Ω → ℝ is a function that assigns a real number to each outcome in the sample space."
+    },
+    "em-rv-02": {
+      "prompt": "Which of the following is an example of a continuous random variable?",
+      "choices": [
+        "Time between network connection requests (seconds)",
+        "Number of heads in coin flips",
+        "Number on a die",
+        "Number of website visitors per hour"
+      ],
+      "explanation": "Time can take any real value in an interval, so it is continuous; the others are countable discrete values."
+    },
+    "em-rv-03": {
+      "prompt": "The probability mass function (PMF) of a discrete random variable must satisfy?",
+      "choices": [
+        "p(x) ≥ 0 and Σ p(x) = 1",
+        "p(x) ≥ 0 and Σ p(x) = 0",
+        "p(x) may be negative",
+        "Σ p(x) may exceed 1"
+      ],
+      "explanation": "Every PMF value is nonnegative and the probabilities over all possible values sum to 1."
+    },
+    "em-rv-04": {
+      "prompt": "The expected value E[X] of a discrete random variable X is?",
+      "choices": [
+        "Σ x P(X = x)",
+        "Σ P(X = x)",
+        "Σ x² P(X = x)",
+        "1 / Σ P(X = x)"
+      ],
+      "explanation": "The expected value is the weighted average E[X] = Σ x P(X = x)."
+    },
+    "em-rv-05": {
+      "prompt": "The variance Var(X) can be written as?",
+      "choices": [
+        "E[(X − μ)²] = E[X²] − μ²",
+        "E[X] − μ",
+        "E[X²] + μ²",
+        "sqrt(E[X²] − μ²)"
+      ],
+      "explanation": "Var(X) = E[(X − μ)²] = E[X²] − (E[X])²; the standard deviation is its square root."
+    },
+    "em-rv-06": {
+      "prompt": "Let X have P(X=0)=0.6, P(X=1)=0.2, P(X=2)=0.1, and P(X=3)=0.1. E[X] = ___.",
+      "explanation": "E[X] = 0×0.6 + 1×0.2 + 2×0.1 + 3×0.1 = 0.7."
+    },
+    "em-rv-07": {
+      "prompt": "Using the same distribution P(X=0)=0.6, P(X=1)=0.2, P(X=2)=0.1, P(X=3)=0.1, Var(X) = ?",
+      "choices": [
+        "1.01",
+        "0.7",
+        "1.5",
+        "0.49"
+      ],
+      "explanation": "E[X²] = 0×0.6 + 1×0.2 + 4×0.1 + 9×0.1 = 1.5; Var(X) = 1.5 − 0.7² = 1.5 − 0.49 = 1.01."
+    },
+    "em-rv-08": {
+      "prompt": "Which of the following are correct about the cumulative distribution function F(x) = P(X ≤ x)?",
+      "choices": [
+        "F is nondecreasing",
+        "0 ≤ F(x) ≤ 1",
+        "F(∞) = 1",
+        "F(−∞) = 1"
+      ],
+      "explanation": "A CDF stays between 0 and 1, never decreases as x increases, and has F(−∞)=0 and F(∞)=1."
+    },
+    "em-rv-09": {
+      "prompt": "If Cov(X, Y) > 0, the most reasonable interpretation is?",
+      "choices": [
+        "X and Y tend to increase together",
+        "X and Y are certainly mutually exclusive",
+        "X and Y are unrelated",
+        "Y increasing means X must decrease"
+      ],
+      "explanation": "A positive covariance means the two variables tend to move in the same direction; its magnitude is hard to interpret alone, so correlation is the standardized measure."
+    },
+    "em-rv-10": {
+      "prompt": "The correlation coefficient between X and Y is easier to interpret than covariance because?",
+      "choices": [
+        "It standardizes covariance to the range −1 to 1",
+        "It only applies to discrete variables",
+        "It equals the variance",
+        "It is always positive"
+      ],
+      "explanation": "The correlation r = Cov(X,Y)/(σ_X σ_Y) is the standardized covariance and lies in [−1,1]."
+    },
+    "em-hyp-01": {
+      "prompt": "In hypothesis testing, the null hypothesis H₀ usually represents?",
+      "choices": [
+        "No difference, no association, or no effect",
+        "The effect the researcher most wants to prove",
+        "The sample mean itself",
+        "The significance level α"
+      ],
+      "explanation": "H₀ usually states no difference or no effect, while H₁ is the claim for which the researcher seeks evidence."
+    },
+    "em-hyp-02": {
+      "prompt": "What is the correct meaning of the p-value?",
+      "choices": [
+        "The probability of obtaining a result at least as extreme as the observed data, assuming H₀ is true",
+        "The probability that H₀ is true",
+        "The probability that H₁ is true",
+        "The probability that the sample mean equals H₀"
+      ],
+      "explanation": "The p-value is the probability of a result at least as extreme as the observed data assuming H₀ is true; it is not the probability that H₀ is true."
+    },
+    "em-hyp-03": {
+      "prompt": "Using the p-value method, reject H₀ if the p-value is ≤ the significance level α.",
+      "explanation": "P-value method: reject H₀ when p ≤ α; fail to reject H₀ when p > α."
+    },
+    "em-hyp-04": {
+      "prompt": "A Type I error is?",
+      "choices": [
+        "Rejecting H₀ when H₀ is actually true",
+        "Failing to reject H₀ when H₀ is actually false",
+        "Accepting H₀ when H₀ is true",
+        "A sample that is too small"
+      ],
+      "explanation": "A Type I error is rejecting a true H₀; its probability is α (a false positive)."
+    },
+    "em-hyp-05": {
+      "prompt": "A Type II error is?",
+      "choices": [
+        "Failing to reject H₀ when H₀ is actually false",
+        "Rejecting H₀ when H₀ is actually true",
+        "Accepting a false H₀",
+        "Setting the significance level too high"
+      ],
+      "explanation": "A Type II error is failing to reject a false H₀; its probability is β (a false negative)."
+    },
+    "em-hyp-06": {
+      "prompt": "How is statistical power related to the Type II error probability β?",
+      "choices": [
+        "power = 1 − β",
+        "power = β",
+        "power = α + β",
+        "power = 1 − α"
+      ],
+      "explanation": "Power is the probability of correctly rejecting a false H₀, equal to 1 − β."
+    },
+    "em-hyp-07": {
+      "prompt": "When the population standard deviation σ is known, the z statistic for testing a population mean is?",
+      "choices": [
+        "(x̄ − μ₀) / (σ / √n)",
+        "(x̄ − μ₀) / σ",
+        "(μ₀ − x̄) / (σ / √n)",
+        "(x̄ − σ) / √n"
+      ],
+      "explanation": "The standard error of the sample mean is σ/√n, so z = (x̄ − μ₀)/(σ/√n)."
+    },
+    "em-hyp-08": {
+      "prompt": "The general form of a confidence interval is?",
+      "choices": [
+        "Point estimate ± margin of error",
+        "Point estimate × margin of error",
+        "Point estimate / significance level",
+        "Population parameter ± standard deviation"
+      ],
+      "explanation": "A confidence interval is point estimate ± margin of error, where margin of error = critical value × standard error."
+    },
+    "em-hyp-09": {
+      "prompt": "Which is a correct interpretation of a 95% confidence interval?",
+      "choices": [
+        "If we repeated the sampling many times, about 95% of such intervals would contain the true parameter",
+        "There is a 95% probability that the parameter lies in this particular interval",
+        "95% of the data lie in this interval",
+        "The power of the test is 95%"
+      ],
+      "explanation": "95% is a long-run coverage rate: if we repeated the sampling and interval construction, about 95% of the intervals would contain the true parameter; it is not a posterior probability for one specific interval."
+    },
+    "em-hyp-10": {
+      "prompt": "IQ scores follow N(100, 15). For a sample of n = 9 with mean x̄ = 112.8, testing H₀: μ = 100 gives z = ___.",
+      "explanation": "z = (112.8 − 100) / (15/√9) = 12.8 / 5 = 2.56."
+    },
+    "em-reg-01": {
+      "prompt": "The least squares regression line minimizes which quantity?",
+      "choices": [
+        "The sum of squared residuals Σ(yᵢ − ŷᵢ)²",
+        "The sum of absolute residuals",
+        "The sum of all y values",
+        "The square of the slope"
+      ],
+      "explanation": "The least squares regression line minimizes the sum of squared vertical distances (residuals) from the data points to the line."
+    },
+    "em-reg-02": {
+      "prompt": "The residual for an observed value yᵢ and predicted value ŷᵢ is?",
+      "choices": [
+        "yᵢ − ŷᵢ",
+        "ŷᵢ − yᵢ",
+        "yᵢ × ŷᵢ",
+        "yᵢ / ŷᵢ"
+      ],
+      "explanation": "A residual is the observed value minus the predicted value: yᵢ − ŷᵢ."
+    },
+    "em-reg-03": {
+      "prompt": "In the simple linear regression ŷ = a + bx, what does the slope b mean?",
+      "choices": [
+        "When x increases by 1 unit, predicted y changes by b on average",
+        "The value of y when x = 0",
+        "The mean of y",
+        "The correlation coefficient"
+      ],
+      "explanation": "The slope b is the average change in predicted y for a one-unit increase in x; the intercept a is the predicted value when x = 0."
+    },
+    "em-reg-04": {
+      "prompt": "The Pearson correlation coefficient r lies in which range?",
+      "choices": [
+        "−1 ≤ r ≤ 1",
+        "0 ≤ r ≤ 1",
+        "−∞ < r < ∞",
+        "r > 0"
+      ],
+      "explanation": "A correlation coefficient is standardized between −1 and 1; the sign indicates direction and the absolute value indicates strength."
+    },
+    "em-reg-05": {
+      "prompt": "Extrapolating a regression model beyond the range of the training data is usually risky.",
+      "explanation": "Outside the observed range, the relationship may change, so predictions can be highly unreliable."
+    },
+    "em-reg-06": {
+      "prompt": "Which of the following can disproportionately influence regression coefficients?",
+      "choices": [
+        "An extreme outlier or high-leverage point",
+        "Renaming the y variable",
+        "Adding more identical data points",
+        "Using a smaller axis font"
+      ],
+      "explanation": "An outlier or high-leverage point can pull the least squares line strongly, changing the coefficients."
+    },
+    "em-reg-07": {
+      "prompt": "If the regression equation is ŷ = 16.9 + 8.3x, then at x = 7, ŷ = ___.",
+      "explanation": "ŷ = 16.9 + 8.3 × 7 = 16.9 + 58.1 = 75.0."
+    },
+    "em-reg-08": {
+      "prompt": "A model training-time regression is ŷ = 44.84 + 0.0568x, where x is the number of parameters. At x = 400, the predicted time is about?",
+      "choices": [
+        "67.56 seconds",
+        "60.00 seconds",
+        "90.28 seconds",
+        "400.00 seconds"
+      ],
+      "explanation": "ŷ = 44.84 + 0.0568 × 400 = 44.84 + 22.72 = 67.56."
+    },
+    "em-reg-09": {
+      "prompt": "In multiple regression, high correlation among predictors (multicollinearity) can cause which problem?",
+      "choices": [
+        "Coefficients become unstable and hard to interpret individually",
+        "The model must become nonlinear",
+        "The correlation coefficient must become negative",
+        "Residuals must become zero"
+      ],
+      "explanation": "Collinearity makes individual coefficient estimates unstable and hard to interpret; one often checks VIFs or removes highly correlated predictors."
+    },
+    "em-reg-10": {
+      "prompt": "What is the main difference between regression and correlation?",
+      "choices": [
+        "Regression models or predicts how one variable changes with another; correlation only measures the strength and direction of their relationship",
+        "Correlation is used for prediction while regression is not",
+        "A regression coefficient is between −1 and 1 while a correlation is not",
+        "They are exactly the same"
+      ],
+      "explanation": "Correlation measures the strength and direction of a linear relationship; regression builds an equation for prediction and for explaining the effect of variables."
+    }
+  }
+}
